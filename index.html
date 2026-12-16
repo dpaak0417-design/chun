@@ -335,6 +335,71 @@ canvas.pad{touch-action:none;-ms-touch-action:none}
 /* v5: 아래 빈 여백 줄이기 */
 .app{padding-bottom:20px}
 @media (max-height:860px){ .sheet{padding-top:22px;padding-bottom:22px} .card{padding-top:16px;padding-bottom:16px} }
+/* v6: 시험식 받아쓰기, 엄마 채점, 손글씨 확인, 포도알 */
+.testhead{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.testno{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:56px;padding:0 16px;border-radius:18px;background:var(--lav-soft);color:var(--lav-deep);font-family:"Jua","GothicA1",sans-serif;font-size:32px}
+.testno.small{min-width:56px;height:40px;font-size:22px;border-radius:14px}
+.tnums{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.tnum{width:46px;height:46px;border-radius:50%;border:2px solid #e6def6;background:#fff;color:#6f6787;font-size:20px;font-family:"Jua","GothicA1",sans-serif}
+.tnum.wrote{background:#f3effc}
+.tnum.now{background:var(--lav);border-color:var(--lav);color:#fff}
+.testnav{gap:12px}
+.wait-msg{font-family:"Jua","GothicA1",sans-serif;font-size:38px;color:var(--lav-deep);margin:6px 0}
+.badge-wait{display:inline-block;background:#fff1dc;color:#a0663a;border:2px solid #f6dcb8;border-radius:999px;padding:4px 14px;font-size:17px;margin-top:6px}
+.badge-wait.small{font-size:15px;padding:2px 10px}
+.cover-sheets{display:flex;flex-direction:column;gap:8px;margin:14px auto 0;max-width:760px}
+.cover-sheet{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:20px;padding:10px 14px;box-shadow:var(--shadow-sm);text-align:left}
+.padlock{margin-top:8px;text-align:center;color:#a0663a;font-size:17px}
+.pad-wrap.locked canvas.pad{background:rgba(250,247,255,.35)}
+.hwimg{position:relative;width:100%;aspect-ratio:2/1;background-color:#fff;background-repeat:no-repeat;background-size:contain;background-position:center;border:2px solid #ece6f6;border-radius:16px;cursor:zoom-in}
+.hwimg.blank span,.hwimg.empty{color:#a39cb5;font-size:15px}
+.hwimg.blank span{position:absolute;left:0;right:0;bottom:6px;text-align:center}
+.hwimg.empty{display:flex;align-items:center;justify-content:center}
+.sheetlist{display:flex;flex-direction:column;gap:10px}
+.sheetrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:var(--shadow-sm)}
+.gradelist{display:flex;flex-direction:column;gap:12px}
+.grow{display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px;box-shadow:var(--shadow-sm)}
+.gbtns{display:flex;gap:8px}
+.gbtns .btn{min-width:64px;min-height:60px;font-size:28px}
+.btn.picked-ok{background:#ffe3df;border-color:#e2574c}
+.btn.picked-no{background:#e3edf7;border-color:#6d8fb5}
+.answer.small-answer{font-size:26px;padding:8px 12px}
+.glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;text-align:left}
+.gitem{background:#fffdfb;border:2px solid #f1ebfa;border-radius:20px;padding:10px}
+.ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ganswer{margin-top:8px;font-size:22px;color:#332b4a}
+.rvgroup{margin:10px 0 18px}
+.rvhead{font-family:"Jua","GothicA1",sans-serif;font-size:22px;color:var(--lav-deep);margin:6px 4px}
+.rvitem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;background:#fff;border-radius:22px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm);border:2px solid #fff}
+.rvitem.disagree{border-color:#f2b8a6;background:#fff8f5}
+.rvmeta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:16px;background:#f3effc;color:#5d5577}
+.chip.mom{background:#e9f5ec;color:#3f7a52}
+.chip.wait{background:#fff4d6;color:#8a6a2a}
+.chip.diff{background:#ffe3df;color:#c2453a}
+.unchecked{display:inline-block;background:#ffe3df;color:#c2453a;border-radius:999px;padding:4px 14px;font-size:18px}
+.sticker-give{display:flex;align-items:center;justify-content:center;gap:16px;background:#faf7ff;border-radius:24px;padding:14px;margin-top:14px;text-align:left}
+.grapeboard{background:#fffdf8;border-radius:32px;padding:24px;box-shadow:var(--shadow);background-image:linear-gradient(#f6efe3 1px,transparent 1px),linear-gradient(90deg,#f6efe3 1px,transparent 1px);background-size:28px 28px}
+.grape-top{display:flex;align-items:center;justify-content:center;gap:16px}
+.art-grape{width:110px;height:110px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.grape-note{display:inline-block;background:#fff4d6;border-radius:14px;padding:6px 14px;font-size:20px;color:#6b4b36;margin:4px 0}
+.grape-art{display:flex;justify-content:center;margin:8px 0}
+.grapesvg{max-width:100%;height:auto}
+.grapeimg{max-width:100%;aspect-ratio:320/340;background-repeat:no-repeat;background-size:contain;background-position:center}
+.noteinput{font-size:18px;padding:8px 12px;border-radius:14px;border:2px solid #e6def6;min-width:260px;background:#fff}
+.gatebox{max-width:520px;margin:30px auto;text-align:center}
+.gatebar{height:12px;border-radius:999px;background:#e9e3f6;overflow:hidden;margin:18px 0}
+.gatebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9aaf0,#8b78d6)}
+.gatebar i.run{animation:gatefill 2s linear forwards}
+@keyframes gatefill{from{width:0}to{width:100%}}
+.zoombox{position:fixed;inset:0;background:rgba(60,50,90,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.zoombox .hwimg{max-width:1100px;width:100%;cursor:zoom-out;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+@media (max-width:760px){
+  .grow{grid-template-columns:60px minmax(0,1fr) auto}
+  .grow .gans{grid-column:2 / span 2}
+  .rvitem{grid-template-columns:1fr}
+  .glist{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -474,6 +539,18 @@ function tileHTML(attrs, icon, color, title, sub, meta){
     + (meta ? '<span class="meta">'+meta+'</span>' : '') + '</span></button>';
 }
 
+function coverSheetsHTML(){
+  if(!hwLoaded) return "";
+  const list = hwSheets.slice().sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 4);
+  if(!list.length) return "";
+  return '<div class="cover-sheets">' + list.map(sh => {
+    const waiting = sh.status === "waiting";
+    const correct = sh.items.filter(it => it.ok === true).length;
+    return '<div class="cover-sheet"><span>'+fmtDay(sh.date)+' · '+esc(sheetTitle(sh))+' '
+      + (waiting ? '<span class="badge-wait small">엄마 채점 기다리는 중</span>' : '<span class="muted small">'+correct+'/'+sh.items.length+' 맞음</span>') + '</span>'
+      + (waiting ? '' : '<button class="btn small" data-viewsheet="'+sh.id+'">채점 결과 보기</button>') + '</div>';
+  }).join("") + '</div>';
+}
 function homeHTML(){
   const wrong = wrongList();
   const li = nextLevelIndex();
@@ -484,7 +561,7 @@ function homeHTML(){
     + '<div class="hero-card"><div class="hero-copy">'
     + '<div class="eyebrow">오늘 한 장 · '+esc(L.name)+' '+esc(L.theme)+'</div>'
     + '<h1>오늘의 <br>받아쓰기 한 장</h1>'
-    + '<p>먼저 받침을 익히고,<br>문장 10개를 손으로 써 봐요.</p>'
+    + '<p>받아쓰기 시험처럼<br>문장 10개를 손으로 써 봐요.</p>'
     + '<button class="btn big start-btn" data-daily="1">오늘 공부 시작하기</button>'
     + '</div><div class="hero-art">'+artHTML("cover", "art-cover")+'</div></div>'
     + '<h2 class="mini-title">골라서 하기</h2><div class="mini-grid">'
@@ -494,8 +571,10 @@ function homeHTML(){
     + mini('data-go="levels"', "write", "m-butter", "급별 연습", "1급부터 8급까지")
     + mini('data-go="review"', "review", "m-pink", "틀린 문장 다시 하기", wrong.length ? wrong.length+'개 있어요' : '없어요')
     + mini('data-go="exam"', "exam", "m-sky", "받아쓰기 시험", "다 쓰고 맞춰 보기")
-    + mini('data-go="parent"', "parent", "m-lav", "부모님 보기", "기록 보기")
+    + mini('data-go="grape"', "parent", "m-lav", "포도알 판", grapeState().filled + ' / ' + GRAPE_TOTAL)
+    + mini('data-gate="parent"', "parent", "m-lav", "부모님 보기", waitingSheets().length ? '채점 기다리는 중 ' + waitingSheets().length + '장' : '기록 보기')
     + '</div>'
+    + coverSheetsHTML()
     + '<p class="note">'+esc(CONTENT.sourceNote)+'</p>';
 }
 
@@ -543,11 +622,8 @@ let daily = null;
 function startDaily(){
   const li = nextLevelIndex();
   const L = CONTENT.levels[li];
-  daily = { li, L, warm: makeWarmups(li), wi: 0, splitShown: 0, finished: false };
-  padStrokes = [];
-  session = { items: levelItems(L), title: "오늘 한 장 · " + L.name, levelId: L.id, mode: "daily", i: 0, results: [], revealed: false, padOn: true };
-  go("daily");
-  playWarm();
+  daily = { li, L, warm: [], wi: 0, splitShown: 0, finished: false };
+  startTest(levelItems(L), L, "daily");
 }
 function playWarm(){
   const it = daily && daily.warm[daily.wi];
@@ -565,11 +641,13 @@ function findBatchim(w){
   return { w, sound: w };
 }
 function dailyHTML(){
-  if(!daily) return homeHTML();
-  if(daily.wi < daily.warm.length) return dailyWarmHTML();
-  if(session.i >= session.items.length) return dailyFinishHTML();
-  return dailyBar(daily.warm.length + session.i + 1, "받아쓰기 · " + daily.L.name)
-    + '<div class="sheet">' + practiceBody(true) + '</div>';
+  if(!daily || !session) return homeHTML();
+  if(session.submitted) return submittedHTML(session.sheetId, true);
+  const N = session.items.length;
+  const pct = Math.round(session.i / N * 100);
+  return '<div class="dtop"><button class="btn small" data-go="home">← 표지</button><span class="dlabel">받아쓰기 · '+esc(daily.L.name)+'</span><span class="dcount">'+(session.i + 1)+' / '+N+'</span></div>'
+    + '<div class="dprog"><i style="width:'+pct+'%"></i></div>'
+    + '<div class="sheet">' + testBody() + '</div>';
 }
 function dailyWarmHTML(){
   const it = daily.warm[daily.wi];
@@ -726,9 +804,12 @@ let pad = null;
 let padStrokes = [];
 let padGrid = true;
 function mountPad(container){
+  const locked = padIsLocked();
+  const guideAllowed = session && (session.mode === "practice" || session.mode === "review");
   setHTML(container, '<div class="row" style="margin-bottom:8px"><b>화면에 써 보기</b><span class="muted small">손가락이나 펜으로 써요</span><span style="flex:1"></span>'
-    + '<button class="btn small" id="gridBtn">칸 숨기기</button><button class="btn small" id="undoBtn">한 획 지우기</button><button class="btn small" id="clearBtn">지우기</button></div>'
-    + '<div class="pad-wrap"><canvas class="pad" id="pad"></canvas></div>');
+    + (guideAllowed ? '<button class="btn small" id="guideBtn">'+(store.guideOn ? '연한 글씨 가이드 끄기' : '연한 글씨 가이드 켜기')+'</button>' : '')
+    + '<button class="btn small" id="gridBtn">칸 숨기기</button><button class="btn small" id="undoBtn"'+(locked ? ' disabled' : '')+'>한 획 지우기</button><button class="btn small" id="clearBtn"'+(locked ? ' disabled' : '')+'>지우기</button></div>'
+    + '<div class="pad-wrap'+(locked ? ' locked' : '')+'"><canvas class="pad" id="pad"></canvas></div>');
   const cv = container.querySelector("#pad");
   const strokes = padStrokes;
   let grid = padGrid, drawing = null, activeId = null, penSeen = 0;
@@ -744,6 +825,7 @@ function mountPad(container){
     const dpr = window.devicePixelRatio || 1;
     cv.style.height = h + "px";
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    padSize = { w: w, h: h };
     ctx.setTransform(dpr,0,0,dpr,0,0);
     redraw();
   }
@@ -763,6 +845,7 @@ function mountPad(container){
       for(let y = cell/2; y <= h; y += cell){ ctx.moveTo(0, y + .5); ctx.lineTo(w, y + .5); }
       ctx.stroke();
     }
+    if(guideAllowed && store.guideOn && session && session.items[session.i]) drawGuide(ctx, w, h, Math.max(56, Math.round(h / 3)), session.items[session.i].text);
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1f2a33";
     for(const s of strokes){
       if(!s.pts.length) continue;
@@ -794,6 +877,7 @@ function mountPad(container){
     return false;
   }
   cv.addEventListener("pointerdown", e => {
+    if(padIsLocked()) return;
     if(isPalm(e)) return;
     if(activeId !== null) return;
     e.preventDefault();
@@ -821,13 +905,15 @@ function mountPad(container){
   cv.addEventListener("contextmenu", e => e.preventDefault());
   if(!window.PointerEvent){
     const tpos = t => { const r = cv.getBoundingClientRect(); return { x: t.clientX - r.left, y: t.clientY - r.top, w: 4.5 }; };
-    cv.addEventListener("touchstart", e => { e.preventDefault(); const t = e.changedTouches[0]; drawing = { type:"touch", pts:[tpos(t)] }; strokes.push(drawing); redraw(); }, { passive:false });
+    cv.addEventListener("touchstart", e => { if(padIsLocked()) return; e.preventDefault(); const t = e.changedTouches[0]; drawing = { type:"touch", pts:[tpos(t)] }; strokes.push(drawing); redraw(); }, { passive:false });
     cv.addEventListener("touchmove", e => { if(!drawing) return; e.preventDefault(); for(const t of e.changedTouches) drawing.pts.push(tpos(t)); redraw(); }, { passive:false });
     cv.addEventListener("touchend", () => { drawing = null; });
     cv.addEventListener("touchcancel", () => { drawing = null; });
   }
-  container.querySelector("#clearBtn").onclick = () => { strokes.length = 0; redraw(); };
-  container.querySelector("#undoBtn").onclick = () => { strokes.pop(); redraw(); };
+  container.querySelector("#clearBtn").onclick = () => { if(padIsLocked()) return; strokes.length = 0; redraw(); };
+  container.querySelector("#undoBtn").onclick = () => { if(padIsLocked()) return; strokes.pop(); redraw(); };
+  const gb = container.querySelector("#guideBtn");
+  if(gb) gb.onclick = () => { store.guideOn = !store.guideOn; saveStore(); gb.textContent = store.guideOn ? '연한 글씨 가이드 끄기' : '연한 글씨 가이드 켜기'; redraw(); };
   container.querySelector("#gridBtn").textContent = grid ? "칸 숨기기" : "칸 보기";
   container.querySelector("#gridBtn").onclick = ev => { grid = !grid; padGrid = grid; ev.currentTarget.textContent = grid ? "칸 숨기기" : "칸 보기"; redraw(); };
   pad = { resize, clear(){ strokes.length = 0; redraw(); } };
@@ -861,6 +947,11 @@ function startPractice(items, title, levelId, mode){
 function levelItems(L){ return L.sentences.map((s, i) => ({ text: s, level: L.name, idx: i })); }
 
 function practiceHTML(){
+  if(session && session.mode === "exam" && session.test){
+    if(session.submitted) return submittedHTML(session.sheetId, false);
+    return topBar("받아쓰기 시험", "home") + '<div class="card">' + testBody() + '</div>';
+  }
+  if(session && session.mode === "gradedview") return gradedSheetHTML(findSheet(session.sheetId) || { items: [], levelName: "" }, false);
   return practiceView(false);
 }
 function practiceBody(dailyMode){
@@ -895,6 +986,7 @@ function practiceView(dailyMode, bodyOnly){
       + '<div class="ask"><span class="mini-pencil ic-pencil"></span><span>쓴 것과 같나요? 한 글자씩 꼼꼼히 비교해 보세요.</span></div>'
       + '<div class="row center"><button class="btn big ok" data-mark="ok">O 맞았어요</button><button class="btn big no" data-mark="no">X 틀렸어요</button></div>';
   }
+  if(!exam && S.revealed && S.padOn) body += '<p class="padlock">정답을 본 뒤에는 고칠 수 없어요</p>';
   if(bodyOnly) return body;
   return topBar(exam ? "받아쓰기 시험" : "받아쓰기 연습", "home") + '<div class="card">'+body+'</div>';
 }
@@ -920,9 +1012,10 @@ function finishHTML(){
 }
 
 function mark(ok){
-  padStrokes = [];
   const S = session;
   const it = S.items[S.i];
+  if(S.shotId){ const sh = hwShots.find(x => x.id === S.shotId); if(sh){ sh.childOk = ok; hwSaveShot(sh); } S.shotId = null; }
+  padStrokes = [];
   record(it.text, ok);
   S.results.push({ text: it.text, ok });
   S.i++; S.revealed = false;
@@ -957,7 +1050,7 @@ function finishSession(){
 let exam = null;
 function examPickHTML(){
   return topBar("받아쓰기 시험", "home")
-    + '<p class="muted">급을 고르면 문장을 1번부터 차례로 읽어 줘요. 번호에 맞춰 쓰고, 다 쓴 뒤 답을 맞춰 봐요.</p>'
+    + '<p class="muted">급을 고르면 문장을 1번부터 차례로 읽어 줘요. 번호에 맞춰 쓰고, 다 쓰면 엄마가 채점해요.</p>'
     + '<div class="grid menu">'+CONTENT.levels.map(L => {
       const e = store.exams[L.id];
       const cols = ["butter","peach","mint","sky","pink","lavender","butter","mint"];
@@ -988,6 +1081,13 @@ function parentHTML(){
   }).join("");
   return topBar("부모님 보기", "home")
     + (storageOK ? "" : '<div class="notice">이 화면에서는 기록이 저장되지 않아요. 기록을 남기려면 탭용 파일로 열어 주세요.</div>')
+    + (hwSaveProblem ? '<div class="notice">저장 공간이 모자라서 오래된 손글씨 그림 일부를 지웠어요.</div>' : '')
+    + '<h3>받아쓰기 시험지 (엄마 채점)</h3>' + sheetsListHTML()
+    + '<h3>포도알 스티커</h3><div class="sheetrow"><div><b>포도알 '+grapeState().filled+' / '+GRAPE_TOTAL+'</b><div class="muted small">포도송이 '+grapeState().completed+'개 완성'+(grapeState().note ? ' · '+esc(grapeState().note) : '')+'</div></div>'
+    + '<div class="row"><button class="btn lav" data-grapeadd="1" '+(grapeState().filled >= GRAPE_TOTAL ? 'disabled' : '')+'>포도알 스티커 1개 주기</button><button class="btn small" data-go="grapeparent">포도알 판 보기</button></div></div>'
+    + '<h3>연습 손글씨 확인 ' + (uncheckedCount() ? '<span class="unchecked">확인 안 한 문장 '+uncheckedCount()+'개</span>' : '<span class="muted small">모두 확인했어요</span>') + '</h3>'
+    + '<p class="muted small">급별 연습과 틀린 문장 다시 하기에서 아이가 쓴 글씨예요. 그림을 누르면 크게 보여요.</p>'
+    + reviewListHTML()
     + '<h3>급별 기록</h3><table class="stat"><tr><th>급</th><th class="n">연습 횟수</th><th class="n">마지막 연습</th><th class="n">마지막 시험</th></tr>'+rows+'</table>'
     + '<h3>자주 틀린 문장</h3>'
     + (missed.length ? '<table class="stat"><tr><th>문장</th><th class="n">틀림</th><th class="n">맞음</th><th class="n">다시 쓸 목록</th></tr>'
@@ -996,6 +1096,545 @@ function parentHTML(){
     + '<h3>기록 지우기</h3><div class="row"><button class="btn small" data-reset="1">모든 기록 지우기</button><span class="muted small" id="resetMsg"></span></div>';
 }
 let resetArmed = false;
+
+
+/* ===================== v6: 손글씨 저장 · 시험식 하루 한 장 · 엄마 채점 · 포도알 ===================== */
+const HW_MAX_ENTRIES = 300, HW_MAX_DAYS = 30, SHEET_MAX = 60;
+let hwShots = [];     // 연습 손글씨 (급별 연습, 틀린 문장 다시 하기)
+let hwSheets = [];    // 시험지 (하루 한 장, 받아쓰기 시험)
+let hwLoaded = false;
+let hwDB = null;
+let hwMemOnly = false;
+let hwSaveProblem = false;
+function idbOpen(){
+  return new Promise(res => {
+    try{
+      if(!window.indexedDB){ res(null); return; }
+      const rq = indexedDB.open("dictation2_hw_v6", 1);
+      rq.onupgradeneeded = () => {
+        const db = rq.result;
+        if(!db.objectStoreNames.contains("shots")) db.createObjectStore("shots", { keyPath: "id" });
+        if(!db.objectStoreNames.contains("sheets")) db.createObjectStore("sheets", { keyPath: "id" });
+      };
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => res(null);
+      rq.onblocked = () => res(null);
+    }catch(e){ res(null); }
+  });
+}
+function idbAll(name){
+  return new Promise(res => {
+    try{
+      const tx = hwDB.transaction(name, "readonly");
+      const rq = tx.objectStore(name).getAll();
+      rq.onsuccess = () => res(rq.result || []);
+      rq.onerror = () => res([]);
+    }catch(e){ res([]); }
+  });
+}
+function idbWrite(name, puts, dels){
+  return new Promise((res, rej) => {
+    try{
+      const tx = hwDB.transaction(name, "readwrite");
+      const st = tx.objectStore(name);
+      (puts || []).forEach(o => st.put(o));
+      (dels || []).forEach(id => st.delete(id));
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error || new Error("idb"));
+      tx.onabort = () => rej(tx.error || new Error("idb abort"));
+    }catch(e){ rej(e); }
+  });
+}
+function lsGet(k, d){ try{ const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; }catch(e){ return d; } }
+function lsSet(k, v){
+  // 공간이 모자라면 오래된 것부터 지우며 다시 시도해요
+  for(let tries = 0; tries < 40; tries++){
+    try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){
+      if(Array.isArray(v) && v.length > 1){ v = v.slice(1); if(k === "dictation2_shots_v6") hwShots = v; if(k === "dictation2_sheets_v6") hwSheets = v; hwSaveProblem = true; continue; }
+      return false;
+    }
+  }
+  return false;
+}
+async function hwInit(){
+  hwDB = await idbOpen();
+  if(hwDB){
+    hwShots = await idbAll("shots");
+    hwSheets = await idbAll("sheets");
+  } else {
+    hwMemOnly = false;
+    hwShots = lsGet("dictation2_shots_v6", []);
+    hwSheets = lsGet("dictation2_sheets_v6", []);
+  }
+  hwShots.sort((a, b) => a.at < b.at ? -1 : 1);
+  hwSheets.sort((a, b) => a.at < b.at ? -1 : 1);
+  hwLoaded = true;
+  await hwPrune();
+  if(view.name === "home" || view.name === "parent" || view.name === "grape") render();
+}
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function newId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+async function hwPersist(name, puts, dels){
+  if(hwDB){
+    try{ await idbWrite(name, puts, dels); hwSaveProblem = false; return true; }
+    catch(e){
+      // 저장 공간이 모자라면 오래된 기록을 지우고 다시 해요
+      const arr = name === "shots" ? hwShots : hwSheets;
+      for(let k = 0; k < 10 && arr.length > 1; k++){
+        const drop = arr.splice(0, Math.max(1, Math.ceil(arr.length * 0.1))).map(o => o.id);
+        try{ await idbWrite(name, puts, (dels || []).concat(drop)); hwSaveProblem = true; return true; }catch(e2){}
+      }
+      hwSaveProblem = true;
+      return false;
+    }
+  }
+  return lsSet(name === "shots" ? "dictation2_shots_v6" : "dictation2_sheets_v6", name === "shots" ? hwShots : hwSheets);
+}
+async function hwPrune(){
+  const cutoff = dayKey(new Date(Date.now() - HW_MAX_DAYS * 86400000));
+  const delShots = [];
+  let keep = hwShots.filter(s => { if(s.date < cutoff){ delShots.push(s.id); return false; } return true; });
+  while(keep.length > HW_MAX_ENTRIES){ delShots.push(keep[0].id); keep = keep.slice(1); }
+  if(delShots.length){ hwShots = keep; await hwPersist("shots", [], delShots); }
+  const delSheets = [];
+  let ks = hwSheets.filter(s => { if(s.date < cutoff && s.status === "graded"){ delSheets.push(s.id); return false; } return true; });
+  while(ks.length > SHEET_MAX){ const i = ks.findIndex(s => s.status === "graded"); if(i < 0) break; delSheets.push(ks[i].id); ks.splice(i, 1); }
+  if(delSheets.length){ hwSheets = ks; await hwPersist("sheets", [], delSheets); }
+}
+async function hwPutShot(s){
+  hwShots.push(s);
+  await hwPersist("shots", [s], []);
+  await hwPrune();
+}
+async function hwSaveShot(s){ await hwPersist("shots", [s], []); }
+async function hwPutSheet(s){
+  const i = hwSheets.findIndex(x => x.id === s.id);
+  if(i >= 0) hwSheets[i] = s; else hwSheets.push(s);
+  await hwPersist("sheets", [s], []);
+}
+function findSheet(id){ return hwSheets.find(s => s.id === id); }
+function waitingSheets(){ return hwSheets.filter(s => s.status === "waiting"); }
+
+/* 손글씨를 작은 그림으로 만들어요 (가이드 글씨, 칸은 넣지 않아요) */
+let padSize = { w: 900, h: 300 };
+function cloneStrokes(st){ return (st || []).map(s => ({ pts: (s.pts || []).map(p => ({ x: p.x, y: p.y, w: p.w })) })); }
+function snapshotStrokes(strokes){
+  const sw = padSize.w || 900, sh = padSize.h || 300;
+  // 글씨가 있는 부분만 잘라서 크게 보여 줘요
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  (strokes || []).forEach(st => (st.pts || []).forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }));
+  let cx0 = 0, cy0 = 0, cw = sw, chh = sh;
+  if(minX !== Infinity){
+    const pad = 24;
+    cx0 = Math.max(0, minX - pad); cy0 = Math.max(0, minY - pad);
+    cw = Math.min(sw, maxX + pad) - cx0; chh = Math.min(sh, maxY + pad) - cy0;
+    if(cw < 300){ const add = (300 - cw) / 2; cx0 = Math.max(0, cx0 - add); cw = Math.min(sw - cx0, 300); }
+    if(chh < 150){ const add = (150 - chh) / 2; cy0 = Math.max(0, cy0 - add); chh = Math.min(sh - cy0, 150); }
+  }
+  const W = 600, H = Math.max(100, Math.round(W * chh / Math.max(1, cw)));
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+  const sx = W / Math.max(1, cw), sy = H / Math.max(1, chh);
+  ctx.translate(-cx0 * sx, -cy0 * sy);
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1f2a33";
+  (strokes || []).forEach(s => {
+    if(!s.pts || !s.pts.length) return;
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0].x * sx, s.pts[0].y * sy);
+    if(s.pts.length === 1) ctx.lineTo(s.pts[0].x * sx + 0.1, s.pts[0].y * sy + 0.1);
+    for(let i = 1; i < s.pts.length; i++){
+      const q = s.pts[i];
+      ctx.lineWidth = Math.max(1.3, (q.w || 4) * sx);
+      ctx.lineTo(q.x * sx, q.y * sy);
+    }
+    ctx.lineWidth = (s.pts[0].w || 4) * sx;
+    ctx.stroke();
+  });
+  let url = "";
+  try{ url = c.toDataURL("image/webp", 0.6); }catch(e){}
+  if(!url || url.indexOf("data:image/webp") !== 0){ try{ url = c.toDataURL("image/jpeg", 0.62); }catch(e){ url = ""; } }
+  const empty = !(strokes || []).some(s => s.pts && s.pts.length);
+  return { img: url, empty };
+}
+function hwImgHTML(img, empty, attrs){
+  if(!img) return '<div class="hwimg empty">그림 없음</div>';
+  return '<div class="hwimg'+(empty ? ' blank' : '')+'" role="img" aria-label="아이가 쓴 글씨" '+(attrs || 'data-hwzoom="1"')+' style="background-image:url(\''+img+'\')">'+(empty ? '<span>화면에 쓰지 않았어요</span>' : '')+'</div>';
+}
+function fmtDay(key){ if(!key) return ""; const p = key.split("-"); return (+p[1]) + "월 " + (+p[2]) + "일"; }
+function sheetTitle(s){ return (s.kind === "daily" ? "오늘 한 장" : "받아쓰기 시험") + " · " + s.levelName + (s.theme ? " " + s.theme : ""); }
+
+/* ---------- 시험식 받아쓰기 (하루 한 장, 받아쓰기 시험) ---------- */
+function isTestMode(){ return session && (session.mode === "daily" || session.mode === "exam"); }
+function startTest(items, L, mode){
+  padStrokes = [];
+  session = { items, title: (mode === "daily" ? "오늘 한 장 · " : "시험 · ") + L.name, levelId: L.id, mode, i: 0, results: [], revealed: false, padOn: true,
+    test: true, saved: items.map(() => []), submitted: false, sheetId: null, li: CONTENT.levels.indexOf(L) };
+  go(mode === "daily" ? "daily" : "practice");
+  setTimeout(() => { if(session && session.test && session.items[0]) playClip(session.items[0].text, "normal"); }, 60);
+}
+function saveTestStrokes(){ if(session && session.test && !session.submitted) session.saved[session.i] = cloneStrokes(padStrokes); }
+function testGo(i){
+  saveTestStrokes();
+  session.i = Math.max(0, Math.min(session.items.length - 1, i));
+  padStrokes = cloneStrokes(session.saved[session.i]);
+  stopAudio(); render(); window.scrollTo(0, 0);
+  setTimeout(() => { if(session && session.test && !session.submitted) playClip(session.items[session.i].text, "normal"); }, 60);
+}
+async function submitTest(){
+  const S = session;
+  if(!S || !S.test || S.submitted) return;
+  saveTestStrokes();
+  const items = S.items.map((it, k) => {
+    const snap = snapshotStrokes(S.saved[k]);
+    return { text: it.text, img: snap.img, empty: snap.empty, ok: null };
+  });
+  const L = findLevel(S.levelId) || { name: "", theme: "" };
+  const sheet = { id: newId("sh"), kind: S.mode, levelId: S.levelId, levelName: L.name, theme: L.theme || "", li: S.li,
+    date: dayKey(), at: new Date().toISOString(), status: "waiting", items, stickers: 0, gradedAt: null };
+  S.submitted = true; S.sheetId = sheet.id;
+  padStrokes = [];
+  stopAudio();
+  if(S.mode === "daily"){
+    store.daily = store.daily || { next: 0, done: 0 };
+    store.daily.next = (S.li + 1) % CONTENT.levels.length;
+    store.daily.done = (store.daily.done || 0) + 1;
+    store.daily.lastSubmitted = { levelId: S.levelId, at: sheet.at };
+    saveStore();
+  }
+  render(); window.scrollTo(0, 0);
+  await hwPutSheet(sheet);
+}
+function testNumsHTML(){
+  const S = session;
+  return '<div class="tnums">' + S.items.map((_, k) => {
+    const wrote = (k === S.i ? padStrokes : S.saved[k] || []).some(s => s.pts && s.pts.length);
+    return '<button class="tnum'+(k === S.i ? ' now' : '')+(wrote ? ' wrote' : '')+'" data-tgoto="'+k+'" aria-label="'+(k+1)+'번">'+(k+1)+'</button>';
+  }).join("") + '</div>';
+}
+function testBody(){
+  const S = session;
+  const last = S.i === S.items.length - 1;
+  return '<div class="testhead"><span class="testno">'+(S.i + 1)+'번</span><span class="muted">번호에 맞춰 써요. 앞 번호로 돌아가서 고칠 수도 있어요.</span></div>'
+    + testNumsHTML()
+    + '<div class="listen">'
+    + '<button class="btn big primary" data-listen="normal"><span class="spk ic-speaker"></span>듣기</button>'
+    + '<button class="btn big" data-listen="normal"><span class="spk ic-speakerDark"></span>다시 듣기</button>'
+    + '<button class="btn big" data-listen="slow"><span class="spk ic-speakerDark"></span>천천히 듣기</button></div>'
+    + '<div id="padBox" style="margin-bottom:14px"></div>'
+    + '<div class="row center testnav">'
+    + (S.i > 0 ? '<button class="btn big" data-tprev="1">← 앞 번호</button>' : '')
+    + (last ? '<button class="btn big lav" data-tsubmit="1">다 썼어요</button>' : '<button class="btn big lav" data-tnext="1">다음 →</button>')
+    + '</div>'
+    + (!last && S.i > 0 ? '' : '')
+    + (last ? '' : '<div class="row center" style="margin-top:8px"><button class="btn small" data-tsubmit="1">다 썼어요</button></div>');
+}
+function submittedHTML(sheetId, dailyMode){
+  const sh = findSheet(sheetId);
+  const graded = sh && sh.status === "graded";
+  if(graded) return gradedSheetHTML(sh, dailyMode);
+  return '<div class="sheet finish-sheet">'
+    + artHTML("happy", "art-finish")
+    + '<div class="eyebrow pill">'+(sh ? esc(sheetTitle(sh)) : '받아쓰기')+'</div>'
+    + '<h2 class="finish-title">다 썼어요!</h2>'
+    + '<p class="wait-msg">엄마에게 보여 주세요</p>'
+    + '<p class="muted">엄마가 채점하면 여기에서 결과를 볼 수 있어요.</p>'
+    + '<div class="badge-wait">엄마 채점 기다리는 중</div>'
+    + '<div class="row center" style="margin-top:18px"><button class="btn lav" data-go="home">표지로 돌아가기</button></div></div>';
+}
+function gradedSheetHTML(sh, dailyMode){
+  const correct = sh.items.filter(it => it.ok === true).length, total = sh.items.length;
+  const all = correct === total && total > 0;
+  return '<div class="sheet finish-sheet graded-sheet">'
+    + (all ? '<span class="stamp big">참<br>잘했어요</span>' : artHTML("happy", "art-finish"))
+    + '<div class="eyebrow pill">'+esc(sheetTitle(sh))+' · '+fmtDay(sh.date)+'</div>'
+    + '<h2 class="finish-title">채점 결과</h2>'
+    + '<div class="result-line">'+correct+'/'+total+' 맞음</div>'
+    + '<p class="muted">'+(all ? '모두 맞게 썼어요.' : '틀린 문장은 \'틀린 문장 다시 하기\'에 모아 두었어요.')+'</p>'
+    + '<div class="glist">' + sh.items.map((it, i) => '<div class="gitem"><div class="ghead"><span class="testno small">'+(i+1)+'번</span>'
+        + '<span class="mark '+(it.ok ? "ok" : "no")+'" aria-label="'+(it.ok ? "맞음" : "틀림")+'">'+(it.ok ? "" : "X")+'</span></div>'
+        + hwImgHTML(it.img, it.empty)
+        + '<div class="ganswer">'+esc(it.text)+' <button class="btn small" data-say="'+esc(it.text)+'">듣기</button></div></div>').join("") + '</div>'
+    + '<div class="row center" style="margin-top:18px"><button class="btn lav" data-go="home">표지로 돌아가기</button></div></div>';
+}
+
+/* ---------- 엄마 채점 ---------- */
+let gradeDraft = null; // { sheetId, marks: [] }
+function openGrade(id){
+  const sh = findSheet(id);
+  if(!sh) return;
+  gradeDraft = { sheetId: id, marks: sh.items.map(it => sh.status === "graded" ? it.ok : null) };
+  parentOK = true;
+  go("grade");
+}
+function gradeHTML(){
+  const sh = gradeDraft && findSheet(gradeDraft.sheetId);
+  if(!sh) return parentHTML();
+  const again = sh.status === "graded";
+  const left = gradeDraft.marks.filter(m => m === null).length;
+  return topBar("엄마 채점", "parent")
+    + '<div class="row" style="margin-bottom:10px"><span class="eyebrow">'+esc(sheetTitle(sh))+' · '+fmtDay(sh.date)+'</span></div>'
+    + '<p class="muted">아이가 쓴 글씨와 정답을 비교해서 문장마다 O 또는 X를 눌러 주세요. 그림을 누르면 크게 보여요.</p>'
+    + '<div class="gradelist">' + sh.items.map((it, i) => {
+      const m = gradeDraft.marks[i];
+      return '<div class="grow"><div class="gno"><span class="testno small">'+(i+1)+'번</span></div>'
+        + '<div class="ghw">' + hwImgHTML(it.img, it.empty) + '</div>'
+        + '<div class="gans"><div class="answer small-answer">'+esc(it.text)+'</div><button class="btn small" data-say="'+esc(it.text)+'">듣기</button></div>'
+        + '<div class="gbtns"><button class="btn ok'+(m === true ? ' picked-ok' : '')+'" data-gmark="'+i+'" data-v="ok">O</button>'
+        + '<button class="btn no'+(m === false ? ' picked-no' : '')+'" data-gmark="'+i+'" data-v="no">X</button></div></div>';
+    }).join("") + '</div>'
+    + '<div class="row center" style="margin-top:18px"><button class="btn big lav" data-gradedone="1" '+(left ? 'disabled' : '')+'>'+(again ? '채점 고치기 저장' : '채점 마치기')+'</button></div>'
+    + (left ? '<p class="muted small" style="text-align:center">아직 '+left+'문장을 채점하지 않았어요.</p>' : '');
+}
+async function finishGrade(){
+  const sh = gradeDraft && findSheet(gradeDraft.sheetId);
+  if(!sh || gradeDraft.marks.some(m => m === null)) return;
+  const first = sh.status !== "graded";
+  sh.items.forEach((it, i) => {
+    const ok = gradeDraft.marks[i] === true;
+    if(first){ record(it.text, ok); }
+    else if(it.ok !== ok){ setReviewOnly(it.text, !ok); }
+    it.ok = ok;
+  });
+  sh.status = "graded";
+  sh.gradedAt = new Date().toISOString();
+  const correct = sh.items.filter(it => it.ok).length, total = sh.items.length;
+  if(first){
+    if(sh.kind === "daily" || sh.kind === "exam"){
+      const st = store.levels[sh.levelId] || { runs: 0, best: 0 };
+      if(sh.kind === "daily"){ st.runs++; st.best = Math.max(st.best || 0, correct); st.last = { correct, total, at: sh.gradedAt }; store.levels[sh.levelId] = st; }
+    }
+    if(sh.kind === "exam") store.exams[sh.levelId] = { correct, total, at: sh.gradedAt };
+    saveStore();
+  }
+  await hwPutSheet(sh);
+  parentOK = true;
+  go("gradedresult", { sheetId: sh.id });
+}
+function setReviewOnly(text, wrong){
+  const st = store.stats[text] || { ok: 0, no: 0, review: false };
+  st.review = !!wrong;
+  store.stats[text] = st;
+  saveStore();
+}
+function gradedResultHTML(){
+  const sh = findSheet(view.sheetId);
+  if(!sh) return parentHTML();
+  const correct = sh.items.filter(it => it.ok === true).length, total = sh.items.length;
+  const all = correct === total && total > 0;
+  const g = grapeState();
+  return topBar("채점 결과", "parent")
+    + '<div class="sheet finish-sheet">'
+    + (all ? '<span class="stamp big">참<br>잘했어요</span>' : '')
+    + '<div class="eyebrow pill">'+esc(sheetTitle(sh))+'</div>'
+    + '<div class="result-line" style="margin-top:10px">'+correct+'/'+total+' 맞음</div>'
+    + '<p class="muted">이제 아이가 표지에서 채점 결과를 볼 수 있어요.</p>'
+    + '<div class="sticker-give"><div class="grape-mini">'+grapeImg(g.filled, 90)+'</div>'
+    + '<div><b>포도알 스티커 주기</b><div class="muted small">이 시험지에 준 스티커: '+(sh.stickers || 0)+'개 (최대 3개)</div>'
+    + '<div class="row" style="margin-top:8px"><button class="btn lav" data-give="'+sh.id+'" '+((sh.stickers || 0) >= 3 || g.filled >= GRAPE_TOTAL ? 'disabled' : '')+'>포도알 스티커 1개 주기</button>'
+    + '<button class="btn small" data-go="grapeparent">포도알 판 보기</button></div>'
+    + (g.filled >= GRAPE_TOTAL ? '<div class="muted small">포도알 판이 가득 찼어요. 포도알 판에서 새 판을 시작할 수 있어요.</div>' : '')
+    + '</div></div>'
+    + '<div class="row center" style="margin-top:14px"><button class="btn" data-grade="'+sh.id+'">채점 다시 보기</button><button class="btn lav" data-go="parent">부모님 보기로</button></div>'
+    + '</div>';
+}
+
+/* ---------- 포도알 스티커판 ---------- */
+const GRAPE_TOTAL = 30;
+function grapeState(){
+  store.grape = store.grape || { filled: 0, completed: 0, note: "" };
+  return store.grape;
+}
+function grapePositions(){
+  const rows = [6, 6, 5, 5, 4, 3, 1];
+  const out = [];
+  const dx = 40, dy = 35;
+  rows.forEach((n, r) => {
+    for(let k = 0; k < n; k++){
+      const x = 160 + (k - (n - 1) / 2) * dx + (r % 2 ? 0 : 0);
+      const y = 92 + r * dy;
+      out.push({ x, y });
+    }
+  });
+  return out;
+}
+function grapeSVG(filled, width){
+  const pos = grapePositions();
+  let s = '<svg class="grapesvg" viewBox="0 0 320 340" width="'+(width || 320)+'" xmlns="http://www.w3.org/2000/svg" aria-label="포도알 스티커판">';
+  s += '<path d="M160 70 C150 40 150 26 160 14" stroke="#9ccf8f" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M160 40 C186 20 214 26 222 44 C200 58 176 56 160 40 Z" fill="#bfe3b0" stroke="#8fc283" stroke-width="2.5" stroke-linejoin="round"/>';
+  s += '<path d="M160 46 C136 30 112 36 104 52 C124 64 146 60 160 46 Z" fill="#cdeac2" stroke="#8fc283" stroke-width="2.5" stroke-linejoin="round"/>';
+  // 송이 윤곽
+  s += '<path d="M52 96 C40 150 70 250 140 312 Q160 330 180 312 C250 250 280 150 268 96 C230 70 90 70 52 96 Z" fill="#fffdf8" stroke="#c9b8ea" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>';
+  pos.forEach((p, i) => {
+    if(i < filled){
+      s += '<g class="grape on" data-grape="'+i+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="17" fill="#9b7fd4" stroke="#7d62b8" stroke-width="2"/>'
+        + '<ellipse cx="'+(p.x - 6)+'" cy="'+(p.y - 7)+'" rx="5" ry="3.4" fill="#d9ccf5" opacity=".9" transform="rotate(-30 '+(p.x - 6)+' '+(p.y - 7)+')"/></g>';
+    } else {
+      s += '<circle class="grape" cx="'+p.x+'" cy="'+p.y+'" r="16" fill="#ffffff" stroke="#d8cdf0" stroke-width="2.2" stroke-dasharray="4 3"/>';
+    }
+  });
+  s += '</svg>';
+  return s;
+}
+function grapeImg(filled, width){
+  // 화면 만들기 도구는 svg 이름공간을 지원하지 않아서 그림 주소로 넣어요
+  const svg = grapeSVG(filled, width).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+  return '<div class="grapeimg" role="img" aria-label="포도알 스티커판" style="width:'+width+'px;background-image:url(\'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'\')"></div>';
+}
+function grapeHTML(parentMode){
+  const g = grapeState();
+  const full = g.filled >= GRAPE_TOTAL;
+  return topBar("포도알 판", parentMode ? "parent" : "home")
+    + '<div class="grapeboard">'
+    + '<div class="grape-top">'+artHTML("happy", "art-grape")+'<div><div class="eyebrow">포도알 스티커</div><h2 class="qtitle">'+g.filled+' / '+GRAPE_TOTAL+'</h2>'
+    + (g.note ? '<p class="grape-note">'+esc(g.note)+'</p>' : '')
+    + '<p class="muted small">포도송이 '+g.completed+'개 완성</p></div></div>'
+    + '<div class="grape-art">'+grapeImg(g.filled, 320)+'</div>'
+    + (parentMode
+      ? '<div class="grape-parent"><div class="row center"><button class="btn lav" data-grapeadd="1" '+(full ? 'disabled' : '')+'>포도알 스티커 1개 주기</button>'
+        + '<button class="btn" data-graperemove="1" '+(g.filled <= 0 ? 'disabled' : '')+'>스티커 1개 빼기</button>'
+        + (full ? '<button class="btn primary" data-grapenew="1">새 포도알 판 시작하기</button>' : '') + '</div>'
+        + '<div class="row center" style="margin-top:10px"><input id="grapeNote" class="noteinput" maxlength="40" placeholder="약속 메모 (예: 다 모으면 아이스크림)"><button class="btn small" data-grapesave="1">메모 저장</button></div>'
+        + '<p class="muted small" style="text-align:center">잘못 눌렀으면 스티커를 뺄 수 있어요.</p></div>'
+      : '<p class="muted" style="text-align:center">스티커는 엄마가 붙여 줘요.</p>')
+    + '</div>';
+}
+
+/* ---------- 부모님 보기: 확인 목록 ---------- */
+function effectiveOk(s){ return s.parentOk === true || s.parentOk === false ? s.parentOk : s.childOk; }
+function uncheckedCount(){
+  return hwShots.filter(s => s.parentOk !== true && s.parentOk !== false).length;
+}
+function reviewListHTML(){
+  const groups = [];
+  const map = {};
+  hwShots.slice().sort((a, b) => a.at < b.at ? 1 : -1).forEach(s => {
+    const key = s.date + "|" + s.label;
+    if(!map[key]){ map[key] = { date: s.date, label: s.label, items: [] }; groups.push(map[key]); }
+    map[key].items.push(s);
+  });
+  if(!groups.length) return '<p class="muted">아직 저장된 연습 글씨가 없어요.</p>';
+  return groups.map(gp => '<div class="rvgroup"><div class="rvhead">'+fmtDay(gp.date)+' · '+esc(gp.label)+'</div>'
+    + gp.items.map(s => {
+      const checked = s.parentOk === true || s.parentOk === false;
+      const disagree = checked && s.childOk !== null && s.childOk !== undefined && s.parentOk !== s.childOk;
+      const eff = effectiveOk(s);
+      return '<div class="rvitem'+(disagree ? ' disagree' : '')+'">'
+        + '<div class="rvhw">'+hwImgHTML(s.img, s.empty)+'</div>'
+        + '<div class="rvbody"><div class="answer small-answer">'+esc(s.text)+'</div>'
+        + '<div class="rvmeta"><span class="chip '+(s.childOk ? 'c-ok' : 'c-no')+'">아이 채점: '+(s.childOk === null || s.childOk === undefined ? '-' : (s.childOk ? 'O' : 'X'))+'</span>'
+        + (checked ? '<span class="chip mom">엄마 확인: '+(s.parentOk ? 'O' : 'X')+'</span>' : '<span class="chip wait">엄마 확인 전</span>')
+        + (disagree ? '<span class="chip diff">아이와 엄마 채점이 달라요</span>' : '') + '</div>'
+        + '<div class="row"><button class="btn small" data-say="'+esc(s.text)+'">듣기</button>'
+        + '<button class="btn small ok'+(checked && s.parentOk ? ' picked-ok' : '')+'" data-pmark="'+s.id+'" data-v="ok">O 맞음</button>'
+        + '<button class="btn small no'+(checked && !s.parentOk ? ' picked-no' : '')+'" data-pmark="'+s.id+'" data-v="no">X 틀림</button></div>'
+        + '</div></div>';
+    }).join("") + '</div>').join("");
+}
+function sheetsListHTML(){
+  if(!hwSheets.length) return '<p class="muted">아직 낸 받아쓰기가 없어요.</p>';
+  return '<div class="sheetlist">' + hwSheets.slice().sort((a, b) => a.at < b.at ? 1 : -1).map(s => {
+    const waiting = s.status === "waiting";
+    const correct = s.items.filter(it => it.ok === true).length;
+    return '<div class="sheetrow"><div><b>'+fmtDay(s.date)+' · '+esc(sheetTitle(s))+'</b><div class="muted small">'
+      + (waiting ? '<span class="badge-wait small">엄마 채점 기다리는 중</span>' : '채점함 · '+correct+'/'+s.items.length+' 맞음' + (s.stickers ? ' · 스티커 '+s.stickers+'개' : '')) + '</div></div>'
+      + '<button class="btn '+(waiting ? 'lav' : 'small')+'" data-grade="'+s.id+'">'+(waiting ? '채점하기' : '채점 다시 보기')+'</button></div>';
+  }).join("") + '</div>';
+}
+
+
+/* ---------- v6: 도우미 ---------- */
+let parentOK = false;
+let gateTarget = null;
+let holdTimer = null;
+function padIsLocked(){
+  return !!(session && session.revealed && (session.mode === "practice" || session.mode === "review"));
+}
+function drawGuide(ctx, w, h, cell, text){
+  const cols = Math.max(1, Math.floor((w + 1) / cell));
+  const chars = Array.from(String(text).replace(/\s+/g, " "));
+  ctx.save();
+  ctx.fillStyle = "rgba(120, 112, 140, 0.20)";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = Math.round(cell * 0.66) + 'px "Jua","GothicA1",sans-serif';
+  chars.forEach((ch, k) => {
+    if(ch === " ") return;
+    const cx = (k % cols) * cell + cell / 2;
+    const cy = Math.floor(k / cols) * cell + cell / 2;
+    if(cy > h) return;
+    ctx.fillText(ch, cx, cy + cell * 0.04);
+  });
+  ctx.restore();
+}
+function gateHTML(){
+  return topBar("부모님 보기", "home")
+    + '<div class="card gatebox"><h2 class="qtitle">부모님 확인</h2>'
+    + '<p class="muted">아래 버튼을 2초 동안 꾹 누르고 있으면 열려요.</p>'
+    + '<div class="row center"><button class="btn big lav" id="holdBtn">꾹 누르기</button></div>'
+    + '<div class="gatebar"><i id="gateFill"></i></div></div>';
+}
+function holdStart(){
+  const fill = document.getElementById("gateFill");
+  if(fill){ fill.classList.remove("run"); void fill.offsetWidth; fill.classList.add("run"); }
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(() => { holdTimer = null; parentOK = true; go("parent"); }, 2000);
+}
+function holdEnd(){
+  if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
+  const fill = document.getElementById("gateFill");
+  if(fill) fill.classList.remove("run");
+}
+app.addEventListener("pointerdown", e => {
+  const b = e.target.closest && e.target.closest("#holdBtn");
+  if(b){ e.preventDefault(); holdStart(); }
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => app.addEventListener(ev, () => { if(holdTimer) holdEnd(); }));
+function showZoom(el){
+  const box = document.createElement("div");
+  box.className = "zoombox";
+  const inner = document.createElement("div");
+  inner.className = "hwimg";
+  inner.style.backgroundImage = el.style.backgroundImage;
+  box.appendChild(inner);
+  box.addEventListener("click", () => { box.remove(); });
+  document.body.appendChild(box);
+}
+app.addEventListener("click", e => {
+  const z = e.target.closest && e.target.closest("[data-hwzoom]");
+  if(z) showZoom(z);
+});
+async function capturePracticeShot(){
+  const S = session;
+  if(!S || !(S.mode === "practice" || S.mode === "review")) return;
+  const it = S.items[S.i];
+  const snap = snapshotStrokes(padStrokes);
+  const shot = { id: newId("hw"), date: dayKey(), at: new Date().toISOString(), mode: S.mode,
+    label: S.mode === "review" ? "틀린 문장 다시 하기" : "급별 연습 · " + (S.title || ""),
+    text: it.text, childOk: null, parentOk: null, img: snap.img, empty: snap.empty };
+  S.shotId = shot.id;
+  await hwPutShot(shot);
+}
+async function parentMark(id, ok){
+  const s = hwShots.find(x => x.id === id);
+  if(!s) return;
+  s.parentOk = ok;
+  setReviewOnly(s.text, !ok);
+  await hwSaveShot(s);
+  render();
+}
+function giveSticker(sheetId){
+  const sh = findSheet(sheetId);
+  const g = grapeState();
+  if(!sh || (sh.stickers || 0) >= 3 || g.filled >= GRAPE_TOTAL) return;
+  sh.stickers = (sh.stickers || 0) + 1;
+  g.filled++;
+  saveStore();
+  hwPutSheet(sh);
+  render();
+}
 
 /* ---------- 그리기 ---------- */
 function render(){
@@ -1018,10 +1657,17 @@ function render(){
     }
     case "exam": html = examPickHTML(); break;
     case "examgrade": html = examGradeHTML(); break;
-    case "parent": html = parentHTML(); break;
+    case "parent": html = parentOK ? parentHTML() : gateHTML(); break;
+    case "grade": html = parentOK ? gradeHTML() : gateHTML(); break;
+    case "gradedresult": html = parentOK ? gradedResultHTML() : gateHTML(); break;
+    case "grape": html = grapeHTML(false); break;
+    case "grapeparent": html = parentOK ? grapeHTML(true) : gateHTML(); break;
+    case "sheetview": html = findSheet(view.sheetId) && findSheet(view.sheetId).status === "graded" ? gradedSheetHTML(findSheet(view.sheetId), false) : homeHTML(); break;
   }
   setHTML(app, html);
-  if((view.name === "practice" || (view.name === "daily" && daily && daily.wi >= daily.warm.length)) && session && session.padOn && session.i < session.items.length){
+  if(view.name === "grapeparent"){ const ni = document.getElementById("grapeNote"); if(ni) ni.value = grapeState().note || ""; }
+  const padView = view.name === "daily" ? (session && session.test && !session.submitted) : (view.name === "practice" && !(session && session.submitted) && !(session && session.mode === "gradedview"));
+  if(padView && session && session.padOn && session.i < session.items.length){
     const box = document.getElementById("padBox");
     if(box) mountPad(box);
   }
@@ -1033,7 +1679,22 @@ app.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
   const d = b.dataset;
-  if(d.go){ resetArmed = false; go(d.go); return; }
+  if(d.go){ resetArmed = false; if(d.go === "home") parentOK = false; go(d.go); return; }
+  if(d.gate){ resetArmed = false; parentOK = false; go("parent"); return; }
+  if(d.viewsheet){ go("sheetview", { sheetId: d.viewsheet }); return; }
+  if(d.grade){ openGrade(d.grade); return; }
+  if(d.gmark !== undefined){ if(gradeDraft){ gradeDraft.marks[+d.gmark] = d.v === "ok"; render(); } return; }
+  if(d.gradedone){ finishGrade(); return; }
+  if(d.tgoto !== undefined){ testGo(+d.tgoto); return; }
+  if(d.tprev){ testGo(session.i - 1); return; }
+  if(d.tnext){ testGo(session.i + 1); return; }
+  if(d.tsubmit){ submitTest(); return; }
+  if(d.give){ giveSticker(d.give); return; }
+  if(d.grapeadd){ const g = grapeState(); if(g.filled < GRAPE_TOTAL){ g.filled++; saveStore(); render(); } return; }
+  if(d.graperemove){ const g = grapeState(); if(g.filled > 0){ g.filled--; saveStore(); render(); } return; }
+  if(d.grapenew){ const g = grapeState(); if(g.filled >= GRAPE_TOTAL){ g.completed++; g.filled = 0; saveStore(); render(); } return; }
+  if(d.grapesave){ const ni = document.getElementById("grapeNote"); if(ni){ grapeState().note = ni.value.trim().slice(0, 40); saveStore(); render(); } return; }
+  if(d.pmark){ parentMark(d.pmark, d.v === "ok"); return; }
   if(d.daily){ startDaily(); return; }
   if(d.warmplay){ const it = daily.warm[daily.wi]; playClip(it.w, d.warmplay); return; }
   if(d.warmsplit){ daily.splitShown++; render(); return; }
@@ -1067,7 +1728,7 @@ app.addEventListener("click", e => {
   if(d.listen){ if(session) playClip(session.items[session.i].text, d.listen); return; }
   if(d.say){ playClip(d.say, "normal"); return; }
   if(d.pad){ session.padOn = !session.padOn; render(); return; }
-  if(d.reveal){ session.revealed = true; render(); return; }
+  if(d.reveal){ if(!session.revealed){ session.revealed = true; capturePracticeShot(); } render(); return; }
   if(d.mark){ mark(d.mark === "ok"); return; }
   if(d.examnext){
     padStrokes = [];
@@ -1077,7 +1738,7 @@ app.addEventListener("click", e => {
     else { exam.marks = session.items.map(() => null); go("examgrade"); }
     return;
   }
-  if(d.exam){ startExam(findLevel(d.exam)); return; }
+  if(d.exam){ const L = findLevel(d.exam); startTest(levelItems(L), L, "exam"); return; }
   if(d.exmark){ exam.marks[+d.exmark] = d.v === "ok"; render(); return; }
   if(d.examdone){
     session.results = session.items.map((it, i) => ({ text: it.text, ok: exam.marks[i] === true }));
@@ -1091,7 +1752,11 @@ app.addEventListener("click", e => {
   if(d.retrywrong){ startPractice(wrongList(), "틀린 문장 다시 하기", null, "review"); return; }
   if(d.reset){
     if(!resetArmed){ resetArmed = true; b.textContent = "정말 지울까요? 한 번 더 누르세요"; return; }
-    store = { levels: {}, stats: {}, exams: {}, daily: { next: 0, done: 0 } }; saveStore(); resetArmed = false; render(); return;
+    const grape = store.grape;
+    store = { levels: {}, stats: {}, exams: {}, daily: { next: 0, done: 0 } }; if(grape) store.grape = grape; saveStore();
+    const ds = hwShots.map(x => x.id), dh = hwSheets.map(x => x.id); hwShots = []; hwSheets = [];
+    hwPersist("shots", [], ds); hwPersist("sheets", [], dh);
+    resetArmed = false; render(); return;
   }
 });
 
@@ -1114,6 +1779,7 @@ document.addEventListener("dragstart", e => { e.preventDefault(); });
 document.addEventListener("selectstart", e => { const t = e.target; if(!(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA"))) e.preventDefault(); });
 document.addEventListener("gesturestart", e => { e.preventDefault(); });
 render();
+hwInit();
 
 </script>
 <script>

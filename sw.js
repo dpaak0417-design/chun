@@ -1,5 +1,5 @@
 /* 2학년 받아쓰기 서비스 워커: 앱 설치와 오프라인 사용 */
-const VERSION = "v5-1";
+const VERSION = "v6-1";
 const CACHE = "dictation2-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
