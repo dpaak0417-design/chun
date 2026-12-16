@@ -2,9 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f7f4fc">
 <title>2학년 받아쓰기 연습</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="받아쓰기">
+
 <style>
 
 /* ===== 귀여운 학습지 스타일 ===== */
@@ -311,6 +320,21 @@ h1,h2,h3,.btn,.tile b,.mini b,.choice,.bigword,.result-line,.built,.sound .j,.pa
   .listen{gap:8px}
   .listen .btn.big{padding-left:16px;padding-right:16px;font-size:22px}
 }
+
+/* v5: 끌림 막기 */
+html,body{overscroll-behavior:none;overscroll-behavior-y:none}
+html,body,.dapp,#app,.app{
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
+img,svg,.art{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:auto}
+button,.btn,.mini,.tile,.choice,.sound,summary,a{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+canvas.pad{touch-action:none;-ms-touch-action:none}
+
+/* v5: 아래 빈 여백 줄이기 */
+.app{padding-bottom:20px}
+@media (max-height:860px){ .sheet{padding-top:22px;padding-bottom:22px} .card{padding-top:16px;padding-bottom:16px} }
 </style>
 </head>
 <body>
@@ -711,7 +735,12 @@ function mountPad(container){
   const ctx = cv.getContext("2d");
   function resize(){
     const w = cv.parentElement.clientWidth;
-    const h = Math.max(260, Math.min(520, Math.round(window.innerHeight * 0.5)));
+    const vh = window.innerHeight || 800;
+    const top = cv.getBoundingClientRect().top + (window.scrollY || 0);
+    let h = Math.max(260, Math.min(520, Math.round(vh * 0.5)));
+    // 판 아래 '정답 보기' 버튼까지 한 화면에 들어오게 판 높이를 줄여요 (너무 작아지지는 않게)
+    const fit = Math.floor(vh - top - 140);
+    if (fit < h) h = Math.max(Math.min(h, 190), fit);
     const dpr = window.devicePixelRatio || 1;
     cv.style.height = h + "px";
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -1081,7 +1110,16 @@ function speakBuilt(ch){
 }
 
 window.addEventListener("resize", () => { if(pad && (view.name === "practice" || view.name === "daily")) pad.resize(); });
+document.addEventListener("dragstart", e => { e.preventDefault(); });
+document.addEventListener("selectstart", e => { const t = e.target; if(!(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA"))) e.preventDefault(); });
+document.addEventListener("gesturestart", e => { e.preventDefault(); });
 render();
+
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); });
+}
 </script>
 </body>
 </html>
