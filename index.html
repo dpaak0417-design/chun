@@ -482,6 +482,17 @@ canvas.pad{touch-action:none;-ms-touch-action:none}
   .cmpitem .btn.small{padding:4px 10px;font-size:16px}
   .tipcard.yi .tpic{width:64px;height:64px}
 }
+
+/* ===== v7.2 ===== */
+.pickbox h3{margin:16px 0 8px;color:#5b4b9a}
+.picknow{font-size:21px;margin:0 0 8px}
+.pickg.on{background:linear-gradient(#9a88e0,#8573d2);border-color:#8573d2;color:#fff}
+.picklevels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lvbtn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border-radius:18px;border:3px solid #ece6f6;background:#fff;cursor:pointer;min-height:70px;box-shadow:var(--shadow-sm);touch-action:manipulation}
+.lvbtn b{font-size:22px;font-family:"Jua","GothicA1",sans-serif;color:#3b3355}
+.lvbtn span{font-size:15px;color:#6f6787}
+.lvbtn small{position:absolute;right:8px;top:6px;font-size:13px;color:#a0663a;background:#fff1dc;border-radius:999px;padding:1px 8px}
+.lvbtn.on{border-color:#8573d2;background:#f1edfc}
 </style>
 </head>
 <body>
@@ -652,7 +663,7 @@ function syllableCount(word){ return Array.from(word).filter(ch => splitSyllable
 let view = { name: "home" };
 function go(name, extra){ stopAudio(); view = Object.assign({ name }, extra || {}); render(); window.scrollTo(0,0); }
 
-const TITLE_ICON = { "받침 소리 요령":"batchim", "비밀번호 바꾸기":"parent", "한글 발음표":"sounds", "받침 글자 쪼개 보기":"batchim", "글자 만들어 보기":"build", "받아쓰기 연습":"write", "받아쓰기 시험":"exam", "부모님 보기":"parent", "틀린 문장 다시 하기":"review", "답 맞춰 보기":"exam" };
+const TITLE_ICON = { "오늘 공부 학년·급 고르기":"write", "받침 소리 요령":"batchim", "비밀번호 바꾸기":"parent", "한글 발음표":"sounds", "받침 글자 쪼개 보기":"batchim", "글자 만들어 보기":"build", "받아쓰기 연습":"write", "받아쓰기 시험":"exam", "부모님 보기":"parent", "틀린 문장 다시 하기":"review", "답 맞춰 보기":"exam" };
 function topBar(title, back){
   const ic = TITLE_ICON[title];
   return '<div class="top">'
@@ -1004,7 +1015,7 @@ function mountPad(container){
   const wordMode = view.name === "words";
   const guideAllowed = wordMode || !!(session && (session.mode === "practice" || session.mode === "review"));
   const gOn = () => wordMode ? wordGuideOn : !!store.guideOn;
-  const cellOf = h => wordMode ? Math.max(90, Math.min(h - 20, Math.floor(cv.clientWidth / Math.max(3, Array.from(wordStep ? curWord() : '').length + 1)))) : Math.max(56, Math.round(h / 3));
+  const cellOf = (h, w) => wordMode ? Math.max(90, Math.min(h - 20, Math.floor(cv.clientWidth / Math.max(3, Array.from(wordStep ? curWord() : '').length + 1)))) : Math.max(56, Math.min(Math.round(h / 3), Math.floor(w / 4)));
   setHTML(container, '<div class="row" style="margin-bottom:8px"><b>화면에 써 보기</b><span class="muted small">손가락이나 펜으로 써요</span><span style="flex:1"></span>'
     + (guideAllowed ? '<button class="btn small" id="guideBtn">'+(gOn() ? '연한 글씨 가이드 끄기' : '연한 글씨 가이드 켜기')+'</button>' : '')
     + '<button class="btn small" id="gridBtn">칸 숨기기</button><button class="btn small" id="undoBtn"'+(locked ? ' disabled' : '')+'>한 획 지우기</button><button class="btn small" id="clearBtn"'+(locked ? ' disabled' : '')+'>지우기</button></div>'
@@ -1017,11 +1028,16 @@ function mountPad(container){
     const w = cv.parentElement.clientWidth;
     const vh = window.innerHeight || 800;
     const top = cv.getBoundingClientRect().top + (window.scrollY || 0);
-    let h = Math.max(260, Math.min(520, Math.round(vh * 0.5)));
-    // 판 아래 '정답 보기' 버튼까지 한 화면에 들어오게 판 높이를 줄여요 (너무 작아지지는 않게)
-    const fit = Math.floor(vh - top - 140);
-    if (fit < h) h = Math.max(Math.min(h, 190), fit);
+    let h;
     if (wordMode) h = Math.max(200, Math.min(280, Math.round(vh * 0.32)));
+    else {
+      // v7.2: 받아쓰기 쓰기 판을 예전보다 약 1.5배 크게 해요. 화면보다 길어지면 화면을 내려서 봐요.
+      const base = Math.max(260, Math.min(520, Math.round(vh * 0.5)));
+      const fit = Math.floor(vh - top - 140);
+      const old = fit < base ? Math.max(Math.min(base, 190), fit) : base;
+      h = Math.round(old * 1.5);
+      h = Math.min(h, 800);
+    }
     const dpr = window.devicePixelRatio || 1;
     cv.style.height = h + "px";
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -1033,7 +1049,7 @@ function mountPad(container){
     const w = cv.clientWidth, h = cv.clientHeight;
     ctx.clearRect(0,0,w,h);
     if(grid){
-      const cell = cellOf(h);
+      const cell = cellOf(h, w);
       ctx.strokeStyle = "#f2c9c9"; ctx.lineWidth = 1.5;
       ctx.beginPath();
       for(let x = 0; x <= w; x += cell){ ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); }
@@ -1047,7 +1063,7 @@ function mountPad(container){
     }
     if(guideAllowed && gOn()){
       const gt = wordMode ? (wordStep ? curWord() : null) : (session && session.items[session.i] ? session.items[session.i].text : null);
-      if(gt) drawGuide(ctx, w, h, cellOf(h), gt);
+      if(gt) drawGuide(ctx, w, h, cellOf(h, w), gt);
     }
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1f2a33";
     for(const s of strokes){
@@ -1298,6 +1314,11 @@ function parentHTML(){
     + (missed.length ? '<table class="stat"><tr><th>문장</th><th class="n">틀림</th><th class="n">맞음</th><th class="n">다시 쓸 목록</th></tr>'
       + missed.map(s => '<tr><td>'+esc(s.text)+' <button class="btn small" data-say="'+esc(s.text)+'">듣기</button></td><td class="n">'+s.no+'</td><td class="n">'+s.ok+'</td><td class="n">'+(s.review ? '있음' : '해결')+'</td></tr>').join("")+'</table>'
       : '<p class="muted">아직 틀린 문장이 없어요.</p>')
+    + '<h3>오늘 공부 학년·급 고르기</h3><div class="sheetrow"><div><b>지금 오늘 공부: '+esc(CONTENT.levels[nextLevelIndex()].name)+' · '+esc(CONTENT.levels[nextLevelIndex()].theme)+'</b>'
+    + '<div class="muted small">오늘 공부가 시작하는 학년과 급을 정해요. 바꿔도 기록은 지워지지 않아요. 이 기기에서만 바뀌어요.</div>'
+    + (dailyWaiting() ? '<div class="muted small">채점하지 않은 오늘 공부 시험지가 있어요. 급을 바꿔도 그 시험지는 그대로 채점할 수 있어요.</div>' : '') + '</div>'
+    + '<div class="row"><button class="btn lav" data-go="levelpick">학년·급 고르기</button></div></div>'
+    + (levelNotice ? '<div class="notice ok-notice">'+esc(levelNotice)+'</div>' : '')
     + '<h3>부모님 비밀번호</h3><div class="row"><button class="btn small" data-go="pinchange">비밀번호 바꾸기</button><span class="muted small">숫자 4자리 · 이 기기에만 저장돼요</span></div>'
     + '<h3>기록 지우기</h3><div class="row"><button class="btn small" data-reset="1">모든 기록 지우기</button><span class="muted small" id="resetMsg"></span></div>';
 }
@@ -2006,6 +2027,7 @@ function render(){
     case "tips": html = tipsHTML(); break;
     case "words": html = wordsHTML(); break;
     case "pinchange": html = parentOK ? pinChangeHTML() : gateHTML(); break;
+    case "levelpick": html = parentOK ? levelPickHTML() : gateHTML(); break;
     case "practice": html = practiceHTML(); break;
     case "review": {
       const w = wrongList();
@@ -2103,6 +2125,27 @@ function v7Click(d, b){
   return false;
 }
 
+let pickGrade = null, pickLevel = null, levelNotice = "";
+function levelPickHTML(){
+  const cur = nextLevelIndex();
+  const curL = CONTENT.levels[cur];
+  if(pickGrade === null) pickGrade = curL.grade || 2;
+  if(pickLevel === null) pickLevel = cur;
+  const ls = CONTENT.levels.map((L, i) => [L, i]).filter(([L]) => (L.grade || 2) === pickGrade);
+  const waiting = hwSheets.filter(s => s.kind === "daily" && s.status === "waiting");
+  return topBar("오늘 공부 학년·급 고르기", "parent")
+    + '<div class="card pickbox">'
+    + '<p class="picknow">지금 오늘 공부: <b>'+esc(curL.name)+'</b> · '+esc(curL.theme)+'</p>'
+    + (waiting.length ? '<div class="notice">채점을 기다리는 오늘 공부 시험지가 있어요 ('+esc(waiting.map(w => w.levelName).join(", "))+'). 급을 바꿔도 그 시험지는 그대로 채점할 수 있어요. 그 시험지를 채점해도 여기서 새로 정한 급은 바뀌지 않아요.</div>' : '')
+    + '<h3>1. 학년 고르기</h3><div class="row pickgrades">'
+    + [1, 2].map(g => '<button class="btn big pickg'+(pickGrade === g ? ' on' : '')+'" data-pickgrade="'+g+'">'+g+'학년</button>').join("") + '</div>'
+    + '<h3>2. 시작할 급 고르기</h3><div class="picklevels">'
+    + ls.map(([L, i]) => '<button class="lvbtn'+(pickLevel === i ? ' on' : '')+'" data-picklevel="'+i+'"><b>'+esc(L.short || L.name)+'</b><span>'+esc(L.theme)+'</span>'+(i === cur ? '<small>지금</small>' : '')+'</button>').join("")
+    + '</div>'
+    + '<p class="muted small">고른 급: <b>'+esc(CONTENT.levels[pickLevel].name)+' · '+esc(CONTENT.levels[pickLevel].theme)+'</b> · 바꾼 뒤에도 오늘 공부는 채점이 끝나면 다음 급으로 넘어가요. 기록은 지워지지 않아요.</p>'
+    + '<div class="row center" style="margin-top:12px"><button class="btn big lav" data-picksave="1">이 급으로 정하기</button><button class="btn" data-go="parent">그만두기</button></div>'
+    + '</div>';
+}
 function findLevel(id){ return CONTENT.levels.find(L => L.id === id); }
 
 app.addEventListener("click", e => {
@@ -2110,7 +2153,21 @@ app.addEventListener("click", e => {
   if(!b) return;
   const d = b.dataset;
   if(v7Click(d, b)) return;
-  if(d.go){ resetArmed = false; if(d.go === "home") parentOK = false; go(d.go); return; }
+  if(d.pickgrade){ pickGrade = +d.pickgrade; if(pickLevel === null || (CONTENT.levels[pickLevel].grade || 2) !== pickGrade){ pickLevel = CONTENT.levels.findIndex(L => (L.grade || 2) === pickGrade); } render(); return; }
+  if(d.picklevel !== undefined){ pickLevel = +d.picklevel; render(); return; }
+  if(d.picksave){
+    if(pickLevel !== null && pickLevel >= 0 && pickLevel < CONTENT.levels.length){
+      store.daily = store.daily || { next: 0, done: 0 };
+      const before = CONTENT.levels[nextLevelIndex()];
+      store.daily.next = pickLevel;
+      store.daily.setByParent = { levelId: CONTENT.levels[pickLevel].id, at: new Date().toISOString() };
+      saveStore();
+      levelNotice = "오늘 공부를 " + CONTENT.levels[pickLevel].name + "으로 정했어요." + (dailyWaiting() ? " 채점하지 않은 시험지는 그대로 채점할 수 있어요." : "");
+      pickLevel = null;
+    }
+    go("parent"); return;
+  }
+  if(d.go){ resetArmed = false; if(d.go === "levelpick"){ pickLevel = null; pickGrade = null; levelNotice = ""; } if(d.go === "home") parentOK = false; go(d.go); return; }
   if(d.gate){ resetArmed = false; parentOK = false; go("parent"); return; }
   if(d.viewsheet){ go("sheetview", { sheetId: d.viewsheet }); return; }
   if(d.grade){ openGrade(d.grade); return; }
