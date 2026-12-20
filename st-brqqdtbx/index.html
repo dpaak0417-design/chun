@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="인물 스냅 스튜디오">
+<meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)">
+<title>인물 스냅 스튜디오</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f1e2d2'/%3E%3Crect x='9' y='14' width='46' height='36' rx='5' fill='%234a3a2e'/%3E%3Crect x='14' y='19' width='36' height='26' rx='2' fill='%23f6e7cf'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23b5794a'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%232f2822'/%3E%3Ccircle cx='16' cy='16.5' r='1.6' fill='%23f6e7cf'/%3E%3Ccircle cx='22' cy='16.5' r='1.6' fill='%23f6e7cf'/%3E%3Ccircle cx='42' cy='47.5' r='1.6' fill='%23f6e7cf'/%3E%3Ccircle cx='48' cy='47.5' r='1.6' fill='%23f6e7cf'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f1e2d2'/%3E%3Crect x='9' y='14' width='46' height='36' rx='5' fill='%234a3a2e'/%3E%3Crect x='14' y='19' width='36' height='26' rx='2' fill='%23f6e7cf'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23b5794a'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%232f2822'/%3E%3C/svg%3E">
+<style>
+
+:root{--bg:#f6f1e8;--card:#fffdf8;--subtle:#efe7da;--line:#ddd1bf;--line2:#cdbfa9;--text:#2f2822;--muted:#6f6357;--faint:#948777;--accent:#8a5a3b;--accent-soft:#f1e2d2;--accent-deep:#6d4226;--primary:#4a3a2e;--on-primary:#fffaf2;--warn-bg:#fbeed6;--warn:#8a5a12;--ok-bg:#e3efdf;--ok:#2f6b34;--danger:#a33b2e;--shadow:0 1px 2px rgba(60,40,20,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#24201c;--subtle:#2d2823;--line:#3d362f;--line2:#4c443b;--text:#efe7dc;--muted:#b6a999;--faint:#8f8375;--accent:#d2a077;--accent-soft:#3a2e24;--accent-deep:#e6bb96;--primary:#e2d3c0;--on-primary:#241d17;--warn-bg:#3d3120;--warn:#f0c27a;--ok-bg:#243526;--ok:#9fd3a2;--danger:#f08a7a;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;font-size:15px;line-height:1.5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.subtle{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:12px}
+h1{font-size:25px;margin:0;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.small{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:11px;padding:10px 14px;font-size:14px;font-weight:600;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.big{padding:15px 16px;font-size:17px;border-radius:13px}
+.btn.block{width:100%}
+.sm{border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:9px;padding:6px 10px;font-size:13px;min-height:34px;display:inline-flex;align-items:center;position:relative;overflow:hidden}
+.sm.on{background:var(--accent-soft);color:var(--accent-deep)}
+.sm.danger{color:var(--danger)}
+.sm:disabled{opacity:.45}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:999px;padding:9px 13px;font-size:14px;line-height:1.2;min-height:38px}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+.chip.tab{font-weight:600;padding:10px 15px}
+.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 14px}
+@media (max-width:380px){.concepts{grid-template-columns:1fr}}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;text-align:left;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.concept::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--stripe,var(--accent))}
+.concept .t{font-size:19px;font-weight:700;display:block;margin-bottom:6px}
+.concept .d{font-size:13px;color:var(--muted);line-height:1.45;word-break:keep-all;display:block}
+.concept .f{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+.concept .f b{color:var(--accent);font-weight:600}
+.badge{font-size:15px;font-weight:700;padding:7px 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep)}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.preset{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.preset.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.preset .thumb{aspect-ratio:3/4;cursor:pointer;background:var(--subtle)}
+.preset .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.preset .nm{cursor:pointer;padding:12px 11px 6px;flex:1}
+.preset .nm b{display:block;font-size:14px;word-break:keep-all;line-height:1.35}
+.preset.on .nm b{color:var(--accent-deep)}
+.preset .nm span{display:block;font-size:12px;color:var(--muted);margin-top:4px;word-break:keep-all}
+.preset .acts{display:flex;gap:5px;padding:2px 9px 9px;flex-wrap:wrap}
+.preset .acts .sm{font-size:12px;padding:4px 8px;min-height:30px}
+.axis{padding:11px 0;border-top:1px solid var(--line)}
+.axis .hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.axis .hd .lb{font-size:14px;font-weight:600;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:11px 12px;font-size:16px}
+textarea{resize:vertical}
+.lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.pill{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--subtle);border:1px solid var(--line);color:var(--muted)}
+.pill.warn{background:var(--warn-bg);color:var(--warn);font-weight:600;border-color:transparent}
+.warnbox{background:var(--warn-bg);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.acc>button{width:100%;display:flex;align-items:center;gap:10px;padding:15px 16px;background:transparent;border:none;text-align:left;min-height:56px}
+.acc .ar{font-size:12px;color:var(--muted);width:14px}
+.acc .tt{display:block;font-size:15px;font-weight:600}
+.acc .bd{display:block;font-size:12px;color:var(--faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc .body{padding:0 16px 16px}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.refs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.refs .subtle{padding:8px}}
+.refbox{aspect-ratio:1/1;border-radius:10px;background:var(--card);border:1.5px dashed var(--line2);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;color:var(--faint);font-size:12px;text-align:center}
+.refbox img{width:100%;height:100%;object-fit:cover;display:block}
+.filein{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);border:0;padding:0;margin:-1px}
+.refbox .filein,.preset .filein,.sm .filein,label.filein-cover .filein{width:100%;height:100%;left:0;top:0;clip:auto;margin:0;cursor:pointer}
+label.filein-cover{position:relative;overflow:hidden}
+pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 0;user-select:text;-webkit-user-select:text}
+summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 20px}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:0}
+.cvwrap{display:flex;justify-content:center;background:#1c1a17;border-radius:10px;padding:8px}
+canvas{max-width:100%;max-height:520px;width:auto;height:auto;display:block;border-radius:4px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--primary);color:var(--on-primary);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:50;pointer-events:none;opacity:0;transition:opacity .18s;max-width:90vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.toast.show{opacity:1}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.st.done{background:var(--ok-bg);color:var(--ok)}
+.st.pending{background:var(--warn-bg);color:var(--warn)}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.resgrid img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.hist-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.foot{font-size:12px;color:var(--faint);text-align:center;margin-top:18px}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"><div style="padding:30px 0;text-align:center;color:#8a7c6c">불러오는 중…</div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const AXES = [
+  { key: "dist", label: "촬영 거리", opts: [
+    { v: "극단 클로즈업", en: "an extreme close-up framing that crops tightly on the face" },
+    { v: "클로즈업", en: "a close-up framing from the shoulders up" },
+    { v: "상반신", en: "an upper-body shot from the chest up" },
+    { v: "반신", en: "a half-body shot from the waist up" },
+    { v: "전신", en: "a full-body shot showing the whole figure" }
+  ] },
+  { key: "height", label: "카메라 높이", opts: [
+    { v: "버즈아이", en: "a bird's-eye view from directly above" },
+    { v: "하이앵글", en: "a high angle, camera looking down" },
+    { v: "아이레벨", en: "an eye-level camera" },
+    { v: "로우앵글", en: "a low angle, camera looking up" },
+    { v: "바닥 시점", en: "a ground-level viewpoint, camera resting near the floor" }
+  ] },
+  { key: "dir", label: "카메라 방향", opts: [
+    { v: "정면", en: "the subject faces the camera straight on" },
+    { v: "3-4", en: "the subject is turned three-quarters to the camera" },
+    { v: "옆얼굴", en: "a side profile view" },
+    { v: "어깨 너머", en: "shot over the subject's shoulder" },
+    { v: "뒤돌아보기", en: "the subject looks back over the shoulder toward the camera" },
+    { v: "뒷모습", en: "seen from behind, showing the back of the subject" }
+  ] },
+  { key: "tilt", label: "프레임 기울기", opts: [
+    { v: "수평", en: "the frame is level" },
+    { v: "살짝 기울임", en: "the frame is slightly tilted, a gentle Dutch angle" },
+    { v: "강하게 기울임", en: "the frame is strongly tilted, a pronounced Dutch angle" }
+  ] },
+  { key: "gaze", label: "시선", opts: [
+    { v: "렌즈", en: "the gaze meets the lens directly" },
+    { v: "옆", en: "the gaze drifts to the side" },
+    { v: "아래", en: "the gaze is lowered" },
+    { v: "먼 곳", en: "the gaze looks far into the distance" },
+    { v: "눈 감음", en: "the eyes are gently closed" },
+    { v: "카메라 회피", en: "the subject avoids the camera, turning the face away" }
+  ] },
+  { key: "pose", label: "몸 포즈", opts: [
+    { v: "서 있기", en: "standing naturally" },
+    { v: "걷다 멈춤", en: "caught mid-step, pausing while walking" },
+    { v: "기대기", en: "leaning against a wall or surface" },
+    { v: "턱 괴기", en: "resting the chin on one hand" },
+    { v: "쪼그려 앉기", en: "crouching down" },
+    { v: "엎드리기", en: "lying prone, propped up on the elbows" },
+    { v: "계단 앉기", en: "sitting on steps" },
+    { v: "난간 잡기", en: "holding onto a railing" },
+    { v: "창밖 보기", en: "looking out of a window" },
+    { v: "걸어가기", en: "walking toward or past the camera, caught mid-motion" },
+    { v: "옷매무새 다듬기", en: "adjusting clothing or an accessory with the hands" },
+    { v: "돌아서는 순간", en: "turning the head or body mid-motion" }
+  ] },
+  { key: "framing", label: "프레이밍 장치", opts: [
+    { v: "없음", en: "no foreground framing device" },
+    { v: "전경 블러·보케", en: "soft blurred foreground elements and bokeh" },
+    { v: "문·창틀 프레임", en: "framed by a doorway or window frame" },
+    { v: "선반 사이", en: "shot through the gap between shelves" },
+    { v: "거울·유리 반사", en: "seen through a mirror or glass reflection" },
+    { v: "커튼·나뭇잎 사이", en: "glimpsed between curtains or leaves" },
+    { v: "차창 프레임", en: "framed by a car window" }
+  ] },
+  { key: "hair", label: "머리 상태", opts: [
+    { v: "레퍼런스 그대로", en: "hair exactly as in the reference" },
+    { v: "바람에 날림", en: "hair blown by the wind" },
+    { v: "얼굴을 가리는 베일", en: "strands of hair falling like a veil across the face" },
+    { v: "젖은 머리", en: "wet hair" },
+    { v: "헝클어진 잔머리", en: "tousled hair with loose flyaway strands" },
+    { v: "햇빛 림라이트", en: "sunlight catching the hair as a warm rim light" }
+  ] },
+  { key: "place", label: "장소와 빛", opts: [
+    { v: "창가 황금빛", en: "beside a window in warm golden light" },
+    { v: "헌책방 오후", en: "inside an old used bookstore in the afternoon" },
+    { v: "육교 황혼", en: "on a pedestrian overpass at dusk" },
+    { v: "기차역 밤", en: "on a train station platform at night" },
+    { v: "방 안 플래시", en: "in a small room lit by direct on-camera flash" },
+    { v: "햇빛 거리", en: "on a sunlit street" },
+    { v: "비 오는 카페", en: "in a cafe by a rain-streaked window" },
+    { v: "심야 편의점", en: "outside a late-night convenience store under fluorescent light" },
+    { v: "바닷가 노을", en: "on a beach at sunset, backlit by the low sun" },
+    { v: "네온 골목", en: "in a narrow neon-lit alley at night" },
+    { v: "옥상 오후", en: "on a rooftop laundry terrace in the afternoon" },
+    { v: "지하철 안", en: "inside a subway car with reflections on the window" }
+  ] },
+  { key: "outfit", label: "의상", opts: [
+    { v: "레퍼런스 의상", en: "reference outfit" },
+    { v: "프리셋 의상", en: "preset outfit" },
+    { v: "직접 입력", en: "custom outfit" },
+    { v: "캐주얼 데일리", en: "relaxed everyday casual outfit: a simple cotton tee or knit with denim, natural lived-in drape" },
+    { v: "빈티지 아메카지", en: "vintage Japanese Amekaji workwear: a faded denim or khaki jacket over layered cotton, worn-in textures" },
+    { v: "교복·프레피", en: "classic East Asian school-uniform or preppy look: knit vest, crisp shirt, pleated skirt or tailored trousers" },
+    { v: "원피스·페미닌", en: "a soft vintage cotton or linen dress with an understated feminine silhouette and delicate fabric movement" },
+    { v: "미니멀 시크", en: "clean minimalist look: a monochrome coat or tailored knitwear with understated refined lines" },
+    { v: "스트릿·오버핏", en: "oversized vintage hoodie, jacket or loose streetwear silhouette with an effortless candid feel" },
+    { v: "실내 홈웨어", en: "cozy lived-in loungewear: a soft oversized tee or knit cardigan, relaxed indoor comfort" },
+    { v: "90년대 레트로", en: "1990s nostalgic street fashion: faded windbreaker, ribbed top and vintage denim in subtle retro tones" },
+    { v: "여행·리조트룩", en: "breezy travel attire: a light linen shirt and airy summer layers with a relaxed trip vibe" }
+  ] },
+  { key: "stock", label: "카메라·필름 바디", opts: [
+    { v: "2000년대 일본 CCD (기본)", en: "early-2000s Japanese compact CCD camera" },
+    { v: "Kodak Portra 400", en: "Kodak Portra 400 35mm film" },
+    { v: "Cinestill 800T", en: "Cinestill 800T tungsten film" },
+    { v: "Fujifilm Superia 400", en: "Fujifilm Superia 400 consumer film" },
+    { v: "Ilford HP5 흑백", en: "Ilford HP5 Plus black-and-white film" },
+    { v: "Polaroid SX-70", en: "Polaroid SX-70 instant film" },
+    { v: "90년대 일회용 카메라", en: "1990s disposable film camera" },
+    { v: "중형 120 필름", en: "medium format 120 film camera" },
+    { v: "Y2K 디카 플래시", en: "early-2000s Y2K compact digicam with harsh direct flash, slightly blown highlights and cool blue-shifted shadows" }
+  ] },
+  { key: "lens", label: "렌즈 화각·심도", opts: [
+    { v: "24mm 광각", en: "24mm wide-angle lens with slight edge stretch" },
+    { v: "28mm 스냅", en: "28mm snapshot lens, deep focus" },
+    { v: "35mm 다큐", en: "35mm documentary lens" },
+    { v: "50mm 표준", en: "50mm standard lens with natural perspective" },
+    { v: "85mm 인물", en: "85mm portrait lens with shallow depth of field" },
+    { v: "105mm 매크로", en: "105mm macro lens, very shallow focus on fine detail" }
+  ] },
+  { key: "mood", label: "표정·분위기", opts: [
+    { v: "무심·담담", en: "a calm, indifferent expression" },
+    { v: "몽환·아련", en: "a dreamy, wistful mood" },
+    { v: "살짝 미소", en: "a faint, subtle smile" },
+    { v: "멍한 시선", en: "an absent-minded, vacant look" },
+    { v: "수줍음", en: "a shy, slightly bashful expression" },
+    { v: "고요한 긴장감", en: "a quiet, restrained tension" },
+    { v: "자연스러운 웃음", en: "a natural, genuine laugh" }
+  ] },
+  { key: "weather", label: "날씨·시간대", opts: [
+    { v: "맑은 오후", en: "a clear afternoon" },
+    { v: "골든아워", en: "golden hour" },
+    { v: "블루아워", en: "blue hour" },
+    { v: "흐림·안개", en: "overcast, misty weather" },
+    { v: "비·젖은 노면", en: "rain with wet, reflective pavement" },
+    { v: "심야 인공조명", en: "late night under artificial light" }
+  ] },
+  { key: "prop", label: "소품·손동작", opts: [
+    { v: "없음", en: "no props" },
+    { v: "필름 카메라 들기", en: "holding a small film camera in the hands" },
+    { v: "유선 이어폰", en: "wearing wired earphones" },
+    { v: "커피잔·음료", en: "holding a coffee cup or drink" },
+    { v: "투명 우산", en: "holding a clear transparent umbrella" },
+    { v: "머리카락 정리", en: "tucking or brushing hair back with one hand" },
+    { v: "책·잡지 들기", en: "holding a book or magazine" },
+    { v: "가방 끈 잡기", en: "holding the strap of a shoulder bag" }
+  ] },
+  { key: "colorMood", label: "색감 무드", opts: [
+    { v: "기본 (필름 그대로)", en: "" },
+    { v: "일본 청량 민트", en: "fresh Japanese mint-green and airy cyan color mood" },
+    { v: "90년대 홍콩 딥그린", en: "1990s Hong Kong deep green and amber color mood" },
+    { v: "따뜻한 코닥 옐로", en: "warm Kodak yellow color mood" },
+    { v: "물 빠진 파스텔", en: "faded pastel color mood" },
+    { v: "쿨 블루 새벽", en: "cool blue dawn color mood" },
+    { v: "빈티지 세피아", en: "vintage sepia color mood" }
+  ] },
+  { key: "composition", label: "구도·여백", opts: [
+    { v: "자연스럽게", en: "a natural, unforced composition" },
+    { v: "중앙 집중", en: "the subject centered in the frame" },
+    { v: "삼분할 여백", en: "rule-of-thirds composition with open negative space" },
+    { v: "인물 작게 환경 강조", en: "the subject small in the frame, emphasizing the surrounding environment" },
+    { v: "피사체 화면 끝 배치", en: "the subject placed near the edge of the frame" },
+    { v: "대각선 리딩라인", en: "diagonal leading lines guiding the eye to the subject" }
+  ] },
+  { key: "light", label: "광원 종류", opts: [
+    { v: "자연광 기본", en: "natural ambient light" },
+    { v: "창문 자연광", en: "natural window light" },
+    { v: "네온사인", en: "neon sign light" },
+    { v: "자판기 불빛", en: "the glow of a vending machine" },
+    { v: "가로등", en: "street lamp light" },
+    { v: "직사 플래시", en: "direct on-camera flash" },
+    { v: "형광등", en: "fluorescent light" },
+    { v: "노을 역광", en: "sunset backlight" }
+  ] },
+  { key: "makeup", label: "화장 정도", opts: [
+    { v: "레퍼런스 그대로", en: "keep the makeup exactly as it appears in the face reference, without altering it" },
+    { v: "완전 민낯·노메이크업", en: "a bare natural face with no visible makeup, untouched eyebrows and natural lip tone" },
+    { v: "꾸안꾸 자연 메이크업", en: "barely-there, effortless everyday makeup with a light sheer base that still shows real skin texture and a soft muted lip tint" },
+    { v: "투명 글로우·립포인트", en: "fresh, dewy translucent skin with a natural sheen and a subtle soft-tinted lip as the focal point, no heavy foundation" },
+    { v: "90년대 필름 매트 메이크업", en: "understated 1990s analog editorial matte makeup with a soft muted rose-brown lip, natural brows and soft blush" },
+    { v: "시크 스모키·분위기 메이크업", en: "moody editorial makeup with softly smudged eye definition and muted tones, a chic film-still atmosphere without heavy retouching" }
+  ] }
+];
+const SLIDERS = [
+  { key: "grain", label: "그레인", desc: "필름 특유의 자글자글한 입자감" },
+  { key: "halation", label: "할레이션·블루밍", desc: "밝은 빛 주변이 붉거나 부드럽게 번지는 느낌" },
+  { key: "temp", label: "색온도", hint: "따뜻함 ↔ 틸", desc: "낮으면 따뜻하고 노란빛, 높으면 차갑고 푸른 틸빛" },
+  { key: "sat", label: "채도", desc: "색의 진하기 (낮을수록 물 빠진 빈티지 색감)" },
+  { key: "contrast", label: "대비·블랙레벨", desc: "밝고 어두운 차이 (높을수록 또렷하고 묵직함)" },
+  { key: "soft", label: "소프트 포커스", desc: "윤곽을 몽환적으로 살짝 흐려주는 효과" },
+  { key: "vignette", label: "비네트", desc: "사진 네 모서리가 자연스럽게 어두워지는 효과" },
+  { key: "dust", label: "먼지·스크래치", desc: "오래된 필름 인화 같은 미세한 먼지와 긁힘" },
+  { key: "chroma", label: "색수차", desc: "경계선에 빨강·파랑 빛이 미세하게 어긋나는 렌즈 느낌" },
+  { key: "flash", label: "플래시 강도", desc: "어두운 곳에서 카메라 플래시를 정면으로 터뜨린 느낌" },
+  { key: "motion", label: "모션 블러", desc: "움직임이나 손떨림이 살짝 잔상으로 남는 효과" },
+  { key: "exposure", label: "노출", desc: "사진 전체의 밝기 (어둡게 ↔ 밝게)" }
+];
+function sl(grain, halation, temp, sat, contrast, soft, vignette, dust, chroma, flash, motion, exposure) {
+  return { grain, halation, temp, sat, contrast, soft, vignette, dust, chroma, flash, motion, exposure };
+}
+const FILM_PRESETS = [
+  { name: "황금빛 창가", sliders: sl(45, 55, 15, 55, 45, 30, 35, 20, 15, 0, 0, 55) },
+  { name: "틸 CCD 밤", sliders: sl(55, 40, 85, 50, 60, 15, 45, 15, 35, 20, 10, 40) },
+  { name: "직접 플래시", sliders: sl(50, 35, 40, 60, 70, 5, 55, 20, 20, 90, 0, 60) },
+  { name: "블루아워", sliders: sl(50, 45, 80, 45, 50, 25, 40, 10, 20, 0, 10, 42) },
+  { name: "저조도 그레인", sliders: sl(88, 30, 50, 40, 65, 20, 50, 30, 20, 10, 20, 30) },
+  { name: "포트라 소프트", sliders: sl(30, 40, 25, 45, 35, 45, 25, 10, 10, 0, 0, 58) },
+  { name: "시네스틸 네온", sliders: sl(60, 80, 70, 70, 60, 10, 40, 15, 40, 5, 15, 45) },
+  { name: "흑백 누아르", sliders: sl(70, 20, 50, 0, 85, 10, 60, 35, 0, 0, 5, 40) },
+  { name: "Y2K 디카 플래시", sliders: sl(45, 70, 62, 68, 72, 12, 62, 8, 25, 92, 5, 66) }
+];
+function ax(dist, height, dir, tilt, gaze, pose, framing, hair, place, outfit, stock, lens, mood, weather, prop, colorMood, composition, light, makeup) {
+  return { dist, height, dir, tilt, gaze, pose, framing, hair, place, outfit, stock, lens, mood, weather, prop, colorMood, composition, light, makeup };
+}
+const CCD = "2000년대 일본 CCD (기본)";
+const RECIPES = [
+  { name: "선반 사이 역광", axes: ax("클로즈업", "아이레벨", "정면", "수평", "렌즈", "서 있기", "선반 사이", "햇빛 림라이트", "헌책방 오후", "레퍼런스 의상", CCD, "50mm 표준", "무심·담담", "맑은 오후", "없음", "따뜻한 코닥 옐로", "삼분할 여백", "창문 자연광", "레퍼런스 그대로"), scene: "Standing between tall shelves, strong backlight streaming through the gap behind, dust particles glowing in the light.", outfit: "a simple knit sweater", sliders: sl(50, 65, 20, 50, 55, 25, 40, 20, 20, 0, 0, 50), film: "황금빛 창가" },
+  { name: "창틀 턱 괴기", axes: ax("상반신", "아이레벨", "3-4", "수평", "먼 곳", "턱 괴기", "문·창틀 프레임", "레퍼런스 그대로", "창가 황금빛", "레퍼런스 의상", "Kodak Portra 400", "50mm 표준", "몽환·아련", "골든아워", "없음", "따뜻한 코닥 옐로", "삼분할 여백", "창문 자연광", "꾸안꾸 자연 메이크업"), scene: "Leaning on a wooden window sill with the chin resting on one hand, late afternoon golden sunlight falling across the face.", outfit: "a loose linen shirt", sliders: sl(40, 55, 15, 50, 40, 35, 30, 15, 10, 0, 0, 58), film: "포트라 소프트" },
+  { name: "헌책방 쪼그리기", axes: ax("전신", "하이앵글", "3-4", "수평", "아래", "쪼그려 앉기", "없음", "레퍼런스 그대로", "헌책방 오후", "프리셋 의상", "Fujifilm Superia 400", "35mm 다큐", "멍한 시선", "맑은 오후", "책·잡지 들기", "따뜻한 코닥 옐로", "인물 작게 환경 강조", "자연광 기본", "레퍼런스 그대로"), scene: "Crouching in a narrow aisle of an old used bookstore, holding an open book, stacks of worn paperbacks around.", outfit: "an oversized cardigan over a long skirt", sliders: sl(50, 30, 30, 55, 50, 15, 35, 25, 15, 0, 0, 48), film: "황금빛 창가" },
+  { name: "사물함 복도 역광", axes: ax("반신", "아이레벨", "정면", "수평", "렌즈", "기대기", "없음", "햇빛 림라이트", "창가 황금빛", "프리셋 의상", CCD, "35mm 다큐", "고요한 긴장감", "골든아워", "가방 끈 잡기", "물 빠진 파스텔", "대각선 리딩라인", "창문 자연광", "꾸안꾸 자연 메이크업"), scene: "Leaning against a row of metal lockers in a school corridor, backlight from the far window creating a glowing rim.", outfit: "a plain school-style blazer with a white shirt", sliders: sl(55, 60, 25, 50, 55, 20, 40, 20, 25, 0, 5, 52), film: "황금빛 창가" },
+  { name: "육교 황혼 블루아워", axes: ax("전신", "로우앵글", "정면", "살짝 기울임", "먼 곳", "난간 잡기", "없음", "바람에 날림", "육교 황혼", "레퍼런스 의상", CCD, "28mm 스냅", "몽환·아련", "블루아워", "없음", "쿨 블루 새벽", "인물 작게 환경 강조", "가로등", "레퍼런스 그대로"), scene: "Standing on a pedestrian overpass at blue hour, holding the railing, city lights beginning to glow below.", outfit: "", sliders: sl(50, 45, 80, 45, 50, 25, 40, 10, 20, 0, 10, 42), film: "블루아워" },
+  { name: "차 안 카메라 들기", axes: ax("상반신", "아이레벨", "정면", "살짝 기울임", "렌즈", "서 있기", "차창 프레임", "레퍼런스 그대로", "방 안 플래시", "레퍼런스 의상", "90년대 일회용 카메라", "28mm 스냅", "살짝 미소", "심야 인공조명", "필름 카메라 들기", "기본 (필름 그대로)", "중앙 집중", "직사 플래시", "90년대 필름 매트 메이크업"), scene: "Sitting in the passenger seat of a car at night, holding a small camera up, streetlights blurred through the window.", outfit: "", sliders: sl(55, 40, 45, 55, 65, 10, 50, 20, 20, 80, 5, 55), film: "직접 플래시" },
+  { name: "기차역 밤 뒤돌아보기", axes: ax("반신", "아이레벨", "뒤돌아보기", "수평", "렌즈", "걷다 멈춤", "전경 블러·보케", "바람에 날림", "기차역 밤", "레퍼런스 의상", "Cinestill 800T", "50mm 표준", "무심·담담", "심야 인공조명", "가방 끈 잡기", "기본 (필름 그대로)", "삼분할 여백", "형광등", "레퍼런스 그대로"), scene: "Pausing on a train station platform at night and turning back, fluorescent platform lights and blurred train windows behind.", outfit: "", sliders: sl(60, 75, 70, 60, 60, 10, 40, 15, 35, 5, 15, 42), film: "시네스틸 네온" },
+  { name: "다다미 플래시 엎드리기", axes: ax("상반신", "하이앵글", "정면", "수평", "렌즈", "엎드리기", "없음", "헝클어진 잔머리", "방 안 플래시", "프리셋 의상", CCD, "35mm 다큐", "멍한 시선", "심야 인공조명", "없음", "기본 (필름 그대로)", "중앙 집중", "직사 플래시", "완전 민낯·노메이크업"), scene: "Lying prone on tatami mats in a small room, propped on the elbows, lit by a harsh direct flash with a hard shadow behind.", outfit: "a soft oversized T-shirt", sliders: sl(55, 30, 40, 55, 70, 5, 55, 25, 20, 90, 0, 58), film: "직접 플래시" },
+  { name: "머리카락 베일 극단 클로즈업", axes: ax("극단 클로즈업", "아이레벨", "3-4", "수평", "옆", "서 있기", "없음", "얼굴을 가리는 베일", "창가 황금빛", "레퍼런스 의상", "Kodak Portra 400", "85mm 인물", "몽환·아련", "골든아워", "머리카락 정리", "물 빠진 파스텔", "피사체 화면 끝 배치", "창문 자연광", "투명 글로우·립포인트"), scene: "An intimate extreme close-up by a window, strands of hair veiling part of the face, soft golden light.", outfit: "", sliders: sl(40, 50, 20, 45, 40, 45, 30, 10, 15, 0, 0, 58), film: "포트라 소프트" },
+  { name: "햇빛 거리 하이앵글", axes: ax("전신", "하이앵글", "정면", "살짝 기울임", "렌즈", "걷다 멈춤", "없음", "햇빛 림라이트", "햇빛 거리", "레퍼런스 의상", "Fujifilm Superia 400", "28mm 스냅", "자연스러운 웃음", "맑은 오후", "없음", "일본 청량 민트", "대각선 리딩라인", "자연광 기본", "투명 글로우·립포인트"), scene: "Pausing mid-walk on a sunlit street, shot from above, crisp shadows on the pavement.", outfit: "", sliders: sl(45, 35, 30, 60, 55, 10, 35, 15, 15, 0, 10, 55), film: "황금빛 창가" },
+  { name: "기울어진 프레임 옆 시선", axes: ax("클로즈업", "아이레벨", "3-4", "강하게 기울임", "옆", "기대기", "전경 블러·보케", "레퍼런스 그대로", "창가 황금빛", "레퍼런스 의상", CCD, "50mm 표준", "고요한 긴장감", "맑은 오후", "없음", "일본 청량 민트", "피사체 화면 끝 배치", "창문 자연광", "레퍼런스 그대로"), scene: "Leaning near a window, a strongly tilted frame, blurred foreground shapes, quiet afternoon light.", outfit: "", sliders: sl(50, 40, 30, 50, 55, 20, 40, 20, 20, 0, 0, 50), film: "황금빛 창가" },
+  { name: "어깨 너머 돌아보기", axes: ax("상반신", "아이레벨", "어깨 너머", "수평", "렌즈", "서 있기", "없음", "바람에 날림", "햇빛 거리", "레퍼런스 의상", CCD, "85mm 인물", "수줍음", "골든아워", "머리카락 정리", "따뜻한 코닥 옐로", "삼분할 여백", "노을 역광", "꾸안꾸 자연 메이크업"), scene: "Seen from behind over the shoulder, turning back to glance at the camera on a quiet street in warm late light.", outfit: "", sliders: sl(50, 50, 20, 50, 50, 25, 35, 15, 15, 0, 5, 55), film: "황금빛 창가" },
+  { name: "비 오는 카페 창가", axes: ax("상반신", "아이레벨", "3-4", "수평", "먼 곳", "턱 괴기", "문·창틀 프레임", "레퍼런스 그대로", "비 오는 카페", "레퍼런스 의상", "Kodak Portra 400", "50mm 표준", "몽환·아련", "비·젖은 노면", "커피잔·음료", "물 빠진 파스텔", "삼분할 여백", "창문 자연광", "꾸안꾸 자연 메이크업"), scene: "Sitting by a cafe window on a rainy day, raindrops on the glass, blurred umbrellas outside, a cup on the table.", outfit: "", sliders: sl(45, 35, 40, 40, 45, 30, 40, 15, 10, 0, 0, 48), film: "포트라 소프트" },
+  { name: "심야 편의점 형광등", axes: ax("반신", "아이레벨", "정면", "수평", "렌즈", "서 있기", "문·창틀 프레임", "헝클어진 잔머리", "심야 편의점", "레퍼런스 의상", CCD, "28mm 스냅", "무심·담담", "심야 인공조명", "커피잔·음료", "기본 (필름 그대로)", "중앙 집중", "형광등", "레퍼런스 그대로"), scene: "Standing outside a late-night convenience store, cold fluorescent light spilling through the glass, dark street around.", outfit: "", sliders: sl(60, 40, 80, 50, 60, 10, 45, 20, 35, 15, 5, 45), film: "틸 CCD 밤" },
+  { name: "바닷가 노을 역광", axes: ax("반신", "아이레벨", "뒷모습", "수평", "먼 곳", "서 있기", "없음", "바람에 날림", "바닷가 노을", "레퍼런스 의상", "Kodak Portra 400", "50mm 표준", "몽환·아련", "골든아워", "없음", "따뜻한 코닥 옐로", "인물 작게 환경 강조", "노을 역광", "투명 글로우·립포인트"), scene: "Standing at the edge of the sea at sunset, seen from behind, the low sun flaring over the horizon, wind moving the hair.", outfit: "", sliders: sl(40, 75, 10, 55, 45, 35, 30, 10, 20, 0, 5, 55), film: "황금빛 창가" },
+  { name: "홍콩 네온 골목 밤", axes: ax("반신", "아이레벨", "정면", "살짝 기울임", "옆", "기대기", "전경 블러·보케", "레퍼런스 그대로", "네온 골목", "프리셋 의상", "Cinestill 800T", "35mm 다큐", "고요한 긴장감", "심야 인공조명", "없음", "90년대 홍콩 딥그린", "대각선 리딩라인", "네온사인", "시크 스모키·분위기 메이크업"), scene: "Leaning against a wall in a narrow alley crowded with glowing neon signs, reflections on damp ground.", outfit: "a dark jacket over a plain top", sliders: sl(60, 80, 70, 70, 60, 10, 40, 15, 40, 5, 15, 45), film: "시네스틸 네온" },
+  { name: "옥상 빨래터 오후", axes: ax("전신", "아이레벨", "3-4", "수평", "아래", "서 있기", "없음", "바람에 날림", "옥상 오후", "프리셋 의상", "Fujifilm Superia 400", "35mm 다큐", "살짝 미소", "맑은 오후", "없음", "일본 청량 민트", "인물 작게 환경 강조", "자연광 기본", "투명 글로우·립포인트"), scene: "On a rooftop laundry terrace in the afternoon, white sheets hanging on lines swaying in the breeze, clear sky.", outfit: "a light cotton dress", sliders: sl(45, 40, 30, 55, 45, 20, 30, 15, 10, 0, 5, 58), film: "황금빛 창가" },
+  { name: "지하철 창문 반사", axes: ax("클로즈업", "아이레벨", "옆얼굴", "수평", "먼 곳", "창밖 보기", "거울·유리 반사", "레퍼런스 그대로", "지하철 안", "레퍼런스 의상", CCD, "50mm 표준", "멍한 시선", "심야 인공조명", "유선 이어폰", "쿨 블루 새벽", "피사체 화면 끝 배치", "형광등", "레퍼런스 그대로"), scene: "Sitting in a subway car, profile reflected in the dark window, passing tunnel lights streaking across the glass.", outfit: "", sliders: sl(55, 35, 75, 45, 55, 20, 45, 15, 25, 0, 25, 42), film: "틸 CCD 밤" }
+];
+const DEFAULT_AXES = { ...RECIPES[0].axes };
+const DEFAULT_SLIDERS = { ...RECIPES[0].sliders };
+const CORE_AXES = ["place", "outfit", "mood", "makeup"];
+function mkRecipe(base, p) {
+  return { name: p.name, axes: { ...base, ...p.set }, scene: p.scene, outfit: p.outfit ?? "", sliders: p.sliders, film: p.film };
+}
+const HANBOK_BASE = { dist: "반신", height: "아이레벨", dir: "3-4", tilt: "수평", gaze: "옆", pose: "서 있기", framing: "없음", hair: "레퍼런스 그대로", place: "경복궁 회랑", outfit: "프리셋 의상", stock: "Kodak Portra 400", lens: "85mm 인물", mood: "무심·담담", weather: "맑은 오후", prop: "없음", colorMood: "기본 (필름 그대로)", composition: "삼분할 여백", light: "자연광 기본", makeup: "꾸안꾸 자연 메이크업" };
+const SELFIE_BASE = { dist: "상반신", height: "아이레벨", dir: "정면", tilt: "수평", gaze: "렌즈", pose: "서 있기", framing: "없음", hair: "레퍼런스 그대로", place: "카페 창가", outfit: "레퍼런스 의상", stock: "아이폰 전면 카메라", lens: "스마트폰 1x 셀카", mood: "살짝 미소", weather: "맑은 오후", prop: "없음", colorMood: "기본 (필름 그대로)", composition: "자연스럽게", light: "창문 자연광", makeup: "꾸안꾸 자연 메이크업" };
+const EDITORIAL_BASE = { dist: "반신", height: "아이레벨", dir: "정면", tilt: "수평", gaze: "렌즈", pose: "서 있기", framing: "없음", hair: "레퍼런스 그대로", place: "화이트 호리존 스튜디오", outfit: "프리셋 의상", stock: "중형 디지털 스튜디오 카메라", lens: "85mm 인물", mood: "무심·담담", weather: "맑은 오후", prop: "없음", colorMood: "기본 (필름 그대로)", composition: "중앙 집중", light: "자연광 기본", makeup: "투명 글로우·립포인트" };
+const HANBOK_RECIPES = [
+  { name: "경복궁 햇살 회랑", set: { place: "경복궁 회랑", dist: "전신", pose: "걸어가기", gaze: "옆" }, scene: "Walking slowly along the wooden corridor of Gyeongbokgung Palace in clear afternoon sunlight, painted dancheong beams overhead.", outfit: "a pastel jeogori and chima hanbok", sliders: sl(30, 35, 30, 50, 45, 15, 25, 8, 8, 0, 5, 56), film: "고궁 맑은 자연광" },
+  { name: "한옥 마루 오후", set: { place: "한옥 마루", pose: "계단 앉기", gaze: "먼 곳", dist: "반신" }, scene: "Sitting on the wooden maru porch of a hanok, soft afternoon light through paper doors, a quiet courtyard garden beyond.", outfit: "an elegant ivory-white hanbok", sliders: sl(32, 40, 25, 45, 40, 25, 25, 8, 8, 0, 0, 56), film: "고궁 맑은 자연광" },
+  { name: "벚꽃 돌담길", set: { place: "벚꽃 돌담길", dist: "전신", pose: "걷다 멈춤", prop: "꽃가지", weather: "맑은 오후" }, scene: "Pausing on a stone-wall lane under blooming cherry blossoms, petals drifting in the air.", outfit: "a pastel pink and white chima jeogori", sliders: sl(28, 45, 25, 48, 38, 30, 22, 5, 8, 0, 5, 60), film: "고궁 맑은 자연광" },
+  { name: "눈 내리는 고궁", set: { place: "눈 내리는 고궁", dist: "전신", outfit: "겨울 털배자·두루마기", weather: "흐림·안개", prop: "기름종이 우산", hair: "레퍼런스 그대로" }, scene: "Standing in a palace courtyard as snow falls, holding an oil-paper umbrella, snow resting on tiled roofs.", sliders: sl(30, 30, 72, 30, 40, 20, 25, 8, 5, 0, 0, 62), film: "청아한 겨울 설경" },
+  { name: "연등 야경", set: { place: "연등 밤거리", weather: "심야 인공조명", light: "가로등", gaze: "렌즈", mood: "살짝 미소" }, scene: "Under rows of glowing lotus lanterns on a temple street at night, warm colored lights softly blurred behind.", outfit: "a floral embroidered hanbok", sliders: sl(45, 65, 25, 60, 50, 20, 35, 8, 12, 0, 5, 46), film: "은은한 야간 등불" },
+  { name: "대나무숲 바람", set: { place: "대나무숲", hair: "바람에 날림", dir: "옆얼굴", gaze: "먼 곳", composition: "인물 작게 환경 강조", dist: "전신" }, scene: "Standing among tall bamboo, a light breeze moving the hair and the skirt, soft green filtered light.", outfit: "a modern sheer daily hanbok in soft green", sliders: sl(30, 30, 55, 42, 42, 20, 25, 6, 6, 0, 5, 54), film: "수묵 담채 톤" },
+  { name: "단풍 기와지붕", set: { place: "단풍 고궁", weather: "골든아워", light: "노을 역광", hair: "햇빛 림라이트", dist: "반신" }, scene: "In front of palace tiled roofs framed by red and golden autumn maple leaves, warm golden-hour backlight.", outfit: "a gold-foil dangui jacket over a deep skirt", sliders: sl(32, 55, 15, 58, 48, 20, 28, 8, 8, 0, 0, 55), film: "황금빛 단풍" },
+  { name: "차실 다도", set: { place: "전통 차실", pose: "계단 앉기", prop: "다기 찻잔", gaze: "아래", dist: "상반신", light: "창문 자연광" }, scene: "Kneeling in a traditional tea room, holding a small tea bowl, soft window light on wooden floors and paper screens.", outfit: "a simple natural-dyed hanbok", sliders: sl(30, 35, 28, 42, 42, 22, 28, 8, 6, 0, 0, 52), film: "수묵 담채 톤" },
+  { name: "버드나무 연못", set: { place: "연못가 정자", framing: "커튼·나뭇잎 사이", composition: "삼분할 여백", dist: "전신", gaze: "먼 곳" }, scene: "Beside a lotus pond near a pavilion, willow branches hanging into the frame, calm reflections on the water.", outfit: "a pastel chima jeogori", sliders: sl(30, 40, 40, 45, 40, 28, 25, 6, 6, 0, 0, 56), film: "수묵 담채 톤" },
+  { name: "새벽 안개 한옥", set: { place: "안개 낀 한옥마을", weather: "흐림·안개", dist: "전신", composition: "인물 작게 환경 강조", dir: "뒷모습", gaze: "먼 곳" }, scene: "A misty dawn in a hanok village, fog softening the tiled roofs and narrow alleys, quiet and dreamlike.", outfit: "a plain white hanbok", sliders: sl(35, 35, 60, 30, 32, 35, 25, 6, 5, 0, 0, 58), film: "수묵 담채 톤" },
+  { name: "설빔 실내 초상", set: { place: "한옥 실내", dist: "상반신", dir: "정면", gaze: "렌즈", prop: "비녀·뒤꽂이", composition: "중앙 집중", light: "창문 자연광" }, scene: "A formal indoor portrait in a hanok room for the New Year, wearing festive holiday hanbok, soft window light, calm dignified mood.", outfit: "a festive traditional court hanbok with a binyeo hairpin", sliders: sl(40, 30, 25, 50, 50, 12, 35, 15, 6, 0, 0, 52), film: "필름 고전미" },
+  { name: "청사초롱 밤길", set: { place: "청사초롱 골목", weather: "심야 인공조명", prop: "청사초롱", pose: "걷다 멈춤", dir: "뒤돌아보기", gaze: "렌즈" }, scene: "Walking along a narrow alley at night holding a red-and-blue silk lantern, turning back toward the camera, warm lantern glow on the face.", outfit: "a traditional hanbok in deep colors", sliders: sl(45, 60, 20, 55, 55, 18, 40, 10, 10, 0, 5, 44), film: "은은한 야간 등불" }
+].map((p) => mkRecipe(HANBOK_BASE, p));
+const SELFIE_RECIPES = [
+  { name: "카페 창가 셀카", set: { place: "카페 창가", prop: "아이스 아메리카노" }, scene: "A casual selfie by a cafe window, an iced americano on the table, soft daylight, relaxed everyday moment.", sliders: sl(12, 10, 40, 52, 48, 5, 10, 0, 5, 0, 0, 54), film: "따뜻한 카페 조명" },
+  { name: "엘리베이터 거울샷", set: { place: "엘리베이터 안", framing: "거울·유리 반사", prop: "스마트폰 거울 들기", dist: "반신", outfit: "미니멀 자켓·오피스" }, scene: "A mirror selfie inside an elevator, phone held up in front of the chest, brushed metal walls reflecting the light.", sliders: sl(15, 8, 55, 50, 52, 4, 12, 0, 6, 10, 0, 50), film: "아이폰 기본 카메라" },
+  { name: "차 안 햇살 셀카", set: { place: "차 안 조수석", framing: "차창 프레임", hair: "햇빛 림라이트", weather: "골든아워" }, scene: "A selfie in the passenger seat of a car, warm sunlight through the window, seatbelt and headrest visible.", sliders: sl(14, 35, 22, 52, 46, 12, 12, 0, 6, 0, 0, 58), film: "인스타 스토리 감성" },
+  { name: "집 거울 OOTD", set: { place: "집 방 거울 앞", framing: "거울·유리 반사", prop: "스마트폰 거울 들기", dist: "전신", outfit: "니트·청바지 데일리" }, scene: "A full-length outfit mirror selfie at home, phone partly covering the face, casual room details in the background.", sliders: sl(12, 6, 48, 50, 48, 4, 8, 0, 4, 0, 0, 52), film: "아이폰 기본 카메라" },
+  { name: "침대 아침 민낯", set: { place: "아침 침대", height: "하이앵글", makeup: "완전 민낯·노메이크업", hair: "헝클어진 잔머리", outfit: "편안한 홈웨어", mood: "멍한 시선", light: "창문 자연광" }, scene: "A sleepy morning selfie lying in bed, messy hair on the pillow, soft morning light, bare natural face.", sliders: sl(14, 20, 35, 42, 40, 15, 10, 0, 4, 0, 0, 58), film: "흐린 날 자연광" },
+  { name: "공원 산책 셀카", set: { place: "공원 산책로", lens: "0.5x 초광각 셀카", dist: "반신", hair: "바람에 날림", pose: "걸어가기" }, scene: "A wide 0.5x selfie while walking on a park path, trees and sky filling the background, natural movement.", sliders: sl(10, 12, 45, 55, 48, 4, 8, 0, 8, 0, 5, 55), film: "아이폰 기본 카메라" },
+  { name: "저녁 식사 테이블", set: { place: "레스토랑 테이블", height: "하이앵글", prop: "간식·디저트", weather: "심야 인공조명", light: "가로등", mood: "자연스러운 웃음" }, scene: "A high-angle selfie at a dinner table in a cozy restaurant, plates and drinks on the table, warm indoor lighting.", sliders: sl(18, 20, 25, 52, 48, 8, 15, 0, 5, 0, 0, 50), film: "따뜻한 카페 조명" },
+  { name: "편의점 야식 스냅", set: { place: "밤 편의점", weather: "심야 인공조명", light: "형광등", prop: "간식·디저트", outfit: "후드·맨투맨 캐주얼" }, scene: "A late-night selfie outside a convenience store holding a snack, fluorescent light, dark street behind.", sliders: sl(30, 15, 60, 48, 55, 5, 20, 2, 10, 45, 3, 48), film: "어두운 실내 폰카" },
+  { name: "비 오는 날 차창", set: { place: "비 오는 차창", weather: "비·젖은 노면", framing: "차창 프레임", gaze: "옆", mood: "몽환·아련" }, scene: "A selfie beside a rain-covered car window, raindrops and blurred street lights outside, quiet mood.", sliders: sl(18, 20, 62, 40, 45, 12, 18, 0, 6, 0, 0, 46), film: "흐린 날 자연광" },
+  { name: "산책·운동 후", set: { place: "한강·산책길", outfit: "트레이닝·애슬레저", prop: "무선·유선 이어폰", hair: "헝클어진 잔머리", mood: "자연스러운 웃음", weather: "골든아워" }, scene: "A selfie after a walk or workout along the river path at golden hour, slightly flushed cheeks, earphones in.", sliders: sl(12, 25, 28, 52, 46, 8, 10, 0, 5, 0, 4, 56), film: "인스타 스토리 감성" },
+  { name: "피팅룸 거울샷", set: { place: "옷가게 피팅룸", framing: "거울·유리 반사", prop: "스마트폰 거울 들기", dist: "전신", light: "형광등" }, scene: "A mirror selfie in a clothing store fitting room, phone in hand, curtain and hangers visible, trying on an outfit.", sliders: sl(14, 6, 50, 50, 50, 4, 10, 0, 5, 20, 0, 52), film: "플래시 MZ 거울샷" },
+  { name: "여행지 길거리 셀카", set: { place: "여행지 골목", lens: "0.5x 초광각 셀카", dist: "반신", outfit: "아우터·머플러 겨울룩", prop: "데일리 가방" }, scene: "A wide 0.5x travel selfie in a charming street alley, storefronts and signs behind, relaxed holiday mood.", sliders: sl(12, 12, 42, 55, 48, 4, 8, 0, 8, 0, 3, 55), film: "인스타 스토리 감성" }
+].map((p) => mkRecipe(SELFIE_BASE, p));
+const EDITORIAL_RECIPES = [
+  { name: "화이트 스튜디오 미니멀", set: { place: "화이트 호리존 스튜디오", outfit: "테일러드 수트", dist: "전신" }, scene: "A minimal full-length fashion portrait on a seamless white studio background, clean softbox lighting.", sliders: sl(8, 5, 50, 45, 50, 4, 8, 0, 0, 0, 0, 56), film: "소프트박스 클린" },
+  { name: "흑백 하이패션", set: { place: "다크 스튜디오", stock: "Ilford HP5 흑백", outfit: "올블랙 아방가르드", mood: "고요한 긴장감", light: "자연광 기본" }, scene: "A dramatic black-and-white high-fashion portrait against a dark studio backdrop, deep shadows and sculpted light.", sliders: sl(35, 10, 50, 0, 80, 5, 45, 10, 0, 0, 0, 44), film: "흑백 매거진" },
+  { name: "뷰티 클로즈업 글로우", set: { dist: "극단 클로즈업", lens: "105mm 매크로", makeup: "투명 글로우·립포인트", composition: "중앙 집중" }, scene: "A beauty close-up with glowing dewy skin, soft beauty lighting, clean background.", sliders: sl(6, 12, 40, 50, 42, 12, 8, 0, 0, 0, 0, 56), film: "글로시 뷰티 라이트" },
+  { name: "블라인드 햇살 그림자", set: { place: "블라인드 햇살 실내", light: "창문 자연광", dir: "3-4", gaze: "옆" }, scene: "Striped sunlight shadows from window blinds falling across the face and wall, warm natural light.", sliders: sl(18, 20, 25, 48, 60, 6, 20, 0, 3, 0, 0, 52), film: "블라인드 자연광" },
+  { name: "컬러 젤 네온 조명", set: { place: "네온 컬러 젤 스튜디오", light: "네온사인", mood: "고요한 긴장감" }, scene: "A studio portrait lit with pink and blue color gels, bold neon tones across the face and background.", sliders: sl(12, 30, 55, 75, 58, 4, 22, 0, 6, 0, 0, 50), film: "컬러 젤 네온" },
+  { name: "콘크리트 건축 룩북", set: { place: "콘크리트 갤러리", dist: "전신", composition: "대각선 리딩라인", pose: "기대기", outfit: "럭셔리 니트·롱코트" }, scene: "A lookbook shot in a minimalist concrete gallery, strong architectural lines and soft daylight.", sliders: sl(14, 8, 52, 38, 52, 4, 14, 0, 3, 0, 0, 52), film: "소프트박스 클린" },
+  { name: "실크 드레이프 몽환", set: { place: "실크 배경 세트", hair: "바람에 날림", mood: "몽환·아련", outfit: "실크 이브닝 드레스", framing: "커튼·나뭇잎 사이" }, scene: "Flowing silk fabric draping around the subject, soft dreamy light, gentle movement.", sliders: sl(14, 35, 30, 45, 38, 30, 18, 0, 3, 0, 6, 58), film: "글로시 뷰티 라이트" },
+  { name: "비 오는 도심 시크", set: { place: "비 오는 도심 거리", weather: "비·젖은 노면", outfit: "럭셔리 니트·롱코트", hair: "젖은 머리", mood: "고요한 긴장감", dist: "반신" }, scene: "On a rainy city street at dusk, wet pavement reflecting lights, chic editorial attitude.", sliders: sl(25, 25, 65, 42, 58, 6, 28, 2, 6, 0, 6, 46), film: "하이라이트 림라이트" },
+  { name: "호텔 복도 에디토리얼", set: { place: "럭셔리 호텔 복도", composition: "대각선 리딩라인", pose: "걸어가기", outfit: "테일러드 수트", light: "가로등" }, scene: "Walking down a luxurious hotel corridor with warm lamps and patterned carpet, cinematic editorial feel.", sliders: sl(20, 30, 22, 50, 55, 6, 30, 0, 4, 0, 5, 48), film: "하이라이트 림라이트" },
+  { name: "루프탑 석양 룩북", set: { place: "도심 루프탑 석양", weather: "골든아워", light: "노을 역광", hair: "햇빛 림라이트", dist: "전신", outfit: "데님 하이패션" }, scene: "A rooftop lookbook at sunset, city skyline behind, warm backlight outlining the silhouette.", sliders: sl(18, 50, 18, 55, 50, 10, 18, 0, 5, 0, 4, 55), film: "하이라이트 림라이트" },
+  { name: "거울 이중 반사", set: { place: "거울 스튜디오", framing: "거울·유리 반사", dir: "3-4", composition: "피사체 화면 끝 배치" }, scene: "A studio portrait with mirrors creating a double reflection of the subject, layered editorial composition.", sliders: sl(12, 10, 50, 45, 55, 4, 18, 0, 3, 0, 0, 52), film: "소프트박스 클린" },
+  { name: "주얼리 뷰티 클로즈업", set: { dist: "클로즈업", lens: "105mm 매크로", prop: "볼드 주얼리", outfit: "오프숄더 뷰티룩", makeup: "시크 스모키·분위기 메이크업" }, scene: "A beauty close-up highlighting bold jewelry near the face and hand, precise studio lighting, rich detail.", sliders: sl(6, 15, 38, 52, 50, 8, 12, 0, 0, 0, 0, 54), film: "글로시 뷰티 라이트" }
+].map((p) => mkRecipe(EDITORIAL_BASE, p));
+const o = (v, en2) => ({ v, en: en2 });
+const HANBOK_MOODS = [
+  { name: "고궁 맑은 자연광", sliders: sl(28, 35, 32, 50, 44, 14, 22, 6, 6, 0, 0, 56), stock: "Kodak Portra 400" },
+  { name: "수묵 담채 톤", sliders: sl(30, 25, 52, 28, 36, 25, 22, 8, 4, 0, 0, 58) },
+  { name: "황금빛 단풍", sliders: sl(32, 55, 15, 58, 48, 20, 28, 8, 8, 0, 0, 55) },
+  { name: "청아한 겨울 설경", sliders: sl(30, 30, 72, 30, 40, 20, 25, 8, 5, 0, 0, 62) },
+  { name: "은은한 야간 등불", sliders: sl(45, 62, 22, 56, 52, 20, 38, 8, 10, 0, 4, 45) },
+  { name: "필름 고전미", sliders: sl(55, 40, 28, 45, 52, 18, 38, 25, 10, 0, 0, 50), stock: "중형 120 필름" }
+];
+const SELFIE_MOODS = [
+  { name: "아이폰 기본 카메라", sliders: sl(10, 6, 50, 52, 50, 3, 8, 0, 4, 0, 0, 52), stock: "아이폰 전면 카메라" },
+  { name: "인스타 스토리 감성", sliders: sl(16, 25, 30, 50, 44, 12, 14, 0, 5, 0, 2, 56) },
+  { name: "어두운 실내 폰카", sliders: sl(38, 12, 55, 44, 52, 6, 22, 2, 8, 8, 6, 40), stock: "아이폰 전면 카메라" },
+  { name: "플래시 MZ 거울샷", sliders: sl(22, 25, 48, 52, 62, 3, 30, 0, 6, 80, 2, 58) },
+  { name: "흐린 날 자연광", sliders: sl(14, 12, 55, 38, 40, 10, 10, 0, 4, 0, 0, 55) },
+  { name: "따뜻한 카페 조명", sliders: sl(16, 22, 22, 52, 46, 10, 16, 0, 5, 0, 0, 52) }
+];
+const EDITORIAL_MOODS = [
+  { name: "소프트박스 클린", sliders: sl(8, 5, 50, 46, 50, 4, 8, 0, 0, 0, 0, 55), stock: "중형 디지털 스튜디오 카메라" },
+  { name: "하이라이트 림라이트", sliders: sl(16, 40, 28, 50, 60, 6, 28, 0, 3, 0, 0, 50) },
+  { name: "흑백 매거진", sliders: sl(32, 10, 50, 0, 78, 4, 40, 8, 0, 0, 0, 46), stock: "Ilford HP5 흑백" },
+  { name: "컬러 젤 네온", sliders: sl(12, 30, 55, 75, 58, 4, 22, 0, 6, 0, 0, 50) },
+  { name: "블라인드 자연광", sliders: sl(18, 20, 25, 48, 60, 6, 20, 0, 3, 0, 0, 52) },
+  { name: "글로시 뷰티 라이트", sliders: sl(6, 14, 40, 52, 44, 10, 8, 0, 0, 0, 0, 56) }
+];
+const CONCEPTS = [
+  { id: "film", title: "필름 스냅", desc: "아날로그 필름·2000년대 CCD 감성 인물 스냅", recipes: RECIPES, moods: FILM_PRESETS.map((f) => ({ name: f.name, sliders: f.sliders })), moodLabel: "필름 무드", overrides: {} },
+  {
+    id: "hanbok",
+    title: "한복 화보",
+    desc: "고궁·한옥·사계절 전통 & 모던 생활한복",
+    recipes: HANBOK_RECIPES,
+    moods: HANBOK_MOODS,
+    moodLabel: "한복 무드",
+    textureBase: "refined Korean hanbok editorial photography with delicate silk fabric weave, subtle natural translucency, authentic architectural atmosphere; no cheesy costume or cosplay look, realistic silk drape",
+    overrides: {
+      place: [
+        o("경복궁 회랑", "in the wooden corridor of Gyeongbokgung Palace"),
+        o("한옥 마루", "on the wooden maru porch of a hanok"),
+        o("벚꽃 돌담길", "on a stone-wall lane under cherry blossoms"),
+        o("눈 내리는 고궁", "in a palace courtyard in falling snow"),
+        o("연등 밤거리", "on a street lined with glowing lotus lanterns at night"),
+        o("대나무숲", "in a bamboo grove"),
+        o("단풍 고궁", "at a palace among autumn maple leaves"),
+        o("전통 차실", "in a traditional tea room"),
+        o("연못가 정자", "beside a pond near a pavilion"),
+        o("안개 낀 한옥마을", "in a misty hanok village"),
+        o("한옥 실내", "inside a hanok room"),
+        o("청사초롱 골목", "in an alley lit by silk lanterns")
+      ],
+      outfit: [
+        o("레퍼런스 의상", "reference outfit"),
+        o("프리셋 의상", "preset outfit"),
+        o("전통 궁중 한복", "a traditional royal court hanbok with rich colors and refined details"),
+        o("파스텔 치마저고리", "a soft pastel chima jeogori"),
+        o("시스루 모던 생활한복", "a modern daily hanbok with sheer, lightweight fabric"),
+        o("단아한 소색·백색 한복", "an elegant plain ivory-white hanbok"),
+        o("금박 당의", "a dangui jacket with gold-foil patterns"),
+        o("겨울 털배자·두루마기", "a winter hanbok with a fur-trimmed vest and durumagi overcoat"),
+        o("꽃자수 한복", "a hanbok with delicate floral embroidery"),
+        o("직접 입력", "custom outfit")
+      ],
+      prop: [
+        o("없음", "no props"),
+        o("노리개", "wearing a traditional norigae pendant"),
+        o("전통 부채", "holding a traditional folding fan"),
+        o("비녀·뒤꽂이", "wearing a traditional binyeo hairpin"),
+        o("청사초롱", "holding a red-and-blue silk lantern"),
+        o("꽃가지", "holding a flowering branch"),
+        o("다기 찻잔", "holding a small tea bowl"),
+        o("기름종이 우산", "holding an oil-paper umbrella")
+      ],
+      stock: [
+        o("Kodak Portra 400", "Kodak Portra 400 film"),
+        o("중형 120 필름", "medium format 120 film camera"),
+        o("Fujifilm Superia 400", "Fujifilm Superia 400 film"),
+        o("Ilford HP5 흑백", "Ilford HP5 Plus black-and-white film"),
+        o("풀프레임 미러리스", "full-frame mirrorless camera")
+      ]
+    }
+  },
+  {
+    id: "selfie",
+    title: "일상 셀카",
+    desc: "아이폰 자연광·거울샷·꾸안꾸 현실 셀카",
+    recipes: SELFIE_RECIPES,
+    moods: SELFIE_MOODS,
+    moodLabel: "셀카 무드",
+    textureBase: "authentic handheld iPhone front-camera or mirror selfie snapshot, natural unpolished framing, real ambient indoor or daylight exposure, subtle digital sensor grain, candid everyday realism; strictly not studio-lit or AI-glossy",
+    overrides: {
+      place: [
+        o("카페 창가", "by a cafe window"),
+        o("엘리베이터 안", "inside an elevator"),
+        o("차 안 조수석", "in the passenger seat of a car"),
+        o("집 방 거울 앞", "in front of a bedroom mirror at home"),
+        o("아침 침대", "in bed in the morning"),
+        o("공원 산책로", "on a park walking path"),
+        o("레스토랑 테이블", "at a restaurant table"),
+        o("밤 편의점", "outside a convenience store at night"),
+        o("비 오는 차창", "beside a rain-covered car window"),
+        o("한강·산책길", "on a riverside walking path"),
+        o("옷가게 피팅룸", "in a clothing store fitting room"),
+        o("여행지 골목", "in a street alley while traveling")
+      ],
+      outfit: [
+        o("레퍼런스 의상", "reference outfit"),
+        o("프리셋 의상", "preset outfit"),
+        o("후드·맨투맨 캐주얼", "a casual hoodie or sweatshirt"),
+        o("니트·청바지 데일리", "an everyday knit sweater with jeans"),
+        o("꾸안꾸 원피스", "an effortless casual dress"),
+        o("트레이닝·애슬레저", "athleisure sportswear"),
+        o("편안한 홈웨어", "comfortable loungewear"),
+        o("미니멀 자켓·오피스", "a minimal jacket in a clean office-casual look"),
+        o("아우터·머플러 겨울룩", "a winter look with an outer coat and muffler"),
+        o("직접 입력", "custom outfit")
+      ],
+      prop: [
+        o("없음", "no props"),
+        o("스마트폰 거울 들기", "holding a smartphone up toward the mirror"),
+        o("아이스 아메리카노", "holding an iced americano"),
+        o("무선·유선 이어폰", "wearing earphones"),
+        o("선글라스", "wearing sunglasses"),
+        o("데일리 가방", "carrying an everyday bag"),
+        o("머리끈·집게핀", "with a hair tie or claw clip"),
+        o("간식·디저트", "holding a snack or dessert")
+      ],
+      stock: [
+        o("아이폰 전면 카메라", "iPhone front camera"),
+        o("아이폰 후면 카메라", "iPhone rear camera"),
+        o("스마트폰 거울샷", "smartphone mirror selfie"),
+        o("2000년대 일본 CCD (기본)", "early-2000s Japanese compact CCD camera")
+      ],
+      lens: [
+        o("스마트폰 1x 셀카", "standard 1x smartphone front camera, natural face proportions"),
+        o("0.5x 초광각 셀카", "0.5x ultra-wide smartphone selfie look, wider field of view showing more outfit and background, slight edge perspective stretch"),
+        o("2x 인물 셀카", "2x smartphone portrait crop with flattering compression"),
+        o("후면 카메라 거울샷", "rear camera mirror selfie, sharp detail")
+      ]
+    }
+  },
+  {
+    id: "editorial",
+    title: "패션·뷰티 화보",
+    desc: "매거진 에디토리얼·스튜디오 조명·뷰티 클로즈업",
+    recipes: EDITORIAL_RECIPES,
+    moods: EDITORIAL_MOODS,
+    moodLabel: "화보 무드",
+    textureBase: "high-fashion editorial magazine photography shot on a medium-format studio camera, crisp intentional lighting, refined tonal depth, authentic skin pores and fabric texture; no plastic retouching or overly airbrushed CGI look",
+    overrides: {
+      place: [
+        o("화이트 호리존 스튜디오", "in a white seamless studio"),
+        o("다크 스튜디오", "in a dark studio"),
+        o("블라인드 햇살 실내", "indoors with sunlight through blinds"),
+        o("네온 컬러 젤 스튜디오", "in a studio lit with colored gels"),
+        o("콘크리트 갤러리", "in a minimalist concrete gallery"),
+        o("실크 배경 세트", "on a set with draped silk backdrop"),
+        o("비 오는 도심 거리", "on a rainy downtown street"),
+        o("럭셔리 호텔 복도", "in a luxury hotel corridor"),
+        o("도심 루프탑 석양", "on a downtown rooftop at sunset"),
+        o("거울 스튜디오", "in a studio with mirrors")
+      ],
+      outfit: [
+        o("레퍼런스 의상", "reference outfit"),
+        o("프리셋 의상", "preset outfit"),
+        o("테일러드 수트", "a tailored suit"),
+        o("실크 이브닝 드레스", "a silk evening dress"),
+        o("올블랙 아방가르드", "an all-black avant-garde outfit"),
+        o("럭셔리 니트·롱코트", "a luxury knit with a long coat"),
+        o("데님 하이패션", "high-fashion denim styling"),
+        o("오프숄더 뷰티룩", "an off-shoulder beauty look"),
+        o("시어·레이스 에디토리얼", "a sheer lace editorial outfit"),
+        o("직접 입력", "custom outfit")
+      ],
+      prop: [
+        o("없음", "no props"),
+        o("선글라스", "wearing sunglasses"),
+        o("볼드 주얼리", "wearing bold jewelry"),
+        o("럭셔리 핸드백", "holding a luxury handbag"),
+        o("꽃 한 송이", "holding a single flower"),
+        o("실크 스카프", "wearing a silk scarf"),
+        o("향수병·뷰티 오브제", "with a perfume bottle or beauty object"),
+        o("의자·스툴 포즈", "posing on a chair or stool")
+      ],
+      stock: [
+        o("중형 디지털 스튜디오 카메라", "medium-format digital studio camera"),
+        o("중형 120 필름", "medium format 120 film camera"),
+        o("풀프레임 미러리스", "full-frame mirrorless camera"),
+        o("Kodak Portra 400", "Kodak Portra 400 film"),
+        o("Ilford HP5 흑백", "Ilford HP5 Plus black-and-white film")
+      ]
+    }
+  }
+];
+function conceptOf(id) {
+  return CONCEPTS.find((c) => c.id === id) ?? CONCEPTS[0];
+}
+function axesFor(id) {
+  const cp = conceptOf(id);
+  return AXES.map((d) => {
+    const ov = cp.overrides[d.key];
+    return ov ? { key: d.key, label: d.label, opts: ov } : d;
+  });
+}
+function defaultSettingsFor(id) {
+  const r = conceptOf(id).recipes[0];
+  return { axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit };
+}
+const STORE_KEY = "film-snap-v1";
+function fixSettings(x) {
+  const axes = { ...DEFAULT_AXES, ...x.axes || {} };
+  ["prop", "colorMood", "composition", "light", "makeup"].forEach((k) => {
+    if (!axes[k]) axes[k] = DEFAULT_AXES[k];
+  });
+  return { ...x, axes, sliders: { ...DEFAULT_SLIDERS, ...x.sliders || {} } };
+}
+let storageAvailable = null;
+function canUseStorage() {
+  if (storageAvailable !== null) return storageAvailable;
+  try {
+    const probeKey = "__film_snap_probe__";
+    window.localStorage.setItem(probeKey, "1");
+    window.localStorage.removeItem(probeKey);
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  return storageAvailable;
+}
+function loadStore() {
+  const empty = { history: [], custom: [], recipeThumbs: {}, customThumbs: {}, sharedRefs: {}, drafts: {} };
+  if (!canUseStorage()) return empty;
+  try {
+    const raw = window.localStorage.getItem(STORE_KEY);
+    if (!raw) return empty;
+    const p = JSON.parse(raw);
+    return {
+      history: Array.isArray(p.history) ? p.history.map((h) => ({ ...h, settings: fixSettings(h.settings), concept: h.concept ?? "film" })) : [],
+      custom: Array.isArray(p.custom) ? p.custom.map((c) => ({ ...c, settings: fixSettings(c.settings), concept: c.concept ?? "film" })) : [],
+      recipeThumbs: p.recipeThumbs ?? {},
+      customThumbs: p.customThumbs ?? {},
+      sharedRefs: p.sharedRefs ?? {},
+      drafts: p.drafts ?? {}
+    };
+  } catch {
+    return empty;
+  }
+}
+function saveStore(s) {
+  if (!canUseStorage()) return;
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(s));
+  } catch {
+  }
+}
+function en(key, v) {
+  const def = AXES.find((a) => a.key === key);
+  const hit = def?.opts.find((x) => x.v === v);
+  if (hit) return hit.en;
+  for (const cp of CONCEPTS) {
+    const ov = cp.overrides[key];
+    const h = ov?.find((x) => x.v === v);
+    if (h) return h.en;
+  }
+  return v;
+}
+function tier(v) {
+  if (v <= 15) return 0;
+  if (v <= 35) return 1;
+  if (v <= 60) return 2;
+  if (v <= 80) return 3;
+  return 4;
+}
+function sliderPhrase(key, v) {
+  const t = tier(v);
+  const table = {
+    grain: ["clean, almost grain-free image", "subtle fine film grain", "moderate organic film grain", "heavy organic film grain", "extreme organic film grain"],
+    halation: ["no visible halation", "faint halation on bright highlights", "gentle halation and soft blooming", "strong halation with glowing bloom around highlights", "extreme halation and dreamy blooming highlights"],
+    temp: ["", "", "", "", ""],
+    sat: ["desaturated, nearly monochrome color", "muted, faded colors", "natural balanced saturation", "rich saturated colors", "vivid, deeply saturated colors"],
+    contrast: ["low contrast with lifted, milky blacks", "soft contrast with slightly lifted blacks", "balanced contrast", "punchy contrast with deep blacks", "high contrast with crushed, inky blacks"],
+    soft: ["crisp, sharp focus", "slightly soft focus", "gentle soft-focus glow", "pronounced soft focus", "heavy dreamy soft focus"],
+    vignette: ["no vignette", "subtle corner vignette", "moderate vignette", "strong dark vignette", "heavy vignette darkening the corners"],
+    dust: ["no dust or scratches", "a few faint dust specks", "light dust and fine scratches", "visible dust and scratches", "heavy dust, scratches and film wear"],
+    chroma: ["no chromatic aberration", "barely visible chromatic aberration", "slight chromatic aberration at the edges", "noticeable color fringing", "strong chromatic aberration with red and cyan fringing"],
+    flash: ["no flash, ambient light only", "subtle fill flash", "moderate on-camera flash", "strong direct flash with hard shadows", "harsh direct flash, bright foreground and dark falloff"],
+    motion: ["no motion blur", "barely perceptible motion blur", "slight motion blur", "noticeable motion blur", "strong motion blur and camera shake"],
+    exposure: ["strongly underexposed, dark and moody", "slightly underexposed", "well-balanced exposure", "slightly overexposed", "overexposed, bright and washed with airy highlights"]
+  };
+  if (key === "temp") {
+    if (v <= 15) return "very warm golden color temperature";
+    if (v <= 35) return "warm color temperature";
+    if (v <= 64) return "neutral color temperature";
+    if (v <= 84) return "cool teal-leaning color temperature";
+    return "strong cool teal color cast";
+  }
+  return table[key][t];
+}
+function stockBase(stock, concept = "film") {
+  const cp = conceptOf(concept);
+  if (cp.textureBase) {
+    const st = en("stock", stock);
+    return cp.textureBase + (st ? "; camera feel: " + st : "");
+  }
+  if (stock === CCD) return "early-2000s Japanese compact CCD camera blended with vintage analog film";
+  return en("stock", stock) + " look blended with vintage analog film";
+}
+function identityParagraph(s, refs) {
+  const parts = [];
+  parts.push("The face close-up reference image is the sole identity anchor for the person. Do not re-describe facial features in words; rely entirely on the face close-up reference for identity.");
+  parts.push("Do not beautify, retouch into a different person, or redesign the face. Do not change the person's age or ethnicity.");
+  if (s.lockMode === "face") {
+    parts.push("Keep the face identical to the reference. Hairstyle and outfit may follow the instructions below.");
+  } else if (s.lockMode === "hair") {
+    parts.push("Keep the face and hairstyle identical to the reference, except where a hair-state instruction below explicitly changes how the hair falls.");
+  } else {
+    parts.push("Keep the face, hairstyle and outfit identical to the references (face close-up for the face and hair, half/full-body reference for body shape and clothing).");
+  }
+  if (refs.body) parts.push("Use the half/full-body reference for body proportions" + (s.lockMode === "outfit" ? " and clothing." : "."));
+  parts.push("If a style reference is provided, borrow only its composition, lighting and texture; never take the face or outfit of the person in it.");
+  return parts.join(" ");
+}
+const OUTFIT_CONCEPTS = ["캐주얼 데일리", "빈티지 아메카지", "교복·프레피", "원피스·페미닌", "미니멀 시크", "스트릿·오버핏", "실내 홈웨어", "90년대 레트로", "여행·리조트룩"];
+function outfitParagraph(s) {
+  if (s.lockMode === "outfit" || s.axes.outfit === "레퍼런스 의상") {
+    return "Outfit: keep the outfit exactly as shown in the reference images.";
+  }
+  if (s.axes.outfit === "프리셋 의상") {
+    const o2 = s.presetOutfit.trim();
+    return o2 ? "Outfit: " + o2 + "." : "Outfit: keep the outfit exactly as shown in the reference images.";
+  }
+  if (s.axes.outfit !== "직접 입력") {
+    return "Outfit: " + en("outfit", s.axes.outfit) + ". Keep the person's face and identity unchanged; only the clothing follows this concept.";
+  }
+  const c = s.outfitText.trim();
+  return c ? "Outfit: " + c + "." : "Outfit: keep the outfit exactly as shown in the reference images.";
+}
+function buildPrompt(s, refs, variationNote, concept = "film") {
+  const a = s.axes;
+  const camera = [
+    "Shot as " + en("dist", a.dist) + ", with " + en("height", a.height) + ".",
+    "Direction: " + en("dir", a.dir) + "; " + en("tilt", a.tilt) + ".",
+    "Gaze: " + en("gaze", a.gaze) + ". Pose: " + en("pose", a.pose) + ".",
+    "Framing device: " + en("framing", a.framing) + ". Hair: " + en("hair", a.hair) + ".",
+    "Lens: " + en("lens", a.lens) + ". Expression and mood: " + en("mood", a.mood) + ".",
+    (a.prop && a.prop !== "없음" ? "Props and gesture: " + en("prop", a.prop) + ". " : "") + "Composition: " + en("composition", a.composition || "자연스럽게") + "."
+  ].join(" ");
+  const scene = "Scene and lighting: " + en("place", a.place) + ", during " + en("weather", a.weather) + ". Light source: " + en("light", a.light || "자연광 기본") + "." + (s.scene.trim() ? " " + s.scene.trim() : "");
+  const tex = SLIDERS.map((x) => sliderPhrase(x.key, s.sliders[x.key])).join(", ");
+  const moodEn = en("colorMood", a.colorMood || "기본 (필름 그대로)");
+  const texture = (concept === "film" ? "Film texture: " : "Image look: ") + stockBase(a.stock, concept) + "; " + tex + "." + (a.colorMood && a.colorMood !== "기본 (필름 그대로)" && a.stock !== "Ilford HP5 흑백" ? " Color mood: " + moodEn + "." : "") + (a.stock === "Ilford HP5 흑백" ? " Rendered as black-and-white film." : "");
+  const mkv = a.makeup || "레퍼런스 그대로";
+  const skin = "Skin: natural, real skin texture with visible pores and subtle tonal variation. Strictly no waxy, plastic, or airbrushed skin. Makeup: " + en("makeup", mkv) + ". Makeup must not change the person's facial features, face shape, age or identity.";
+  const neg = "Avoid: watermark, text, logo, border, collage, deformed fingers, HDR look. Aspect ratio " + s.ratio + ". Number of images: " + String(s.count) + "." + (s.extra.trim() ? " Additional notes: " + s.extra.trim() : "") + (variationNote ? " " + variationNote : "");
+  return [
+    "1) Identity: " + identityParagraph(s, refs),
+    "2) Camera & framing: " + camera,
+    "3) " + scene,
+    "4) " + outfitParagraph(s),
+    "5) " + texture,
+    "6) " + skin,
+    "7) " + neg
+  ].join("\n\n");
+}
+function warnings(s) {
+  const a = s.axes;
+  const w = [];
+  const closePose = ["걷다 멈춤", "쪼그려 앉기", "계단 앉기", "난간 잡기"];
+  if (a.dist === "극단 클로즈업" && closePose.includes(a.pose)) w.push("극단 클로즈업에서는 '" + a.pose + "' 포즈가 프레임 안에 거의 보이지 않아요.");
+  if (a.dist === "전신" && a.lens === "105mm 매크로") w.push("전신과 105mm 매크로는 어울리지 않아요. 매크로는 얼굴 디테일용이에요.");
+  if (a.dist === "전신" && a.pose === "턱 괴기" && a.height === "버즈아이") w.push("전신 버즈아이에서 턱 괴기는 손과 얼굴이 작게 뭉개질 수 있어요.");
+  if (a.dist === "극단 클로즈업" && a.lens === "24mm 광각") w.push("극단 클로즈업 + 24mm 광각은 얼굴이 왜곡돼 보일 수 있어요.");
+  if (a.dir === "뒷모습" && (a.gaze === "렌즈" || a.mood === "자연스러운 웃음")) w.push("뒷모습에서는 렌즈 시선이나 표정이 보이지 않아요. '뒤돌아보기'를 고려해 보세요.");
+  if (a.dir === "뒷모습" && a.dist === "극단 클로즈업") w.push("뒷모습 + 극단 클로즈업은 얼굴이 나오지 않아 인물 정체성이 드러나지 않아요.");
+  if (a.stock === "Ilford HP5 흑백" && (s.sliders.sat >= 61 || s.sliders.temp <= 15 || s.sliders.temp >= 85)) w.push("흑백 필름인데 채도나 색온도가 강하게 설정돼 있어요. 흑백에서는 색 설정이 거의 드러나지 않아요.");
+  if (a.gaze === "눈 감음" && a.mood === "자연스러운 웃음") w.push("눈을 감은 채 자연스러운 웃음은 가능하지만 표정이 어색하게 나올 수 있어요.");
+  if (a.pose === "엎드리기" && a.height === "로우앵글") w.push("엎드린 포즈를 로우앵글로 찍으면 바닥과 얼굴이 겹쳐 답답해 보일 수 있어요.");
+  if (s.sliders.flash >= 61 && (a.weather === "골든아워" || a.place === "햇빛 거리")) w.push("밝은 햇빛 장면에 강한 플래시는 어색한 그림자를 만들 수 있어요.");
+  if (a.stock === "Ilford HP5 흑백" && a.colorMood && a.colorMood !== "기본 (필름 그대로)") w.push("흑백 필름에서는 색감 무드('" + a.colorMood + "')가 드러나지 않아요.");
+  if (a.light === "직사 플래시" && s.sliders.flash <= 15) w.push("광원은 직사 플래시인데 플래시 강도 슬라이더가 낮아요.");
+  if (s.lockMode === "outfit" && a.outfit !== "레퍼런스 의상") w.push("고정 범위가 '얼굴+헤어+의상'이라 의상이 레퍼런스로 고정돼요. 고른 의상('" + a.outfit + "')은 반영되지 않으니, 고정 범위를 '얼굴+헤어'로 바꿔 주세요.");
+  if (a.pose === "엎드리기" && (a.prop === "커피잔·음료" || a.prop === "투명 우산")) w.push("엎드려서 팔꿈치를 괸 자세로는 '" + a.prop + "'을(를) 들기 어려워요. 소품을 바꾸거나 다른 포즈를 골라 보세요.");
+  if (["창가 황금빛", "헌책방 오후", "햇빛 거리", "옥상 오후"].includes(a.place) && a.weather === "심야 인공조명") w.push("장소는 낮('" + a.place + "')인데 날씨·시간대가 '심야 인공조명'이라 낮과 밤이 섞여 있어요.");
+  if (a.outfit === "직접 입력" && !s.outfitText.trim()) w.push("의상을 '직접 입력'으로 골랐지만 내용이 비어 있어요. 레퍼런스 의상으로 처리돼요.");
+  return w;
+}
+function summaryOf(s) {
+  const a = s.axes;
+  return [s.presetName ? "레시피: " + s.presetName : "자유 조합", a.dist, a.height, a.dir, a.pose, a.place, a.stock, a.lens, s.ratio, String(s.count) + "장"].join(" · ");
+}
+function downscale(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("read"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("decode"));
+      img.onload = () => {
+        const max = 360;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        if (!ctx) {
+          resolve(String(reader.result));
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL("image/jpeg", 0.75));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+    }
+  } catch {
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+function fmtTime(t) {
+  try {
+    return new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  } catch {
+    return new Date(t).toLocaleString();
+  }
+}
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function downscaleResult(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("read"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("decode"));
+      img.onload = () => {
+        const max = 720;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        const ctx = cv.getContext("2d");
+        if (!ctx) {
+          resolve(String(reader.result));
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL("image/jpeg", 0.8));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function rng(seed) {
+  let x = seed >>> 0;
+  return () => {
+    x = x * 1664525 + 1013904223 >>> 0;
+    return x / 4294967296;
+  };
+}
+function parseRatio(r) {
+  const p = r.split(":").map((x) => Number(x));
+  if (p.length === 2 && p[0] > 0 && p[1] > 0) return [p[0], p[1]];
+  return [9, 16];
+}
+function drawSample(ctx, w, h) {
+  const wall = ctx.createLinearGradient(0, 0, w, h);
+  wall.addColorStop(0, "#b9a48c");
+  wall.addColorStop(1, "#6e5b4a");
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, w, h);
+  const wx = w * 0.06, wy = h * 0.06, ww = w * 0.46, wh = h * 0.62;
+  const win = ctx.createLinearGradient(wx, wy, wx + ww, wy + wh);
+  win.addColorStop(0, "#fffdf4");
+  win.addColorStop(0.6, "#ffe9b8");
+  win.addColorStop(1, "#f6c98a");
+  ctx.fillStyle = win;
+  ctx.fillRect(wx, wy, ww, wh);
+  ctx.fillStyle = "rgba(150, 190, 215, 0.55)";
+  ctx.fillRect(wx, wy, ww, wh * 0.35);
+  ctx.fillStyle = "rgba(90, 120, 90, 0.45)";
+  ctx.fillRect(wx, wy + wh * 0.3, ww, wh * 0.08);
+  ctx.fillStyle = "#3a2c22";
+  const ft = Math.max(3, w * 0.018);
+  ctx.fillRect(wx - ft, wy - ft, ww + ft * 2, ft);
+  ctx.fillRect(wx - ft, wy + wh, ww + ft * 2, ft);
+  ctx.fillRect(wx - ft, wy, ft, wh);
+  ctx.fillRect(wx + ww, wy, ft, wh);
+  ctx.fillRect(wx + ww * 0.5 - ft / 2, wy, ft, wh);
+  ctx.fillRect(wx, wy + wh * 0.5 - ft / 2, ww, ft);
+  ctx.fillStyle = "#5a4334";
+  ctx.fillRect(0, h * 0.78, w, h * 0.22);
+  ctx.fillStyle = "rgba(255, 220, 160, 0.35)";
+  ctx.beginPath();
+  ctx.moveTo(wx, h * 0.78);
+  ctx.lineTo(wx + ww, h * 0.78);
+  ctx.lineTo(w * 0.8, h);
+  ctx.lineTo(w * 0.1, h);
+  ctx.closePath();
+  ctx.fill();
+  const orbs = [
+    [0.86, 0.18, 0.07, "rgba(255, 214, 130, 0.95)"],
+    [0.74, 0.1, 0.04, "rgba(255, 240, 200, 0.9)"],
+    [0.93, 0.36, 0.045, "rgba(255, 170, 110, 0.9)"],
+    [0.8, 0.3, 0.03, "rgba(255, 230, 180, 0.85)"]
+  ];
+  orbs.forEach((o2) => {
+    ctx.fillStyle = o2[3];
+    ctx.beginPath();
+    ctx.arc(o2[0] * w, o2[1] * h, o2[2] * Math.min(w, h) * 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  const cx = w * 0.64;
+  const headR = Math.min(w, h) * 0.13;
+  const headY = h * 0.45;
+  ctx.fillStyle = "#3d4a5c";
+  ctx.beginPath();
+  ctx.moveTo(cx - headR * 2.3, h);
+  ctx.quadraticCurveTo(cx - headR * 2.1, headY + headR * 1.9, cx - headR * 0.7, headY + headR * 1.35);
+  ctx.lineTo(cx + headR * 0.7, headY + headR * 1.35);
+  ctx.quadraticCurveTo(cx + headR * 2.1, headY + headR * 1.9, cx + headR * 2.3, h);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#c99578";
+  ctx.fillRect(cx - headR * 0.32, headY + headR * 0.6, headR * 0.64, headR * 0.9);
+  ctx.fillStyle = "#2a1f1a";
+  ctx.beginPath();
+  ctx.ellipse(cx, headY + headR * 0.15, headR * 1.12, headR * 1.3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const face = ctx.createRadialGradient(cx - headR * 0.4, headY - headR * 0.3, headR * 0.1, cx, headY, headR * 1.1);
+  face.addColorStop(0, "#f6d3b8");
+  face.addColorStop(1, "#d49c7e");
+  ctx.fillStyle = face;
+  ctx.beginPath();
+  ctx.ellipse(cx, headY, headR * 0.82, headR, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#2a1f1a";
+  ctx.beginPath();
+  ctx.ellipse(cx, headY - headR * 0.55, headR * 0.95, headR * 0.55, 0, Math.PI, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#3b2a24";
+  ctx.beginPath();
+  ctx.ellipse(cx - headR * 0.3, headY - headR * 0.05, headR * 0.08, headR * 0.05, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx + headR * 0.3, headY - headR * 0.05, headR * 0.08, headR * 0.05, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#a35e52";
+  ctx.lineWidth = Math.max(1.5, headR * 0.05);
+  ctx.beginPath();
+  ctx.arc(cx, headY + headR * 0.35, headR * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(255, 225, 160, 0.8)";
+  ctx.lineWidth = Math.max(2, headR * 0.08);
+  ctx.beginPath();
+  ctx.ellipse(cx, headY + headR * 0.1, headR * 1.1, headR * 1.28, 0, Math.PI * 0.75, Math.PI * 1.2);
+  ctx.stroke();
+  const sh = ctx.createRadialGradient(w, h, 0, w, h, Math.max(w, h) * 0.55);
+  sh.addColorStop(0, "rgba(8, 6, 10, 0.85)");
+  sh.addColorStop(1, "rgba(8, 6, 10, 0)");
+  ctx.fillStyle = sh;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#1d1714";
+  ctx.fillRect(0, h * 0.86, w * 0.22, h * 0.14);
+}
+function drawCover(ctx, img, w, h) {
+  const ir = img.width / img.height;
+  const cr = w / h;
+  let sw = img.width, sh = img.height, sx = 0, sy = 0;
+  if (ir > cr) {
+    sw = img.height * cr;
+    sx = (img.width - sw) / 2;
+  } else {
+    sh = img.width / cr;
+    sy = (img.height - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+}
+function boxBlur(src, w, h, radius) {
+  if (radius < 1) return new Uint8ClampedArray(src);
+  const tmp = new Float32Array(src.length);
+  const out = new Uint8ClampedArray(src.length);
+  const n = radius * 2 + 1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const xx = Math.min(w - 1, Math.max(0, x + k));
+        const i = (y * w + xx) * 4;
+        r += src[i];
+        g += src[i + 1];
+        b += src[i + 2];
+      }
+      const o2 = (y * w + x) * 4;
+      tmp[o2] = r / n;
+      tmp[o2 + 1] = g / n;
+      tmp[o2 + 2] = b / n;
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const yy = Math.min(h - 1, Math.max(0, y + k));
+        const i = (yy * w + x) * 4;
+        r += tmp[i];
+        g += tmp[i + 1];
+        b += tmp[i + 2];
+      }
+      const o2 = (y * w + x) * 4;
+      out[o2] = r / n;
+      out[o2 + 1] = g / n;
+      out[o2 + 2] = b / n;
+      out[o2 + 3] = 255;
+    }
+  }
+  return out;
+}
+const MOOD_TINT = {
+  "일본 청량 민트": { tint: [150, 225, 205], amount: 0.28, sat: 0.9 },
+  "90년대 홍콩 딥그린": { tint: [40, 95, 70], amount: 0.32, sat: 1.05 },
+  "따뜻한 코닥 옐로": { tint: [245, 205, 110], amount: 0.28, sat: 1.05 },
+  "물 빠진 파스텔": { tint: [225, 215, 210], amount: 0.25, sat: 0.6 },
+  "쿨 블루 새벽": { tint: [110, 150, 215], amount: 0.3, sat: 0.85 },
+  "빈티지 세피아": { tint: [170, 130, 85], amount: 0.55, sat: 0.3 }
+};
+function renderPreview(cv, st, original, photo, bwMood = false) {
+  const [rw, rh] = parseRatio(st.ratio);
+  const long = 480;
+  let w, h;
+  if (rh >= rw) {
+    h = long;
+    w = Math.round(long * rw / rh);
+  } else {
+    w = long;
+    h = Math.round(long * rh / rw);
+  }
+  w = Math.max(120, w);
+  h = Math.max(120, h);
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const tilt = st.axes.tilt === "살짝 기울임" ? -4 : st.axes.tilt === "강하게 기울임" ? -11 : 0;
+  ctx.save();
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, w, h);
+  if (tilt !== 0) {
+    const a = Math.abs(tilt) * Math.PI / 180;
+    const scale = Math.cos(a) + Math.max(w / h, h / w) * Math.sin(a) + 0.02;
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(tilt * Math.PI / 180);
+    ctx.scale(scale, scale);
+    ctx.translate(-w / 2, -h / 2);
+  }
+  if (photo) drawCover(ctx, photo, w, h);
+  else drawSample(ctx, w, h);
+  ctx.restore();
+  if (original) return;
+  const sl2 = st.sliders;
+  let img = ctx.getImageData(0, 0, w, h);
+  let d = img.data;
+  if (sl2.motion > 5) {
+    const len = Math.round(sl2.motion / 100 * 22);
+    const src = new Uint8ClampedArray(d);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let r = 0, g = 0, b = 0, c = 0;
+        for (let k = -len; k <= len; k += 2) {
+          const xx = Math.min(w - 1, Math.max(0, x + k));
+          const yy = Math.min(h - 1, Math.max(0, y + Math.round(k * 0.25)));
+          const i = (yy * w + xx) * 4;
+          r += src[i];
+          g += src[i + 1];
+          b += src[i + 2];
+          c++;
+        }
+        const o2 = (y * w + x) * 4;
+        d[o2] = r / c;
+        d[o2 + 1] = g / c;
+        d[o2 + 2] = b / c;
+      }
+    }
+  }
+  if (sl2.soft > 3) {
+    const rad = Math.max(1, Math.round(sl2.soft / 100 * 7));
+    const bl = boxBlur(d, w, h, rad);
+    const bl2 = boxBlur(bl, w, h, rad);
+    const amt = sl2.soft / 100 * 0.85;
+    for (let i = 0; i < d.length; i += 4) {
+      for (let k = 0; k < 3; k++) {
+        const base = d[i + k] * (1 - amt) + bl2[i + k] * amt;
+        const glow = Math.max(0, bl2[i + k] - 170) * amt * 0.5;
+        d[i + k] = base + glow;
+      }
+    }
+  }
+  if (sl2.chroma > 3) {
+    const maxShift = sl2.chroma / 100 * 9;
+    const src = new Uint8ClampedArray(d);
+    const cx = w / 2, cy = h / 2;
+    const maxD = Math.sqrt(cx * cx + cy * cy);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const dx = x - cx, dy = y - cy;
+        const dist = Math.sqrt(dx * dx + dy * dy) / maxD;
+        const sh = maxShift * (0.25 + dist * 1.2);
+        const ux = dist > 0 ? dx / (dist * maxD) : 0;
+        const uy = dist > 0 ? dy / (dist * maxD) : 0;
+        const rx = Math.min(w - 1, Math.max(0, Math.round(x + ux * sh)));
+        const ry = Math.min(h - 1, Math.max(0, Math.round(y + uy * sh)));
+        const bx = Math.min(w - 1, Math.max(0, Math.round(x - ux * sh)));
+        const by = Math.min(h - 1, Math.max(0, Math.round(y - uy * sh)));
+        const o2 = (y * w + x) * 4;
+        d[o2] = src[(ry * w + rx) * 4];
+        d[o2 + 2] = src[(by * w + bx) * 4 + 2];
+      }
+    }
+  }
+  if (sl2.halation > 3) {
+    const hi = new Uint8ClampedArray(d.length);
+    for (let i = 0; i < d.length; i += 4) {
+      const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      const m = Math.max(0, (lum - 175) / 80);
+      hi[i] = 255 * m;
+      hi[i + 1] = 255 * m;
+      hi[i + 2] = 255 * m;
+      hi[i + 3] = 255;
+    }
+    let hb = boxBlur(hi, w, h, Math.max(2, Math.round(Math.min(w, h) * 0.025)));
+    hb = boxBlur(hb, w, h, Math.max(2, Math.round(Math.min(w, h) * 0.025)));
+    const amt = sl2.halation / 100 * 1.3;
+    for (let i = 0; i < d.length; i += 4) {
+      const g = hb[i] / 255 * amt;
+      d[i] = d[i] + 255 * g * 0.9;
+      d[i + 1] = d[i + 1] + 120 * g * 0.55;
+      d[i + 2] = d[i + 2] + 70 * g * 0.35;
+    }
+  }
+  const bw = st.axes.stock === "Ilford HP5 흑백" || bwMood;
+  const mood = MOOD_TINT[st.axes.colorMood || ""];
+  const exposure = Math.pow(2, (sl2.exposure - 50) / 50 * 1.3);
+  const contrast = 0.55 + sl2.contrast / 100 * 1.1;
+  const lift = sl2.contrast < 50 ? (50 - sl2.contrast) / 50 * 45 : 0;
+  const crush = sl2.contrast > 50 ? (sl2.contrast - 50) / 50 * 18 : 0;
+  const satF = sl2.sat / 50;
+  const tempShift = (sl2.temp - 50) / 50;
+  const flash = sl2.flash / 100;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const o2 = (y * w + x) * 4;
+      let r = d[o2], g = d[o2 + 1], b = d[o2 + 2];
+      if (flash > 0) {
+        const dx = (x - w * 0.6) / (w * 0.55), dy = (y - h * 0.48) / (h * 0.55);
+        const f = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
+        const add = flash * (35 + 120 * f * f);
+        r += add;
+        g += add;
+        b += add * 1.03;
+      }
+      r *= exposure;
+      g *= exposure;
+      b *= exposure;
+      r *= 1 - tempShift * 0.22;
+      g *= 1 + tempShift * 0.04;
+      b *= 1 + tempShift * 0.28;
+      if (tempShift < 0) {
+        r *= 1 + -tempShift * 0.08;
+      }
+      r = (r - 128) * contrast + 128;
+      g = (g - 128) * contrast + 128;
+      b = (b - 128) * contrast + 128;
+      r = r + lift - crush * (r < 80 ? 1 : 0.2);
+      g = g + lift - crush * (g < 80 ? 1 : 0.2);
+      b = b + lift - crush * (b < 80 ? 1 : 0.2);
+      let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      r = lum + (r - lum) * satF;
+      g = lum + (g - lum) * satF;
+      b = lum + (b - lum) * satF;
+      if (mood && !bw) {
+        const ml = 0.299 * r + 0.587 * g + 0.114 * b;
+        const sr = ml + (r - ml) * mood.sat, sg = ml + (g - ml) * mood.sat, sb = ml + (b - ml) * mood.sat;
+        const k = mood.amount;
+        r = sr * (1 - k) + mood.tint[0] * (0.45 + ml / 255 * 0.75) * k;
+        g = sg * (1 - k) + mood.tint[1] * (0.45 + ml / 255 * 0.75) * k;
+        b = sb * (1 - k) + mood.tint[2] * (0.45 + ml / 255 * 0.75) * k;
+      }
+      if (bw) {
+        lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        r = lum;
+        g = lum;
+        b = lum;
+      }
+      d[o2] = r;
+      d[o2 + 1] = g;
+      d[o2 + 2] = b;
+    }
+  }
+  if (sl2.vignette > 2) {
+    const strength = sl2.vignette / 100 * 0.95;
+    const cx = w / 2, cy = h / 2;
+    const maxD = Math.sqrt(cx * cx + cy * cy);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / maxD;
+        const t = Math.max(0, (dist - 0.35) / 0.65);
+        const f = 1 - strength * t * t;
+        const o2 = (y * w + x) * 4;
+        d[o2] *= f;
+        d[o2 + 1] *= f;
+        d[o2 + 2] *= f;
+      }
+    }
+  }
+  if (sl2.grain > 2) {
+    const amp = sl2.grain / 100 * 95;
+    const rnd = rng(12345);
+    for (let i = 0; i < d.length; i += 4) {
+      const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      const weight = 0.6 + 0.8 * (1 - Math.abs(lum - 90) / 255);
+      const n = (rnd() + rnd() + rnd() - 1.5) * amp * weight;
+      d[i] += n;
+      d[i + 1] += n;
+      d[i + 2] += n;
+    }
+  }
+  for (let i = 0; i < d.length; i++) d[i] = Math.max(0, Math.min(255, d[i]));
+  ctx.putImageData(img, 0, 0);
+  if (sl2.dust > 3) {
+    const amt = sl2.dust / 100;
+    const rnd = rng(777);
+    ctx.save();
+    const specks = Math.round(amt * 160);
+    for (let i = 0; i < specks; i++) {
+      const x = rnd() * w, y = rnd() * h;
+      const rad = 0.6 + rnd() * 2.2 * amt;
+      ctx.fillStyle = rnd() > 0.45 ? "rgba(255,255,245," + (0.35 + rnd() * 0.5) + ")" : "rgba(20,15,10," + (0.3 + rnd() * 0.5) + ")";
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const lines = Math.round(amt * 9);
+    for (let i = 0; i < lines; i++) {
+      const x = rnd() * w;
+      ctx.strokeStyle = "rgba(255,255,240," + (0.25 + amt * 0.45) + ")";
+      ctx.lineWidth = 0.8 + rnd() * 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, rnd() * h * 0.3);
+      ctx.lineTo(x + (rnd() - 0.5) * 12, h * (0.5 + rnd() * 0.5));
+      ctx.stroke();
+    }
+    const hairs = Math.round(amt * 4);
+    for (let i = 0; i < hairs; i++) {
+      const x = rnd() * w, y = rnd() * h;
+      ctx.strokeStyle = "rgba(15,10,8," + (0.35 + amt * 0.4) + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + 15, y - 12, x + 25, y + 14, x + 40, y + 4);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+
+"use strict";
+/* ===================== 저장소: IndexedDB + localStorage 대체 ===================== */
+const DB_NAME = "snap_studio_db";
+const DB_STORE = "kv";
+const LS_KEY = "snap-studio-store-v1";
+let dbPromise = null;
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    try {
+      if (!window.indexedDB) { reject(new Error("no idb")); return; }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("idb error"));
+      req.onblocked = () => reject(new Error("idb blocked"));
+    } catch (e) { reject(e); }
+  });
+  return dbPromise;
+}
+async function idbGet(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    try {
+      const tx = db.transaction(DB_STORE, "readonly");
+      const r = tx.objectStore(DB_STORE).get(key);
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    } catch (e) { reject(e); }
+  });
+}
+async function idbSet(key, val) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    try {
+      const tx = db.transaction(DB_STORE, "readwrite");
+      tx.objectStore(DB_STORE).put(val, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("abort"));
+    } catch (e) { reject(e); }
+  });
+}
+function lsGet() { try { return window.localStorage.getItem(LS_KEY); } catch (e) { return null; } }
+function lsSet(str) { try { window.localStorage.setItem(LS_KEY, str); return true; } catch (e) { return false; } }
+
+const emptyStore = () => ({ history: [], custom: [], recipeThumbs: {}, customThumbs: {}, sharedRefs: {}, drafts: {}, moods: {} });
+function normalizeStore(p) {
+  p = p || {};
+  return {
+    history: Array.isArray(p.history) ? p.history.map((h) => ({ ...h, settings: fixSettings(h.settings), concept: h.concept || "film", results: Array.isArray(h.results) ? h.results : [] , refs: h.refs || {} })) : [],
+    custom: Array.isArray(p.custom) ? p.custom.map((c) => ({ ...c, settings: fixSettings(c.settings), concept: c.concept || "film" })) : [],
+    recipeThumbs: p.recipeThumbs || {},
+    customThumbs: p.customThumbs || {},
+    sharedRefs: p.sharedRefs || {},
+    drafts: p.drafts || {},
+    moods: p.moods || {},
+  };
+}
+async function loadAll() {
+  let idbVal = null;
+  try { idbVal = await idbGet("store"); } catch (e) { idbVal = null; }
+  if (idbVal && typeof idbVal === "object") return normalizeStore(idbVal);
+  const raw = lsGet();
+  if (raw) { try { return normalizeStore(JSON.parse(raw)); } catch (e) {} }
+  // 캔버스 페이지에서 내려받은 저장본이 혹시 같은 출처에 있으면 가져오기
+  try { const old = window.localStorage.getItem("film-snap-v1"); if (old) return normalizeStore(JSON.parse(old)); } catch (e) {}
+  return emptyStore();
+}
+let saveTimer = 0;
+let saveFailedNotified = false;
+function persist() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(persistNow, 250);
+}
+async function persistNow() {
+  saveTimer = 0;
+  const snap = JSON.parse(JSON.stringify(store));
+  try { await idbSet("store", snap); return; } catch (e) {}
+  if (!lsSet(JSON.stringify(snap)) && !saveFailedNotified) {
+    saveFailedNotified = true;
+    showToast("저장 공간이 부족해 기록을 저장하지 못했어요");
+  }
+}
+window.addEventListener("pagehide", () => { if (saveTimer) persistNow(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && saveTimer) persistNow(); });
+
+/* ===================== 이미지 처리 ===================== */
+function readFileAsURL(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onerror = () => reject(new Error("read"));
+    r.onload = () => resolve(String(r.result));
+    r.readAsDataURL(file);
+  });
+}
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => reject(new Error("decode"));
+    im.src = src;
+  });
+}
+async function decodeFile(file) {
+  // createImageBitmap이 있으면 EXIF 방향을 반영해 디코딩 (아이폰 사진 회전 방지)
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) {
+      try { return await createImageBitmap(file); } catch (e2) {}
+    }
+  }
+  const url = await readFileAsURL(file);
+  return await loadImage(url);
+}
+async function shrink(file, max, quality) {
+  const src = await decodeFile(file);
+  const sw = src.width, sh = src.height;
+  const scale = Math.min(1, max / Math.max(sw, sh));
+  const w = Math.max(1, Math.round(sw * scale));
+  const h = Math.max(1, Math.round(sh * scale));
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("canvas");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(src, 0, 0, w, h);
+  if (src.close) try { src.close(); } catch (e) {}
+  return c.toDataURL("image/jpeg", quality);
+}
+
+/* ===================== 앱 상태 ===================== */
+let store = emptyStore();
+let refs = {};
+const drafts = {};
+const moodSel = {};
+const customSel = {};
+let tab = "home"; // home | studio | prompt | history
+let concept = "film";
+let settings = defaultSettingsFor("film");
+let filmMood = "";
+let filter = "all";
+let conceptFilter = "all";
+let varAxis = "dist";
+let customName = "";
+let copied = false;
+let previewOriginal = false;
+let previewSource = "sample";
+let refImg = null;
+let refImgUrl = "";
+const openAcc = {};
+let histFrom = "home";
+let loaded = false;
+
+const RATIOS = ["9:16", "4:5", "3:4", "2:3", "1:1", "16:9"];
+const LOCKS = [["face", "얼굴만"], ["hair", "얼굴+헤어"], ["outfit", "얼굴+헤어+의상"]];
+const REF_SLOTS = [
+  { key: "face", title: "1. 얼굴 클로즈업", desc: "인물 정체성 기준" },
+  { key: "body", title: "2. 반신/전신", desc: "체형과 의상 기준" },
+  { key: "style", title: "3. 스타일 레퍼런스", desc: "구도와 빛, 질감만 참고" },
+];
+const STRIPES = { film: "#b5794a", hanbok: "#c0566b", selfie: "#6f9a8d", editorial: "#5d6d92" };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const cpOf = () => conceptOf(concept);
+const axesNow = () => axesFor(concept);
+const lockName = (m) => (m === "face" ? "얼굴만" : m === "hair" ? "얼굴+헤어" : "얼굴+헤어+의상");
+const refCount = (r) => [r.face, r.body, r.style].filter(Boolean).length;
+const thumbKey = (name) => (concept === "film" ? name : concept + ":" + name);
+const currentPrompt = () => buildPrompt(settings, refs, undefined, concept);
+
+function saveDraft() {
+  drafts[concept] = clone(settings);
+  moodSel[concept] = filmMood;
+  customSel[concept] = customSel[concept] || "";
+  store.drafts = clone(drafts);
+  store.moods = clone(moodSel);
+  store.sharedRefs = { ...refs };
+}
+function changed() { saveDraft(); persist(); render(); }
+
+/* ===================== 토스트 ===================== */
+let toastTimer = 0;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+/* ===================== 동작 ===================== */
+function switchConcept(id) {
+  drafts[concept] = clone(settings);
+  moodSel[concept] = filmMood;
+  const d = drafts[id];
+  settings = d ? fixSettings(clone(d)) : defaultSettingsFor(id);
+  filmMood = moodSel[id] != null ? moodSel[id] : conceptOf(id).recipes[0].film;
+  concept = id;
+}
+function openConcept(id) {
+  switchConcept(id);
+  tab = "studio";
+  Object.keys(openAcc).forEach((k) => { if (k !== "homeRefs") delete openAcc[k]; });
+  changed();
+  window.scrollTo(0, 0);
+}
+function applyRecipe(r) {
+  filmMood = r.film;
+  customSel[concept] = "";
+  settings = { ...settings, axes: { ...r.axes }, sliders: { ...r.sliders }, scene: r.scene, presetName: r.name, presetOutfit: r.outfit };
+  changed();
+  showToast("「" + r.name + "」 설정을 채웠어요");
+}
+function applyCustom(c) {
+  customSel[concept] = c.id;
+  settings = { ...clone(c.settings), locks: { ...(c.settings.locks || {}) } };
+  filmMood = "";
+  changed();
+  showToast("「" + c.name + "」 설정을 불러왔어요");
+}
+function randomPreset() {
+  const rs = cpOf().recipes;
+  const others = rs.filter((x) => x.name !== settings.presetName);
+  applyRecipe(pick(others.length ? others : rs));
+}
+function setAxis(k, v) {
+  settings = { ...settings, axes: { ...settings.axes, [k]: v } };
+  if (customSel[concept]) customSel[concept] = "";
+  changed();
+}
+function toggleLock(k) { settings = { ...settings, locks: { ...settings.locks, [k]: !settings.locks[k] } }; changed(); }
+function randomAxis(k) {
+  if (settings.locks[k]) return;
+  const def = axesNow().find((a) => a.key === k);
+  if (def) setAxis(k, pick(def.opts).v);
+}
+function randomAll() {
+  const next = { ...settings.axes };
+  axesNow().forEach((def) => { if (!settings.locks[def.key]) next[def.key] = pick(def.opts).v; });
+  settings = { ...settings, axes: next, presetName: "랜덤 조합" };
+  customSel[concept] = "";
+  changed();
+  showToast("잠그지 않은 축을 랜덤으로 바꿨어요");
+}
+function applyMood(name) {
+  const m = cpOf().moods.find((x) => x.name === name);
+  if (!m) return;
+  filmMood = name;
+  settings = { ...settings, sliders: { ...m.sliders }, axes: { ...settings.axes, ...(m.stock ? { stock: m.stock } : {}) } };
+  changed();
+  showToast("「" + name + "」 무드를 적용했어요");
+}
+function saveCustom() {
+  const name = customName.trim() || "나만의 프리셋 " + String(store.custom.length + 1);
+  store.custom = [{ id: uid(), name, settings: clone(settings), concept }, ...store.custom];
+  customName = "";
+  changed();
+  showToast("나만의 프리셋으로 저장했어요");
+}
+function makeReq(s, variation) {
+  const promptText = buildPrompt(s, refs, variation ? "Variation: " + variation + "." : undefined, concept);
+  return {
+    id: uid(), createdAt: Date.now(), status: "pending", settings: clone(s), refs: { ...refs }, prompt: promptText,
+    summary: summaryOf(s) + (variation ? " · 변형: " + variation : ""), results: [], variation, concept,
+  };
+}
+function submit() {
+  store.history = [makeReq(settings), ...store.history];
+  changed();
+  showToast("요청을 대기 중으로 저장했어요");
+}
+function submitVariation() {
+  const def = axesNow().find((a) => a.key === varAxis);
+  if (!def) return;
+  const current = settings.axes[varAxis];
+  const others = def.opts.map((o) => o.v).filter((v) => v !== current);
+  const shuffled = others.slice().sort(() => Math.random() - 0.5);
+  const values = [current, ...shuffled].slice(0, 4);
+  const reqs = values.map((v) => makeReq({ ...settings, axes: { ...settings.axes, [varAxis]: v } }, def.label + " = " + v));
+  store.history = [...reqs.reverse(), ...store.history];
+  changed();
+  showToast(String(reqs.length) + "건의 변형 요청을 저장했어요");
+}
+function doCopy(text) {
+  return copyText(text).then((ok) => {
+    if (ok) {
+      copied = true;
+      render();
+      setTimeout(() => { copied = false; render(); }, 1800);
+    }
+    showToast(ok ? "복사됨 ✓ 프롬프트를 복사했어요" : "복사에 실패했어요. 프롬프트를 길게 눌러 복사해 주세요");
+    return ok;
+  });
+}
+function copyAndOpenChatGPT(text) {
+  // 팝업 차단을 피하려고 클릭 즉시 새 탭을 먼저 열고, 복사도 함께 진행
+  let w = null;
+  try { w = window.open("about:blank", "_blank"); } catch (e) { w = null; }
+  const url = "https://chatgpt.com/?q=" + encodeURIComponent(text);
+  copyText(text).then((ok) => {
+    copied = ok;
+    render();
+    if (ok) setTimeout(() => { copied = false; render(); }, 1800);
+    showToast(ok ? "복사됨 ✓ ChatGPT를 열어요. 레퍼런스 사진을 첨부해 주세요" : "ChatGPT를 열어요. 프롬프트가 입력창에 없으면 붙여넣어 주세요");
+  });
+  if (w) { try { w.opener = null; } catch (e) {} w.location.href = url; }
+  else { window.location.href = url; }
+}
+function duplicate(r) {
+  const rc = r.concept || "film";
+  if (rc !== concept) switchConcept(rc);
+  filmMood = "";
+  customSel[concept] = "";
+  settings = fixSettings(clone(r.settings));
+  refs = { ...(r.refs || {}) };
+  tab = "studio";
+  changed();
+  window.scrollTo(0, 0);
+  showToast("설정을 폼에 불러왔어요");
+}
+function refreshRefImg() {
+  const url = refs.face || refs.body || refs.style || "";
+  if (url === refImgUrl) return;
+  refImgUrl = url;
+  if (!url) { refImg = null; previewSource = "sample"; return; }
+  loadImage(url).then((im) => { if (refImgUrl === url) { refImg = im; drawPreview(); } }, () => { refImg = null; });
+}
+function drawPreview() {
+  const cv = document.getElementById("previewCv");
+  if (!cv) return;
+  const useRef = previewSource === "ref" && !!refImg;
+  try { renderPreview(cv, settings, previewOriginal, useRef ? refImg : null, filmMood === "흑백 매거진"); } catch (e) { console.error(e); }
+}
+function updateLiveText() {
+  const p = currentPrompt();
+  document.querySelectorAll("[data-prompt]").forEach((el) => { el.textContent = p; });
+}
+
+/* ===================== 파일 업로드 ===================== */
+async function handleFile(input) {
+  const kind = input.getAttribute("data-file");
+  const files = input.files ? Array.from(input.files) : [];
+  input.value = "";
+  if (!files.length) return;
+  try {
+    if (kind === "ref") {
+      const slot = input.getAttribute("data-slot");
+      refs = { ...refs, [slot]: await shrink(files[0], 480, 0.82) };
+      refreshRefImg();
+      changed();
+      showToast("사진을 넣었어요");
+    } else if (kind === "recipeThumb") {
+      store.recipeThumbs = { ...store.recipeThumbs, [input.getAttribute("data-key")]: await shrink(files[0], 480, 0.82) };
+      changed();
+    } else if (kind === "customThumb") {
+      store.customThumbs = { ...store.customThumbs, [input.getAttribute("data-key")]: await shrink(files[0], 480, 0.82) };
+      changed();
+    } else if (kind === "result") {
+      const id = input.getAttribute("data-id");
+      const urls = [];
+      for (const f of files) { try { urls.push(await shrink(f, 900, 0.85)); } catch (e) {} }
+      if (!urls.length) { showToast("이미지를 읽지 못했어요"); return; }
+      store.history = store.history.map((r) => (r.id === id ? { ...r, results: [...r.results, ...urls], status: "done" } : r));
+      changed();
+      showToast("결과 이미지를 추가하고 완료로 표시했어요");
+    }
+  } catch (e) {
+    showToast("이미지를 읽지 못했어요. 다른 사진으로 다시 시도해 주세요");
+  }
+}
+
+/* ===================== 렌더링 ===================== */
+function fileInput(attrs) {
+  return '<input class="filein" type="file" accept="image/*" ' + attrs + ">";
+}
+function chips(list, current, act, extra) {
+  return '<div class="chips">' + list.map((v) => '<button type="button" class="chip' + (current === v ? " on" : "") + '" data-act="' + act + '" data-v="' + esc(v) + '"' + (extra || "") + ">" + esc(v) + "</button>").join("") + "</div>";
+}
+function axisBlock(def) {
+  const locked = !!settings.locks[def.key];
+  let html = '<div class="axis"><div class="hd"><div class="lb">' + esc(def.label) + "</div>" +
+    '<button type="button" class="sm' + (locked ? " on" : "") + '" data-act="lock" data-k="' + def.key + '" aria-label="' + esc(def.label) + ' 잠금">' + (locked ? "🔒 잠김" : "🔓 잠금") + "</button>" +
+    '<button type="button" class="sm" data-act="randAxis" data-k="' + def.key + '"' + (locked ? " disabled" : "") + ' aria-label="' + esc(def.label) + ' 랜덤">🎲</button></div>' +
+    '<div class="chips">' + def.opts.map((o) => '<button type="button" class="chip' + (settings.axes[def.key] === o.v ? " on" : "") + '" data-act="axis" data-k="' + def.key + '" data-v="' + esc(o.v) + '">' + esc(o.v) + "</button>").join("") + "</div>";
+  if (def.key === "outfit" && settings.axes.outfit === "직접 입력") {
+    html += '<input type="text" data-field="outfitText" value="' + esc(settings.outfitText) + '" placeholder="원하는 의상을 영어로 적으면 더 정확해요 (예: white blouse and denim skirt)" style="margin-top:8px">';
+  }
+  if (def.key === "outfit" && settings.axes.outfit === "프리셋 의상") {
+    html += '<div class="small" style="margin-top:6px">' + (settings.presetOutfit ? "프리셋 의상: " + esc(settings.presetOutfit) : "이 레시피에는 지정 의상이 없어 레퍼런스 의상으로 처리돼요.") + "</div>";
+  }
+  return html + "</div>";
+}
+function refsEditor() {
+  let html = '<div class="refs">';
+  REF_SLOTS.forEach((s) => {
+    const url = refs[s.key];
+    html += '<div class="subtle"><div style="font-size:13px;font-weight:600;word-break:keep-all">' + esc(s.title) + '</div><div class="small" style="margin-bottom:7px;word-break:keep-all">' + esc(s.desc) + "</div>" +
+      '<label class="refbox">' + (url ? '<img src="' + url + '" alt="' + esc(s.title) + '">' : "<span>＋<br>사진 넣기</span>") + fileInput('data-file="ref" data-slot="' + s.key + '" aria-label="' + esc(s.title) + ' 업로드"') + "</label>" +
+      '<div class="row" style="margin-top:7px;gap:5px"><label class="sm label-file" style="position:relative;overflow:hidden">' + (url ? "바꾸기" : "업로드") + fileInput('data-file="ref" data-slot="' + s.key + '"') + "</label>" +
+      (url ? '<button type="button" class="sm" data-act="delRef" data-slot="' + s.key + '">제거</button>' : "") + "</div></div>";
+  });
+  html += '</div><div class="lbl" style="margin-top:14px">고정 범위</div><div class="chips">' +
+    LOCKS.map((m) => '<button type="button" class="chip' + (settings.lockMode === m[0] ? " on" : "") + '" data-act="lockMode" data-v="' + m[0] + '">' + m[1] + "</button>").join("") + "</div>";
+  return html;
+}
+function accordion(key, title, badge, body) {
+  const open = !!openAcc[key];
+  return '<div class="acc"><button type="button" data-act="acc" data-k="' + key + '" aria-expanded="' + open + '"><span class="ar">' + (open ? "▼" : "▶") + '</span><span style="flex:1;min-width:0"><span class="tt">' + esc(title) + '</span><span class="bd">' + esc(badge) + "</span></span></button>" +
+    (open ? '<div class="body">' + body + "</div>" : "") + "</div>";
+}
+function presetCard(key, name, subtitle, thumb, selected, kind, id) {
+  const pick = 'data-act="' + (kind === "recipe" ? "recipe" : "custom") + '" data-id="' + esc(id) + '"';
+  return '<div class="preset' + (selected ? " on" : "") + '">' +
+    (thumb ? '<div class="thumb" ' + pick + '><img src="' + thumb + '" alt="' + esc(name) + '"></div>' : "") +
+    '<div class="nm" ' + pick + "><b>" + esc(name) + "</b>" + (subtitle ? "<span>" + esc(subtitle) + "</span>" : "") + "</div>" +
+    '<div class="acts"><label class="sm">' + (thumb ? "사진 변경" : "＋ 사진") + fileInput('data-file="' + (kind === "recipe" ? "recipeThumb" : "customThumb") + '" data-key="' + esc(key) + '"') + "</label>" +
+    (thumb ? '<button type="button" class="sm" data-act="delThumb" data-kind="' + kind + '" data-key="' + esc(key) + '">지우기</button>' : "") +
+    (kind === "custom" ? '<button type="button" class="sm danger" data-act="delCustom" data-id="' + esc(id) + '">삭제</button>' : "") +
+    "</div></div>";
+}
+function moodChips() {
+  return '<div class="chips">' + cpOf().moods.map((m) => '<button type="button" class="chip' + (filmMood === m.name ? " on" : "") + '" data-act="mood" data-v="' + esc(m.name) + '">' + esc(m.name) + "</button>").join("") + "</div>";
+}
+function warnHtml() {
+  const w = warnings(settings);
+  let html = "";
+  if (w.length) {
+    html += '<div class="warnbox"><div style="font-weight:600;margin-bottom:4px">⚠ 조합 확인</div>' + w.map((x) => "<div>· " + esc(x) + "</div>").join("") + "</div>";
+  }
+  return html;
+}
+function actionButtons() {
+  return '<div class="row"><button type="button" class="btn primary big" style="flex:2 1 170px" data-act="copy">' + (copied ? "복사됨 ✓" : "프롬프트 복사") + "</button>" +
+    '<button type="button" class="btn big" style="flex:1 1 150px" data-act="chatgpt">복사 + ChatGPT 열기</button></div>' +
+    '<div class="row" style="margin-top:8px"><button type="button" class="btn" style="flex:1 1 120px" data-act="submit">요청 저장</button></div>' +
+    '<div class="small" style="margin-top:8px">복사한 프롬프트와 레퍼런스 사진을 록이 채팅(또는 ChatGPT)에 보내 주세요. ChatGPT는 입력창에 프롬프트가 채워진 채로 열려요.</div>';
+}
+
+function renderHome() {
+  let html = '<div style="margin-bottom:6px"><h1>인물 스냅 스튜디오</h1><div class="sub">컨셉을 고르면 전용 간편 스튜디오로 바로 들어가요.</div></div><div class="concepts">';
+  CONCEPTS.forEach((cp) => {
+    html += '<button type="button" class="concept" style="--stripe:' + STRIPES[cp.id] + '" data-act="openConcept" data-id="' + cp.id + '"><span><span class="t">' + esc(cp.title) + '</span><span class="d">' + esc(cp.desc) + '</span></span><span class="f"><span>프리셋 ' + cp.recipes.length + "개</span><b>들어가기 →</b></span></button>";
+  });
+  html += "</div>";
+  html += accordion("homeRefs", "공통 레퍼런스 사진", "얼굴·전신·스타일 사진 " + refCount(refs) + "장 · 4개 컨셉 공통 사용", refsEditor());
+  html += '<button type="button" class="btn block" style="padding:14px 16px" data-act="goHistory" data-from="home">요청 히스토리 (' + store.history.length + ")</button>";
+  html += '<div class="foot">사진과 기록은 이 기기 안에만 저장돼요.</div>';
+  return html;
+}
+function renderHeader() {
+  if (tab === "home") return "";
+  const badge = tab === "history" && histFrom === "home" ? "전체 컨셉" : cpOf().title;
+  return '<div style="margin-bottom:14px"><div class="row" style="margin-bottom:10px"><button type="button" class="btn" data-act="home">← 컨셉 선택</button><span class="badge">' + esc(badge) + "</span></div>" +
+    '<div class="chips">' + [["studio", "스튜디오"], ["prompt", "프롬프트"], ["history", "히스토리 (" + store.history.length + ")"]].map((t) => '<button type="button" class="chip tab' + (tab === t[0] ? " on" : "") + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + "</button>").join("") + "</div></div>";
+}
+function renderStudio() {
+  const CP = cpOf();
+  const AX = axesNow();
+  const selCustom = customSel[concept] || "";
+  let html = "";
+  // Step 1
+  html += '<div class="card"><div class="between"><h2>1. 추천 프리셋 고르기</h2><button type="button" class="btn" data-act="randPreset">🎲 랜덤 프리셋</button></div><div class="small">카드를 누르면 어울리는 설정이 한 번에 채워져요.</div><div class="presets">';
+  CP.recipes.forEach((r) => {
+    const k = thumbKey(r.name);
+    html += presetCard(k, r.name, r.film + " · " + r.axes.place, store.recipeThumbs[k], !selCustom && settings.presetName === r.name, "recipe", r.name);
+  });
+  store.custom.filter((c) => (c.concept || "film") === concept).forEach((c) => {
+    html += presetCard(c.id, "★ " + c.name, "나만의 프리셋", store.customThumbs[c.id], selCustom === c.id, "custom", c.id);
+  });
+  html += "</div></div>";
+  // Step 2
+  html += '<div class="card"><h2>2. 핵심만 가볍게 조절</h2>';
+  AX.filter((d) => CORE_AXES.includes(d.key)).forEach((d) => { html += axisBlock(d); });
+  html += '<div class="axis"><div class="hd"><div class="lb">' + esc(CP.moodLabel) + "</div></div>" + moodChips() + "</div>";
+  html += '<div class="axis"><div class="hd"><div class="lb">화면 비율</div></div>' + chips(RATIOS, settings.ratio, "ratio") + "</div></div>";
+  // Step 3
+  const warns = warnings(settings);
+  html += '<div class="card"><h2 style="margin-bottom:10px">3. 바로 복사 &amp; 저장</h2><div class="row" style="gap:6px;margin-bottom:10px">' +
+    [settings.presetName || "자유 조합", CP.moodLabel + ": " + (filmMood || "직접 조절"), settings.ratio, settings.count + "장", lockName(settings.lockMode) + " 고정", "사진 " + refCount(refs) + "장"].map((t) => '<span class="pill">' + esc(t) + "</span>").join("") +
+    (warns.length ? '<span class="pill warn">⚠ 조합 확인 ' + warns.length + "건</span>" : "") + "</div>" + warnHtml() + actionButtons() +
+    '<details style="margin-top:10px"' + (openAcc.promptView ? " open" : "") + ' data-detail="promptView"><summary>조립된 프롬프트 보기</summary><pre data-prompt>' + esc(currentPrompt()) + "</pre></details></div>";
+  // Accordions
+  const allOpen = openAcc.refs && openAcc.detail && openAcc.film && openAcc.scene;
+  html += '<div class="between" style="margin:18px 2px 8px"><div style="font-size:14px;font-weight:600;color:var(--muted)">세부 설정 (필요할 때만 펼치기)</div><button type="button" class="sm" data-act="allAcc">' + (allOpen ? "모두 접기" : "모두 펼치기") + "</button></div>";
+  html += accordion("refs", "레퍼런스 사진 & 고정 범위", "사진 " + refCount(refs) + "장 · " + lockName(settings.lockMode) + " 고정", refsEditor());
+  let detail = '<div class="row" style="justify-content:flex-end;margin-bottom:4px"><button type="button" class="btn" data-act="randAll">전체 랜덤 (잠금 제외)</button></div>';
+  AX.filter((d) => !CORE_AXES.includes(d.key)).forEach((d) => { detail += axisBlock(d); });
+  detail += '<div style="padding-top:14px;margin-top:6px;border-top:1px solid var(--line)"><div style="font-size:14px;font-weight:600;margin-bottom:8px">한 축만 바꿔서 4장</div><div class="row"><select data-field="varAxis" style="flex:1 1 160px;width:auto">' +
+    AX.map((a) => '<option value="' + a.key + '"' + (varAxis === a.key ? " selected" : "") + ">" + esc(a.label) + "</option>").join("") +
+    '</select><button type="button" class="btn" data-act="variation">한 축만 바꿔서 4장 제출</button></div><div class="small" style="margin-top:6px">현재 값 1개와 같은 축의 다른 값 3개로 요청 4건을 한 번에 대기 중으로 저장해요. 값이 3개뿐인 축(프레임 기울기)은 3건이 저장돼요.</div></div>';
+  html += accordion("detail", "세부 촬영·구도·소품 설정 (15개)", settings.axes.stock + " · " + settings.axes.lens + " · " + settings.axes.dist, detail);
+  let film = '<div class="subtle" style="margin-bottom:14px"><div class="between" style="margin-bottom:8px"><div style="font-size:15px;font-weight:600">필름 효과 미리보기</div><button type="button" class="sm' + (previewOriginal ? " on" : "") + '" data-act="orig" style="font-weight:600">' + (previewOriginal ? "효과 다시 켜기" : "원본 보기") + "</button></div>";
+  if (refs.face || refs.body || refs.style) {
+    film += '<div class="chips" style="margin-bottom:8px"><button type="button" class="chip' + (previewSource === "sample" ? " on" : "") + '" data-act="pvsrc" data-v="sample">샘플 장면</button><button type="button" class="chip' + (previewSource === "ref" ? " on" : "") + '" data-act="pvsrc" data-v="ref">내 레퍼런스 사진</button></div>';
+  }
+  film += '<div class="cvwrap"><canvas id="previewCv"></canvas></div><div class="small" style="margin-top:8px">' +
+    (previewOriginal ? "원본이에요. 버튼을 다시 누르면 효과가 적용된 모습으로 돌아가요." : "슬라이더를 움직이면 바로 바뀌어요. 대략적인 느낌을 보여 주는 예시이고, 실제 생성 결과와는 다를 수 있어요.") +
+    " 화면 비율 " + esc(settings.ratio) + " · 프레임 " + esc(settings.axes.tilt) + (settings.axes.stock === "Ilford HP5 흑백" ? " · 흑백" : "") + (settings.axes.colorMood && settings.axes.colorMood !== "기본 (필름 그대로)" ? " · " + esc(settings.axes.colorMood) : "") + "</div></div>";
+  film += '<div style="font-size:13px;font-weight:600;margin-bottom:8px">' + esc(CP.moodLabel) + "</div>" + '<div style="margin-bottom:12px">' + moodChips() + "</div>";
+  film += '<div class="slides">' + SLIDERS.map((s) => {
+    const v = settings.sliders[s.key];
+    return '<div><div class="between" style="font-size:13px;margin-bottom:2px"><span style="font-weight:600">' + esc(s.label) + (s.hint ? ' <span style="color:var(--faint);font-weight:400">(' + esc(s.hint) + ")</span>" : "") + '</span><span style="color:var(--muted)" data-slval="' + s.key + '">' + v + "</span></div>" +
+      '<input type="range" min="0" max="100" value="' + v + '" data-slider="' + s.key + '" aria-label="' + esc(s.label) + '"><div class="small">' + esc(s.desc) + '</div><div class="small" style="color:var(--faint)" data-slphrase="' + s.key + '">' + esc(sliderPhrase(s.key, v)) + "</div></div>";
+  }).join("") + "</div>";
+  html += accordion("film", "효과 미리보기 & 미세 슬라이더 (12개)", CP.moodLabel + ": " + (filmMood || "직접 조절"), film);
+  const scene = '<div class="lbl">장면 설명</div><textarea data-field="scene" rows="3" style="margin-bottom:12px">' + esc(settings.scene) + "</textarea>" +
+    '<div class="lbl">생성 장수</div><div class="chips" style="margin-bottom:12px">' + [1, 2, 4].map((n) => '<button type="button" class="chip' + (settings.count === n ? " on" : "") + '" data-act="count" data-v="' + n + '">' + n + "장</button>").join("") + "</div>" +
+    '<div class="lbl">추가 지시사항</div><textarea data-field="extra" rows="2" placeholder="예: keep the background softly blurred" style="margin-bottom:12px">' + esc(settings.extra) + "</textarea>" +
+    '<div class="lbl">나만의 프리셋</div><div class="row"><input type="text" data-field="customName" value="' + esc(customName) + '" placeholder="나만의 프리셋 이름" style="flex:1 1 180px;width:auto"><button type="button" class="btn" data-act="saveCustom">현재 설정을 나만의 프리셋으로 저장</button></div>';
+  html += accordion("scene", "장면 설명 & 추가 지시사항", settings.extra.trim() ? "추가 지시사항 있음" : "추가 지시사항 없음", scene);
+  return html;
+}
+function renderPrompt() {
+  return '<div class="card"><h2>프롬프트 미리보기</h2><pre data-prompt>' + esc(currentPrompt()) + '</pre><div style="margin-top:10px">' + actionButtons() + "</div></div>";
+}
+function renderHistory() {
+  const pending = store.history.filter((r) => r.status === "pending").length;
+  const shown = store.history.filter((r) => (filter === "all" || r.status === filter) && (conceptFilter === "all" || (r.concept || "film") === conceptFilter));
+  let html = '<div class="chips" style="margin-bottom:10px">' + [["all", "전체"], ["pending", "대기 중 (" + pending + ")"], ["done", "완료"]].map((f) => '<button type="button" class="chip' + (filter === f[0] ? " on" : "") + '" data-act="filter" data-v="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+  html += '<div class="chips" style="margin-bottom:12px"><button type="button" class="chip' + (conceptFilter === "all" ? " on" : "") + '" data-act="cfilter" data-v="all">모든 컨셉</button>' + CONCEPTS.map((cp) => '<button type="button" class="chip' + (conceptFilter === cp.id ? " on" : "") + '" data-act="cfilter" data-v="' + cp.id + '">' + esc(cp.title) + "</button>").join("") + "</div>";
+  if (!shown.length) html += '<div class="card small" style="text-align:center;padding:28px 16px">아직 저장된 요청이 없어요.</div>';
+  shown.forEach((r) => {
+    html += '<div class="card"><div class="between"><span class="row" style="gap:6px"><span class="st ' + (r.status === "done" ? "done" : "pending") + '">' + (r.status === "done" ? "완료" : "대기 중") + '</span><span class="pill">' + esc(conceptOf(r.concept).title) + '</span></span><span class="small" style="color:var(--faint)">' + esc(fmtTime(r.createdAt)) + "</span></div>" +
+      '<div style="font-size:14px;margin-top:8px;word-break:keep-all">' + esc(r.summary) + "</div>";
+    const th = ["face", "body", "style"].filter((k) => r.refs && r.refs[k]);
+    if (th.length) html += '<div class="row hist-thumbs" style="gap:6px;margin-top:8px">' + th.map((k) => '<img src="' + r.refs[k] + '" alt="' + k + '">').join("") + "</div>";
+    html += '<details style="margin-top:8px"><summary>프롬프트 보기</summary><pre>' + esc(r.prompt) + "</pre></details>";
+    if (r.note) html += '<div class="small" style="margin-top:6px">메모: ' + esc(r.note) + "</div>";
+    if (r.results.length) html += '<div class="resgrid">' + r.results.map((img, i) => '<img src="' + img + '" alt="결과 ' + (i + 1) + '">').join("") + "</div>";
+    html += '<div class="row" style="gap:6px;margin-top:10px"><button type="button" class="sm" data-act="copyReq" data-id="' + r.id + '">프롬프트 복사</button>' +
+      '<button type="button" class="sm" data-act="dup" data-id="' + r.id + '">복제 (폼에 불러오기)</button>' +
+      '<label class="sm">결과 이미지 추가' + fileInput('data-file="result" data-id="' + r.id + '" multiple') + "</label>" +
+      '<button type="button" class="sm" data-act="toggleStatus" data-id="' + r.id + '">' + (r.status === "done" ? "대기 중으로" : "완료로 표시") + "</button>" +
+      '<button type="button" class="sm danger" data-act="delReq" data-id="' + r.id + '">삭제</button></div></div>';
+  });
+  return html;
+}
+
+function render() {
+  if (!loaded) return;
+  const y = window.scrollY;
+  const active = document.activeElement;
+  const activeField = active && active.getAttribute ? active.getAttribute("data-field") : null;
+  const selStart = activeField && active.selectionStart != null ? active.selectionStart : null;
+  const openDetails = Array.from(document.querySelectorAll("details[open][data-detail]")).map((d) => d.getAttribute("data-detail"));
+  openDetails.forEach((k) => { openAcc[k] = true; });
+  let html = renderHeader();
+  if (tab === "home") html += renderHome();
+  else if (tab === "studio") html += renderStudio();
+  else if (tab === "prompt") html += renderPrompt();
+  else if (tab === "history") html += renderHistory();
+  document.getElementById("app").innerHTML = html;
+  drawPreview();
+  window.scrollTo(0, y);
+  if (activeField) {
+    const el = document.querySelector('[data-field="' + activeField + '"]');
+    if (el) { el.focus({ preventScroll: true }); if (selStart != null && el.setSelectionRange) try { el.setSelectionRange(selStart, selStart); } catch (e) {} }
+  }
+}
+
+/* ===================== 이벤트 ===================== */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const act = t.getAttribute("data-act");
+  const v = t.getAttribute("data-v");
+  const id = t.getAttribute("data-id");
+  const k = t.getAttribute("data-k");
+  switch (act) {
+    case "openConcept": openConcept(v || id); break;
+    case "home": tab = "home"; render(); window.scrollTo(0, 0); break;
+    case "tab":
+      if (v === "history") histFrom = "studio";
+      if (v === "studio" && tab === "history" && histFrom === "home") { /* stay in current concept */ }
+      tab = v; render(); window.scrollTo(0, 0); break;
+    case "goHistory": histFrom = "home"; tab = "history"; render(); window.scrollTo(0, 0); break;
+    case "acc": openAcc[k] = !openAcc[k]; render(); break;
+    case "allAcc": { const all = openAcc.refs && openAcc.detail && openAcc.film && openAcc.scene; openAcc.refs = openAcc.detail = openAcc.film = openAcc.scene = !all; render(); break; }
+    case "recipe": { const r = cpOf().recipes.find((x) => x.name === id); if (r) applyRecipe(r); break; }
+    case "custom": { const c = store.custom.find((x) => x.id === id); if (c) applyCustom(c); break; }
+    case "delCustom": if (confirm("이 나만의 프리셋을 삭제할까요?")) { store.custom = store.custom.filter((c) => c.id !== id); const ct = { ...store.customThumbs }; delete ct[id]; store.customThumbs = ct; if (customSel[concept] === id) customSel[concept] = ""; changed(); } break;
+    case "delThumb": { const kind = t.getAttribute("data-kind"); const key = t.getAttribute("data-key"); if (kind === "recipe") { const o = { ...store.recipeThumbs }; delete o[key]; store.recipeThumbs = o; } else { const o = { ...store.customThumbs }; delete o[key]; store.customThumbs = o; } changed(); break; }
+    case "randPreset": randomPreset(); break;
+    case "axis": setAxis(k, v); break;
+    case "lock": toggleLock(k); break;
+    case "randAxis": randomAxis(k); break;
+    case "randAll": randomAll(); break;
+    case "mood": applyMood(v); break;
+    case "ratio": settings = { ...settings, ratio: v }; changed(); break;
+    case "count": settings = { ...settings, count: Number(v) }; changed(); break;
+    case "lockMode": settings = { ...settings, lockMode: v }; changed(); break;
+    case "delRef": { const n = { ...refs }; delete n[t.getAttribute("data-slot")]; refs = n; refreshRefImg(); changed(); break; }
+    case "copy": doCopy(currentPrompt()); break;
+    case "chatgpt": copyAndOpenChatGPT(currentPrompt()); break;
+    case "submit": submit(); break;
+    case "variation": submitVariation(); break;
+    case "orig": previewOriginal = !previewOriginal; render(); break;
+    case "pvsrc": previewSource = v; render(); break;
+    case "saveCustom": saveCustom(); break;
+    case "filter": filter = v; render(); break;
+    case "cfilter": conceptFilter = v; render(); break;
+    case "copyReq": { const r = store.history.find((x) => x.id === id); if (r) doCopy(r.prompt); break; }
+    case "dup": { const r = store.history.find((x) => x.id === id); if (r) duplicate(r); break; }
+    case "toggleStatus": store.history = store.history.map((r) => (r.id === id ? { ...r, status: r.status === "done" ? "pending" : "done" } : r)); changed(); break;
+    case "delReq": if (confirm("이 요청을 삭제할까요?")) { store.history = store.history.filter((r) => r.id !== id); changed(); } break;
+  }
+});
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.matches && el.matches('input[type="file"][data-file]')) { handleFile(el); return; }
+  if (el.matches && el.matches('select[data-field="varAxis"]')) { varAxis = el.value; return; }
+  if (el.matches && el.matches("details[data-detail]")) { openAcc[el.getAttribute("data-detail")] = el.open; }
+});
+document.addEventListener("toggle", (e) => {
+  const el = e.target;
+  if (el.matches && el.matches("details[data-detail]")) openAcc[el.getAttribute("data-detail")] = el.open;
+}, true);
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.dataset && el.dataset.slider) {
+    const key = el.dataset.slider;
+    const v = Number(el.value);
+    filmMood = "";
+    settings = { ...settings, sliders: { ...settings.sliders, [key]: v } };
+    const valEl = document.querySelector('[data-slval="' + key + '"]');
+    if (valEl) valEl.textContent = String(v);
+    const ph = document.querySelector('[data-slphrase="' + key + '"]');
+    if (ph) ph.textContent = sliderPhrase(key, v);
+    drawPreview();
+    updateLiveText();
+    saveDraft(); persist();
+    return;
+  }
+  const f = el.getAttribute && el.getAttribute("data-field");
+  if (!f) return;
+  if (f === "customName") { customName = el.value; return; }
+  if (f === "varAxis") { varAxis = el.value; return; }
+  if (f === "scene" || f === "extra" || f === "outfitText") {
+    settings = { ...settings, [f]: el.value };
+    updateLiveText();
+    saveDraft(); persist();
+  }
+});
+
+/* ===================== 시작 ===================== */
+(async function init() {
+  store = await loadAll();
+  refs = { ...(store.sharedRefs || {}) };
+  Object.assign(drafts, store.drafts || {});
+  Object.assign(moodSel, store.moods || {});
+  if (drafts.film) settings = fixSettings(clone(drafts.film));
+  filmMood = moodSel.film != null ? moodSel.film : RECIPES[0].film;
+  refreshRefImg();
+  loaded = true;
+  render();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+})();
+
+</script>
+</body>
+</html>
