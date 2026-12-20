@@ -104,6 +104,7 @@ canvas{max-width:100%;max-height:520px;width:auto;height:auto;display:block;bord
 .foot{font-size:12px;color:var(--faint);text-align:center;margin-top:18px}
 
 .preset .nm span.rnote{color:var(--text,inherit);font-style:normal;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+input.dstamp{margin-top:8px}
 
 </style>
 </head>
@@ -368,7 +369,7 @@ const DEFAULT_AXES = { ...RECIPES[0].axes };
 const DEFAULT_SLIDERS = { ...RECIPES[0].sliders };
 const CORE_AXES = ["place", "outfit", "mood", "makeup"];
 function mkRecipe(base, p) {
-  return { name: p.name, axes: { ...base, ...p.set }, scene: p.scene, outfit: p.outfit ?? "", sliders: p.sliders, film: p.film };
+  return { name: p.name, axes: { ...base, ...p.set }, scene: p.scene, outfit: p.outfit ?? "", sliders: p.sliders, film: p.film, dateStamp: !!p.dateStamp };
 }
 const HANBOK_BASE = { dist: "반신", height: "아이레벨", dir: "3-4", tilt: "수평", gaze: "옆", pose: "서 있기", framing: "없음", hair: "레퍼런스 그대로", place: "경복궁 회랑", outfit: "프리셋 의상", stock: "Kodak Portra 400", lens: "85mm 인물", mood: "무심·담담", weather: "맑은 오후", prop: "없음", colorMood: "기본 (필름 그대로)", composition: "삼분할 여백", light: "자연광 기본", makeup: "꾸안꾸 자연 메이크업" };
 const SELFIE_BASE = { dist: "상반신", height: "아이레벨", dir: "정면", tilt: "수평", gaze: "렌즈", pose: "서 있기", framing: "없음", hair: "레퍼런스 그대로", place: "카페 창가", outfit: "레퍼런스 의상", stock: "아이폰 전면 카메라", lens: "스마트폰 1x 셀카", mood: "살짝 미소", weather: "맑은 오후", prop: "없음", colorMood: "기본 (필름 그대로)", composition: "자연스럽게", light: "창문 자연광", makeup: "꾸안꾸 자연 메이크업" };
@@ -402,7 +403,7 @@ const SELFIE_RECIPES = [
   { name: "피팅룸 거울샷", set: { place: "옷가게 피팅룸", framing: "거울·유리 반사", prop: "스마트폰 거울 들기", dist: "전신", light: "형광등" }, scene: "A mirror selfie in a clothing store fitting room, phone in hand, curtain and hangers visible, trying on an outfit.", sliders: sl(14, 6, 50, 50, 50, 4, 10, 0, 5, 20, 0, 52), film: "플래시 MZ 거울샷" },
   { name: "여행지 길거리 셀카", set: { place: "여행지 골목", lens: "0.5x 초광각 셀카", dist: "반신", outfit: "아우터·머플러 겨울룩", prop: "데일리 가방" }, scene: "A wide 0.5x travel selfie in a charming street alley, storefronts and signs behind, relaxed holiday mood.", sliders: sl(12, 12, 42, 55, 48, 4, 8, 0, 8, 0, 3, 55), film: "인스타 스토리 감성" },
   { name: "디카 화면 속 초점 프레임", set: { stock: "2000년대 일본 CCD (기본)", place: "카페 창가", height: "하이앵글", light: "직사 플래시", weather: "심야 인공조명", colorMood: "물 빠진 파스텔", mood: "살짝 미소" }, scene: "An arm's-length selfie seen as if through the LCD screen of an old compact digicam, with the green autofocus frame brackets of the digicam viewfinder overlaid on the image, weak on-camera flash, low-resolution digicam texture, warm indoor lighting and slightly faded colors.", sliders: sl(40, 20, 30, 40, 45, 12, 20, 4, 12, 35, 0, 52), film: "어두운 실내 폰카" },
-  { name: "2008 싸이월드 디카 플래시", set: { stock: "2000년대 일본 CCD (기본)", place: "레스토랑 테이블", light: "직사 플래시", weather: "심야 인공조명", mood: "자연스러운 웃음", tilt: "살짝 기울임" }, scene: "A late-2000s mini-hompy digicam photo taken indoors at night with friends, in front of a cafe or karaoke room, compact digicam direct flash with a yellowish flash color cast, a relaxed peace-sign (V) pose, and a small orange date-stamp imprint in the corner like an old compact camera.", sliders: sl(35, 30, 15, 58, 62, 5, 30, 4, 10, 88, 0, 58), film: "플래시 MZ 거울샷" },
+  { name: "2008 싸이월드 디카 플래시", set: { stock: "2000년대 일본 CCD (기본)", place: "레스토랑 테이블", light: "직사 플래시", weather: "심야 인공조명", mood: "자연스러운 웃음", tilt: "살짝 기울임" }, scene: "A late-2000s mini-hompy digicam photo taken indoors at night with friends, in front of a cafe or karaoke room, compact digicam direct flash with a yellowish flash color cast, a relaxed peace-sign (V) pose.", sliders: sl(35, 30, 15, 58, 62, 5, 30, 4, 10, 88, 0, 58), film: "플래시 MZ 거울샷", dateStamp: true },
   { name: "인생네컷 파스텔 부스", set: { place: "카페 창가", composition: "중앙 집중", mood: "자연스러운 웃음", light: "형광등" }, scene: "A vertical four-cut photo booth strip (life four-cut style) inside a pastel-colored booth frame, four stacked frames of the same person with a different expression and pose in each: a front-facing smile, poking a cheek with a finger, a side profile, and a playful funny face, bright even photo booth lighting.", sliders: sl(8, 10, 38, 45, 38, 10, 0, 0, 2, 5, 0, 62), film: "인스타 스토리 감성" },
 ].map((p) => mkRecipe(SELFIE_BASE, p));
 const EDITORIAL_RECIPES = [
@@ -624,7 +625,7 @@ function axesFor(id) {
 }
 function defaultSettingsFor(id) {
   const r = conceptOf(id).recipes[0];
-  return fixSettings({ axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit });
+  return fixSettings({ axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit, dateStamp: !!r.dateStamp, dateStampText: "" });
 }
 const STORE_KEY = "film-snap-v1";
 function fixSettings(x) {
@@ -632,7 +633,7 @@ function fixSettings(x) {
   ["prop", "colorMood", "composition", "light", "makeup", "hairStyle", "bangs"].forEach((k) => {
     if (!axes[k]) axes[k] = DEFAULT_AXES[k] || (k === "hairStyle" || k === "bangs" ? "레퍼런스 그대로" : DEFAULT_AXES[k]);
   });
-  return { ...x, axes, sliders: { ...DEFAULT_SLIDERS, ...x.sliders || {} } };
+  return { ...x, axes, sliders: { ...DEFAULT_SLIDERS, ...x.sliders || {} }, dateStamp: x.dateStamp === true, dateStampText: typeof x.dateStampText === "string" ? x.dateStampText : "" };
 }
 let storageAvailable = null;
 function canUseStorage() {
@@ -660,7 +661,7 @@ function loadStore() {
       recipeThumbs: p.recipeThumbs ?? {},
       customThumbs: p.customThumbs ?? {},
       sharedRefs: p.sharedRefs ?? {},
-      drafts: p.drafts ?? {}
+      drafts: p.drafts && typeof p.drafts === "object" ? Object.fromEntries(Object.entries(p.drafts).map(([k, d]) => [k, d && typeof d === "object" ? fixSettings(d) : d])) : {}
     };
   } catch {
     return empty;
@@ -782,14 +783,17 @@ function buildPrompt(s, refs, variationNote, concept = "film") {
     "Lens: " + en("lens", a.lens) + ". Expression and mood: " + en("mood", a.mood) + ".",
     (a.prop && a.prop !== "없음" ? "Props and gesture: " + en("prop", a.prop) + ". " : "") + "Composition: " + en("composition", a.composition || "자연스럽게") + "."
   ].join(" ");
-  const scene = "Scene and lighting: " + en("place", a.place) + ", during " + en("weather", a.weather) + ". Light source: " + en("light", a.light || "자연광 기본") + "." + (s.scene.trim() ? " " + s.scene.trim() : "");
+  const dt = String(s.dateStampText || "").trim().replace(/'/g, "");
+  const stamp = s.dateStamp ? (dt ? "a small glowing orange analog camera date stamp reading '" + dt + "' in the bottom-right corner" : "a small glowing orange analog film/digicam date stamp (e.g. '08 07 14) in the bottom-right corner") : "";
+  const scene = "Scene and lighting: " + en("place", a.place) + ", during " + en("weather", a.weather) + ". Light source: " + en("light", a.light || "자연광 기본") + "." + (s.scene.trim() ? " " + s.scene.trim() : "") + (stamp ? " Include " + stamp + "." : "");
   const tex = SLIDERS.map((x) => sliderPhrase(x.key, s.sliders[x.key])).join(", ");
   const moodEn = en("colorMood", a.colorMood || "기본 (필름 그대로)");
   const texture = (concept === "film" ? "Film texture: " : "Image look: ") + stockBase(a.stock, concept) + "; " + tex + "." + (a.colorMood && a.colorMood !== "기본 (필름 그대로)" && a.stock !== "Ilford HP5 흑백" ? " Color mood: " + moodEn + "." : "") + (a.stock === "Ilford HP5 흑백" ? " Rendered as black-and-white film." : "");
   const mkv = a.makeup || "레퍼런스 그대로";
   const skin = "Skin: natural, real skin texture with visible pores and subtle tonal variation. Strictly no waxy, plastic, or airbrushed skin. Makeup: " + en("makeup", mkv) + ". Makeup must not change the person's facial features, face shape, age or identity.";
   const layoutPreset = LAYOUT_PRESETS[s.presetName];
-  const avoidList = layoutPreset === "strip" ? "watermark, logo, deformed fingers, HDR look" : layoutPreset === "stamp" ? "watermark, logo, border, collage, deformed fingers, HDR look" : "watermark, text, logo, border, collage, deformed fingers, HDR look";
+  const keepText = !s.dateStamp && layoutPreset !== "strip";
+  const avoidList = layoutPreset === "strip" ? "watermark, logo, deformed fingers, HDR look" : (keepText ? "watermark, text, logo, " : "watermark, logo, ") + "border, collage, deformed fingers, HDR look";
   const neg = "Avoid: " + avoidList + "." + " Aspect ratio " + s.ratio + ". Number of images: " + String(s.count) + "." + (s.extra.trim() ? " Additional notes: " + s.extra.trim() : "") + (variationNote ? " " + variationNote : "");
   return [
     "1) Identity: " + identityParagraph(s, refs),
@@ -1395,7 +1399,7 @@ function normalizeStore(p) {
     recipeThumbs: p.recipeThumbs || {},
     customThumbs: p.customThumbs || {},
     sharedRefs: p.sharedRefs || {},
-    drafts: p.drafts || {},
+    drafts: p.drafts && typeof p.drafts === "object" ? Object.fromEntries(Object.entries(p.drafts).map(([k, d]) => [k, d && typeof d === "object" ? fixSettings(d) : d])) : {},
     moods: p.moods || {},
   };
 }
@@ -1556,7 +1560,7 @@ function openConcept(id) {
 function applyRecipe(r) {
   filmMood = r.film;
   customSel[concept] = "";
-  settings = fixSettings({ ...settings, axes: { ...r.axes }, sliders: { ...r.sliders }, scene: r.scene, presetName: r.name, presetOutfit: r.outfit });
+  settings = fixSettings({ ...settings, axes: { ...r.axes }, sliders: { ...r.sliders }, scene: r.scene, presetName: r.name, presetOutfit: r.outfit, dateStamp: !!r.dateStamp });
   changed();
   showToast("「" + r.name + "」 설정을 채웠어요");
 }
@@ -1848,7 +1852,9 @@ function renderStudio() {
   html += '<div class="card"><h2>2. 핵심만 가볍게 조절</h2>';
   AX.filter((d) => CORE_AXES.includes(d.key)).forEach((d) => { html += axisBlock(d); });
   html += '<div class="axis"><div class="hd"><div class="lb">' + esc(CP.moodLabel) + "</div></div>" + moodChips() + "</div>";
-  html += '<div class="axis"><div class="hd"><div class="lb">화면 비율</div></div>' + chips(RATIOS, settings.ratio, "ratio") + "</div></div>";
+  html += '<div class="axis"><div class="hd"><div class="lb">화면 비율</div></div>' + chips(RATIOS, settings.ratio, "ratio") + "</div>" +
+  '<div class="axis"><div class="chips"><button type="button" class="chip' + (settings.dateStamp ? " on" : "") + '" data-act="dateStamp" aria-pressed="' + (settings.dateStamp ? "true" : "false") + '">📅 날짜 스탬프 ' + (settings.dateStamp ? "ON" : "OFF") + "</button></div>" +
+  (settings.dateStamp ? '<input type="text" class="dstamp" data-field="dateStampText" maxlength="20" value="' + esc(settings.dateStampText || "") + '" placeholder="원하는 날짜 입력 (예: \'08 07 14, 비우면 자동)">' : "") + "</div></div>";
   // Step 3
   const warns = warnings(settings);
   html += '<div class="card"><h2 style="margin-bottom:10px">3. 바로 복사 &amp; 저장</h2><div class="row" style="gap:6px;margin-bottom:10px">' +
@@ -1965,6 +1971,7 @@ document.addEventListener("click", (e) => {
     case "randAll": randomAll(); break;
     case "mood": applyMood(v); break;
     case "ratio": settings = { ...settings, ratio: v }; changed(); break;
+    case "dateStamp": settings = { ...settings, dateStamp: !settings.dateStamp }; changed(); break;
     case "count": settings = { ...settings, count: Number(v) }; changed(); break;
     case "lockMode": settings = { ...settings, lockMode: v }; changed(); break;
     case "delRef": { const n = { ...refs }; delete n[t.getAttribute("data-slot")]; refs = n; refreshRefImg(); changed(); break; }
@@ -2014,7 +2021,7 @@ document.addEventListener("input", (e) => {
   if (f === "customName") { customName = el.value; return; }
   if (f === "customNote") { customNote = el.value; return; }
   if (f === "varAxis") { varAxis = el.value; return; }
-  if (f === "scene" || f === "extra" || f === "outfitText") {
+  if (f === "scene" || f === "extra" || f === "outfitText" || f === "dateStampText") {
     settings = { ...settings, [f]: el.value };
     updateLiveText();
     saveDraft(); persist();
