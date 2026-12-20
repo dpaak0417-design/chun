@@ -105,6 +105,12 @@ canvas{max-width:100%;max-height:520px;width:auto;height:auto;display:block;bord
 
 .preset .nm span.rnote{color:var(--text,inherit);font-style:normal;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
 input.dstamp{margin-top:8px}
+.genderbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px;padding:8px 10px;background:var(--subtle);border:1px solid var(--line);border-radius:12px}
+.genderbar .lb{font-size:14px;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:var(--card);padding:2px;gap:2px}
+.segbtn{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:8px 20px;min-height:36px;min-width:72px;font-size:14px;font-weight:600}
+.segbtn.on{background:var(--primary);color:var(--on-primary)}
+.genderbar .ghint{flex:1 1 120px;min-width:0}
 
 </style>
 </head>
@@ -613,27 +619,244 @@ const CONCEPTS = [
     }
   }
 ];
+
+// ===== 여자 / 남자 모드 (subjectGender) =====
+const GENDER_AXES = ["hairStyle", "bangs", "makeup", "outfit", "prop"];
+const MALE_OPTS = {
+  hairStyle: [
+    o("레퍼런스 그대로", "hairstyle exactly as in the reference"),
+    o("내추럴 숏컷", "natural short Korean men's haircut with soft texture"),
+    o("가르마펌 (6:4·5:5)", "natural Korean parted wavy perm hairstyle"),
+    o("애즈펌 (이마 살짝)", "soft Korean as-perm with airy parted bangs slightly showing the forehead"),
+    o("다운펌·댄디컷", "clean Korean dandy cut with neat side down-perm"),
+    o("리프컷 (세미롱)", "layered semi-long Korean leaf cut framing the nape and cheekbones"),
+    o("크롭컷", "short textured crop cut with neat short fringe"),
+    o("포마드·올백", "slicked-back pomade hairstyle with clean forehead"),
+    o("시스루 쉐도우펌", "soft textured shadow perm with light wispy layers"),
+    o("울프컷", "modern layered wolf cut with longer textured nape"),
+    o("버즈컷·반삭", "clean very short buzz cut")
+  ],
+  bangs: [
+    o("레퍼런스 그대로", "bangs exactly as in the reference"),
+    o("앞머리 내림 (자연스럽게)", "natural lowered fringe covering the forehead softly"),
+    o("이마 살짝 오픈 (애즈)", "softly parted fringe revealing a sliver of forehead"),
+    o("가르마 오픈 (6:4·5:5)", "clean parted forehead with swept-back sides"),
+    o("올백·완전 오픈", "hair swept completely back showing full forehead"),
+    o("짧은 크롭 앞머리", "short textured micro-fringe")
+  ],
+  makeup: [
+    o("레퍼런스 그대로", "keep the face and grooming exactly as it appears in the reference, without altering it"),
+    o("완전 민낯·자연 피부", "a completely bare natural face with untouched skin texture, natural brows and no grooming makeup"),
+    o("깔끔한 피부결·눈썹 정돈", "clean natural men's grooming: neat brows, even natural skin texture, zero visible makeup"),
+    o("내추럴 화보 그루밍", "subtle editorial men's grooming with light sheer complexion evening and natural matte finish, real skin texture visible"),
+    o("90년대 필름 매트 그루밍", "understated 1990s analog editorial matte men's grooming with natural brows and matte skin texture"),
+    o("시크 무드 화보 그루밍", "moody editorial men's grooming with subtle sculpted shadow definition and natural matte texture, no heavy retouching")
+  ]
+};
+const MALE_MAKEUP_MAP = {
+  "레퍼런스 그대로": "레퍼런스 그대로",
+  "완전 민낯·노메이크업": "완전 민낯·자연 피부",
+  "꾸안꾸 자연 메이크업": "깔끔한 피부결·눈썹 정돈",
+  "투명 글로우·립포인트": "내추럴 화보 그루밍",
+  "90년대 필름 매트 메이크업": "90년대 필름 매트 그루밍",
+  "시크 스모키·분위기 메이크업": "시크 무드 화보 그루밍"
+};
+const FEMALE_MAKEUP_MAP = Object.fromEntries(Object.entries(MALE_MAKEUP_MAP).map(([f, m]) => [m, f]));
+const axisOptsOf = (concept, key) => {
+  const cp = conceptOf(concept);
+  const ov = cp.overrides[key];
+  if (ov) return ov;
+  const d = AXES.find((a) => a.key === key);
+  return d ? d.opts : [];
+};
+const MALE_CONCEPT_OPTS = {
+  film: {
+    outfit: () => {
+      const out = [];
+      axisOptsOf("film", "outfit").forEach((x) => {
+        if (x.v === "원피스·페미닌") {
+          out.push(o("클래식 수트·포멀", "a tailored classic men's suit or crisp dress shirt with refined minimalist lines"));
+          out.push(o("남친룩 셔츠·니트", "a clean Korean casual button-down shirt or fine-gauge knit sweater over tailored slacks"));
+        } else if (x.v === "교복·프레피") {
+          out.push(o("교복·프레피", "classic East Asian school-uniform or preppy look: a crisp shirt with a knit vest or blazer and tailored trousers"));
+        } else out.push(x);
+      });
+      return out;
+    }
+  },
+  hanbok: {
+    outfit: () => [
+      o("레퍼런스 의상", "reference outfit"),
+      o("프리셋 의상", "preset outfit"),
+      o("전통 궁중 한복", "a traditional men's royal court hanbok with a jeogori jacket and baji trousers, rich colors and refined details"),
+      o("바지저고리", "a traditional men's hanbok with a jeogori jacket and loose baji trousers"),
+      o("모던 생활한복", "a modern daily men's hanbok with lightweight fabric, jeogori and comfortable trousers"),
+      o("단아한 소색·백색 한복", "an elegant plain ivory-white men's hanbok with a jeogori and baji trousers"),
+      o("쾌자·전복", "a men's hanbok with a sleeveless kwaeja or jeonbok vest layered over the jeogori and baji trousers"),
+      o("겨울 털배자·두루마기", "a winter men's hanbok with a fur-trimmed vest and durumagi overcoat over baji trousers"),
+      o("도포·학창의 선비룩", "a scholar's dopo or hakchangui robe over a men's hanbok with baji trousers"),
+      o("직접 입력", "custom outfit")
+    ],
+    prop: () => [
+      o("없음", "no props"),
+      o("노리개", "a traditional norigae ornament tied at the waist"),
+      o("전통 부채", "holding a traditional folding fan"),
+      o("갓·유건", "wearing a traditional black gat hat or a Confucian scholar's yugeon headcloth"),
+      o("청사초롱", "holding a red-and-blue silk lantern"),
+      o("꽃가지", "holding a flowering branch"),
+      o("다기 찻잔", "holding a small tea bowl"),
+      o("기름종이 우산", "holding an oil-paper umbrella")
+    ]
+  },
+  selfie: {
+    outfit: () => axisOptsOf("selfie", "outfit").map((x) => x.v === "꾸안꾸 원피스" ? o("남친룩 셔츠·니트", "a clean Korean casual button-down shirt or fine-gauge knit sweater over tailored slacks") : x),
+    prop: () => axisOptsOf("selfie", "prop").map((x) => x.v === "머리끈·집게핀" ? o("손목시계·팔찌", "wearing a wristwatch or a simple bracelet") : x)
+  },
+  editorial: {
+    outfit: () => axisOptsOf("editorial", "outfit").map((x) => {
+      if (x.v === "실크 이브닝 드레스") return o("테일러드 턱시도·이브닝 수트", "a tailored black tuxedo or formal evening suit with a crisp dress shirt");
+      if (x.v === "오프숄더 뷰티룩") return o("오픈 칼라 셔츠 뷰티룩", "a clean open-collar shirt beauty editorial look");
+      if (x.v === "시어·레이스 에디토리얼") return o("시어 셔츠 에디토리얼", "a sheer lightweight shirt editorial outfit");
+      return x;
+    }),
+    prop: () => axisOptsOf("editorial", "prop").map((x) => x.v === "럭셔리 핸드백" ? o("가죽 브리프케이스", "holding a leather briefcase") : x)
+  }
+};
+const MALE_OUTFIT_MAP = {
+  hanbok: { "파스텔 치마저고리": "바지저고리", "시스루 모던 생활한복": "모던 생활한복", "금박 당의": "쾌자·전복", "꽃자수 한복": "도포·학창의 선비룩" },
+  film: { "원피스·페미닌": "남친룩 셔츠·니트" },
+  selfie: { "꾸안꾸 원피스": "남친룩 셔츠·니트" },
+  editorial: { "실크 이브닝 드레스": "테일러드 턱시도·이브닝 수트", "오프숄더 뷰티룩": "오픈 칼라 셔츠 뷰티룩", "시어·레이스 에디토리얼": "시어 셔츠 에디토리얼" }
+};
+const FEMALE_OUTFIT_MAP = Object.fromEntries(Object.entries(MALE_OUTFIT_MAP).map(([c, m]) => [c, Object.fromEntries(Object.entries(m).map(([f, mm]) => [mm, f]))]));
+const MALE_PROP_MAP = { hanbok: { "비녀·뒤꽂이": "갓·유건" }, selfie: { "머리끈·집게핀": "손목시계·팔찌" }, editorial: { "럭셔리 핸드백": "가죽 브리프케이스" } };
+const FEMALE_PROP_MAP = Object.fromEntries(Object.entries(MALE_PROP_MAP).map(([c, m]) => [c, Object.fromEntries(Object.entries(m).map(([f, mm]) => [mm, f]))]));
+// 남자 모드용 프리셋 장면·의상 (여자 모드 원본은 그대로 유지)
+const MALE_RECIPES = {
+  film: {
+    "헌책방 쪼그리기": { outfit: "an oversized cardigan over relaxed straight trousers" },
+    "옥상 빨래터 오후": { outfit: "a light cotton shirt with relaxed trousers" }
+  },
+  hanbok: {
+    "경복궁 햇살 회랑": { outfit: "a traditional men's hanbok with a pastel jeogori jacket and baji trousers" },
+    "한옥 마루 오후": { outfit: "an elegant ivory-white men's hanbok with a jeogori and baji trousers" },
+    "벚꽃 돌담길": { outfit: "a men's hanbok with a soft pastel jeogori and baji trousers" },
+    "눈 내리는 고궁": { outfit: "a winter men's hanbok with a fur-trimmed vest and durumagi overcoat over baji trousers" },
+    "연등 야경": { outfit: "a men's hanbok with a jeogori, baji trousers and a durumagi overcoat in deep tones" },
+    "대나무숲 바람": { outfit: "a modern daily men's hanbok in soft green with a jeogori and loose trousers", scene: "Standing among tall bamboo, a light breeze moving the hair and the hem of the robe, soft green filtered light." },
+    "단풍 기와지붕": { outfit: "a men's hanbok with a durumagi overcoat in deep autumn tones over baji trousers" },
+    "차실 다도": { outfit: "a simple natural-dyed men's hanbok with a jeogori and baji trousers" },
+    "버드나무 연못": { outfit: "a men's hanbok with a soft pastel jeogori and baji trousers" },
+    "새벽 안개 한옥": { outfit: "a plain white men's hanbok with a jeogori and baji trousers" },
+    "설빔 실내 초상": { outfit: "a festive men's traditional hanbok with a jeogori, baji trousers and a durumagi overcoat", scene: "A formal indoor portrait in a hanok room for the New Year, wearing festive holiday men's hanbok, soft window light, calm dignified mood.", axes: { prop: "갓·유건" } },
+    "청사초롱 밤길": { outfit: "a traditional men's hanbok in deep colors with a durumagi overcoat" },
+    "한복 전통 혼례 화보": { outfit: "traditional samogwandae: a ceremonial Joseon court robe in deep blue and red with an embroidered rank badge, and a traditional black samo hat", scene: "A dignified traditional Korean groom wedding portrait in a quiet hanok room, wearing traditional samogwandae: a ceremonial Joseon court robe in deep blue and red with an embroidered rank badge and a traditional black samo hat, hands neatly folded together, soft natural light through paper lattice doors, warm and calm film tones." }
+  },
+  selfie: {
+    "산책·운동 후": { scene: "A selfie after a walk or workout along the river path at golden hour, slightly flushed from exercise, earphones in." }
+  },
+  editorial: {
+    "실크 드레이프 몽환": { axes: { outfit: "테일러드 턱시도·이브닝 수트" } },
+    "주얼리 뷰티 클로즈업": { axes: { outfit: "오픈 칼라 셔츠 뷰티룩" } }
+  }
+};
+const genderOf = (s) => (s && s.subjectGender === "male" ? "male" : "female");
+function genderOpts(concept, key, gender) {
+  if (gender === "male") {
+    if (MALE_OPTS[key]) return MALE_OPTS[key];
+    const c = MALE_CONCEPT_OPTS[concept];
+    if (c && c[key]) return c[key]();
+  }
+  return axisOptsOf(concept, key);
+}
+function genderLabel(key, label, gender) {
+  return gender === "male" && key === "makeup" ? "그루밍·피부 표현" : label;
+}
+function genderedRecipe(r, concept, gender) {
+  if (!r || gender !== "male") return r;
+  const axes = { ...r.axes };
+  if (axes.makeup && MALE_MAKEUP_MAP[axes.makeup]) axes.makeup = MALE_MAKEUP_MAP[axes.makeup];
+  const m = (MALE_RECIPES[concept] || {})[r.name] || {};
+  Object.assign(axes, m.axes || {});
+  ["outfit", "prop"].forEach((k) => {
+    const map = (k === "outfit" ? MALE_OUTFIT_MAP : MALE_PROP_MAP)[concept] || {};
+    if (axes[k] && map[axes[k]]) axes[k] = map[axes[k]];
+  });
+  return { ...r, axes, scene: m.scene ?? r.scene, outfit: m.outfit ?? r.outfit };
+}
+function findRecipe(concept, name) {
+  return conceptOf(concept).recipes.find((r) => r.name === name) || null;
+}
+// 모드를 바꿨을 때 옵션 목록에 없는 값 정리
+function adaptForGender(s, concept, from, to) {
+  const next = { ...s, subjectGender: to, axes: { ...s.axes } };
+  if (from === to) return next;
+  const base = findRecipe(concept, s.presetName);
+  if (base) {
+    const rb = genderedRecipe(base, concept, from);
+    const ra = genderedRecipe(base, concept, to);
+    if (s.scene === rb.scene || s.scene === base.scene) next.scene = ra.scene;
+    if ((s.presetOutfit || "") === (rb.outfit || "") || (s.presetOutfit || "") === (base.outfit || "")) next.presetOutfit = ra.outfit;
+    GENDER_AXES.forEach((k) => {
+      if (s.axes[k] === rb.axes[k] && ra.axes[k] != null) next.axes[k] = ra.axes[k];
+    });
+  }
+  const maps = to === "male"
+    ? { makeup: MALE_MAKEUP_MAP, outfit: MALE_OUTFIT_MAP[concept] || {}, prop: MALE_PROP_MAP[concept] || {} }
+    : { makeup: FEMALE_MAKEUP_MAP, outfit: FEMALE_OUTFIT_MAP[concept] || {}, prop: FEMALE_PROP_MAP[concept] || {} };
+  const defaults = { hairStyle: "레퍼런스 그대로", bangs: "레퍼런스 그대로", makeup: "레퍼런스 그대로", outfit: "레퍼런스 의상", prop: "없음" };
+  GENDER_AXES.forEach((k) => {
+    const allowed = genderOpts(concept, k, to).map((x) => x.v);
+    let v = next.axes[k];
+    if (v == null || allowed.includes(v)) return;
+    v = allowed.includes(defaults[k]) ? defaults[k] : allowed[0];
+    void maps;
+    next.axes[k] = v;
+  });
+  return next;
+}
+function sanitizeGenderAxes(s, concept) {
+  const g = genderOf(s);
+  const axes = { ...s.axes };
+  const defaults = { hairStyle: "레퍼런스 그대로", bangs: "레퍼런스 그대로", makeup: "레퍼런스 그대로", outfit: "레퍼런스 의상", prop: "없음" };
+  GENDER_AXES.forEach((k) => {
+    const allowed = genderOpts(concept, k, g).map((x) => x.v);
+    if (axes[k] != null && !allowed.includes(axes[k])) {
+      const other = g === "male" ? "female" : "male";
+      const maps = g === "male" ? { makeup: MALE_MAKEUP_MAP, outfit: MALE_OUTFIT_MAP[concept] || {}, prop: MALE_PROP_MAP[concept] || {} } : { makeup: FEMALE_MAKEUP_MAP, outfit: FEMALE_OUTFIT_MAP[concept] || {}, prop: FEMALE_PROP_MAP[concept] || {} };
+      const mv = maps[k] && maps[k][axes[k]];
+      axes[k] = mv && allowed.includes(mv) ? mv : defaults[k];
+      void other;
+    }
+  });
+  return { ...s, subjectGender: g, axes };
+}
 function conceptOf(id) {
   return CONCEPTS.find((c) => c.id === id) ?? CONCEPTS[0];
 }
-function axesFor(id) {
+function axesFor(id, gender) {
   const cp = conceptOf(id);
+  const g = gender === "male" ? "male" : "female";
   return AXES.map((d) => {
     const ov = cp.overrides[d.key];
-    return ov ? { key: d.key, label: d.label, opts: ov } : d;
+    const base = ov ? { key: d.key, label: d.label, opts: ov } : d;
+    if (g !== "male") return base;
+    return { key: d.key, label: genderLabel(d.key, d.label, g), opts: genderOpts(id, d.key, g) };
   });
 }
 function defaultSettingsFor(id) {
   const r = conceptOf(id).recipes[0];
-  return fixSettings({ axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit, dateStamp: !!r.dateStamp, dateStampText: "" });
+  return fixSettings({ axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit, dateStamp: !!r.dateStamp, dateStampText: "", subjectGender: "female" });
 }
 const STORE_KEY = "film-snap-v1";
-function fixSettings(x) {
+function fixSettings(x, concept) {
+  x = x || {};
   const axes = { ...DEFAULT_AXES, ...x.axes || {} };
   ["prop", "colorMood", "composition", "light", "makeup", "hairStyle", "bangs"].forEach((k) => {
     if (!axes[k]) axes[k] = DEFAULT_AXES[k] || (k === "hairStyle" || k === "bangs" ? "레퍼런스 그대로" : DEFAULT_AXES[k]);
   });
-  return { ...x, axes, sliders: { ...DEFAULT_SLIDERS, ...x.sliders || {} }, dateStamp: x.dateStamp === true, dateStampText: typeof x.dateStampText === "string" ? x.dateStampText : "" };
+  const out = { ...x, axes, sliders: { ...DEFAULT_SLIDERS, ...x.sliders || {} }, dateStamp: x.dateStamp === true, dateStampText: typeof x.dateStampText === "string" ? x.dateStampText : "", subjectGender: x.subjectGender === "male" ? "male" : "female" };
+  return concept && out.subjectGender === "male" ? sanitizeGenderAxes(out, concept) : out;
 }
 let storageAvailable = null;
 function canUseStorage() {
@@ -656,12 +879,12 @@ function loadStore() {
     if (!raw) return empty;
     const p = JSON.parse(raw);
     return {
-      history: Array.isArray(p.history) ? p.history.map((h) => ({ ...h, settings: fixSettings(h.settings), concept: h.concept ?? "film" })) : [],
-      custom: Array.isArray(p.custom) ? p.custom.map((c) => ({ ...c, settings: fixSettings(c.settings), concept: c.concept ?? "film" })) : [],
+      history: Array.isArray(p.history) ? p.history.map((h) => ({ ...h, settings: fixSettings(h.settings, h.concept ?? "film"), concept: h.concept ?? "film" })) : [],
+      custom: Array.isArray(p.custom) ? p.custom.map((c) => ({ ...c, settings: fixSettings(c.settings, c.concept ?? "film"), concept: c.concept ?? "film" })) : [],
       recipeThumbs: p.recipeThumbs ?? {},
       customThumbs: p.customThumbs ?? {},
       sharedRefs: p.sharedRefs ?? {},
-      drafts: p.drafts && typeof p.drafts === "object" ? Object.fromEntries(Object.entries(p.drafts).map(([k, d]) => [k, d && typeof d === "object" ? fixSettings(d) : d])) : {}
+      drafts: p.drafts && typeof p.drafts === "object" ? Object.fromEntries(Object.entries(p.drafts).map(([k, d]) => [k, d && typeof d === "object" ? fixSettings(d, k) : d])) : {}
     };
   } catch {
     return empty;
@@ -674,7 +897,12 @@ function saveStore(s) {
   } catch {
   }
 }
-function en(key, v) {
+function en(key, v, gender, concept) {
+  if (gender === "male") {
+    const ml = genderOpts(concept || "film", key, "male");
+    const mh = ml.find((x) => x.v === v);
+    if (mh) return mh.en;
+  }
   const def = AXES.find((a) => a.key === key);
   const hit = def?.opts.find((x) => x.v === v);
   if (hit) return hit.en;
@@ -735,8 +963,9 @@ function hairLine(s) {
   let h = "Hair: ";
   const hs = a.hairStyle && a.hairStyle !== "레퍼런스 그대로";
   const bg = a.bangs && a.bangs !== "레퍼런스 그대로";
-  if (hs) h += "hairstyle is " + en("hairStyle", a.hairStyle) + ", ";
-  if (bg) h += "with " + en("bangs", a.bangs) + ", ";
+  const hg = genderOf(s);
+  if (hs) h += "hairstyle is " + en("hairStyle", a.hairStyle, hg) + ", ";
+  if (bg) h += "with " + en("bangs", a.bangs, hg) + ", ";
   h += en("hair", a.hair) + ".";
   if ((hs || bg) && s.lockMode === "face") h += " Change only the hair as described here; keep the face exactly the same as the face close-up reference.";
   return h;
@@ -745,6 +974,7 @@ function identityParagraph(s, refs) {
   const parts = [];
   parts.push("The face close-up reference image is the sole identity anchor for the person. Do not re-describe facial features in words; rely entirely on the face close-up reference for identity.");
   parts.push("Do not beautify, retouch into a different person, or redesign the face. Do not change the person's age or ethnicity.");
+  if (genderOf(s) === "male") parts.push("The subject is the man shown in the reference images; keep his identity and facial features consistent with the reference, without changing his gender presentation.");
   if (s.lockMode === "face") {
     parts.push("Keep the face identical to the reference. Hairstyle and outfit may follow the instructions below.");
     if (hairChangedOf(s)) parts.push("The hairstyle and/or bangs may change as requested in the hair instructions below, but the face must stay identical to the reference.");
@@ -767,13 +997,14 @@ function outfitParagraph(s) {
     return o2 ? "Outfit: " + o2 + "." : "Outfit: keep the outfit exactly as shown in the reference images.";
   }
   if (s.axes.outfit !== "직접 입력") {
-    return "Outfit: " + en("outfit", s.axes.outfit) + ". Keep the person's face and identity unchanged; only the clothing follows this concept.";
+    return "Outfit: " + en("outfit", s.axes.outfit, genderOf(s), s.concept) + ". Keep the person's face and identity unchanged; only the clothing follows this concept.";
   }
   const c = s.outfitText.trim();
   return c ? "Outfit: " + c + "." : "Outfit: keep the outfit exactly as shown in the reference images.";
 }
 const LAYOUT_PRESETS = { "필름 스트립 속 나": "strip", "인생네컷 파스텔 부스": "strip", "디카 화면 속 초점 프레임": "strip", "2008 싸이월드 디카 플래시": "stamp" };
 function buildPrompt(s, refs, variationNote, concept = "film") {
+  if (s.concept !== concept) s = { ...s, concept };
   const a = s.axes;
   const camera = [
     "Shot as " + en("dist", a.dist) + ", with " + en("height", a.height) + ".",
@@ -781,7 +1012,7 @@ function buildPrompt(s, refs, variationNote, concept = "film") {
     "Gaze: " + en("gaze", a.gaze) + ". Pose: " + en("pose", a.pose) + ".",
     "Framing device: " + en("framing", a.framing) + ". " + hairLine(s),
     "Lens: " + en("lens", a.lens) + ". Expression and mood: " + en("mood", a.mood) + ".",
-    (a.prop && a.prop !== "없음" ? "Props and gesture: " + en("prop", a.prop) + ". " : "") + "Composition: " + en("composition", a.composition || "자연스럽게") + "."
+    (a.prop && a.prop !== "없음" ? "Props and gesture: " + en("prop", a.prop, genderOf(s), concept) + ". " : "") + "Composition: " + en("composition", a.composition || "자연스럽게") + "."
   ].join(" ");
   const dt = String(s.dateStampText || "").trim().replace(/'/g, "");
   const stamp = s.dateStamp ? (dt ? "a small glowing orange analog camera date stamp reading '" + dt + "' in the bottom-right corner" : "a small glowing orange analog film/digicam date stamp (e.g. '08 07 14) in the bottom-right corner") : "";
@@ -790,7 +1021,7 @@ function buildPrompt(s, refs, variationNote, concept = "film") {
   const moodEn = en("colorMood", a.colorMood || "기본 (필름 그대로)");
   const texture = (concept === "film" ? "Film texture: " : "Image look: ") + stockBase(a.stock, concept) + "; " + tex + "." + (a.colorMood && a.colorMood !== "기본 (필름 그대로)" && a.stock !== "Ilford HP5 흑백" ? " Color mood: " + moodEn + "." : "") + (a.stock === "Ilford HP5 흑백" ? " Rendered as black-and-white film." : "");
   const mkv = a.makeup || "레퍼런스 그대로";
-  const skin = "Skin: natural, real skin texture with visible pores and subtle tonal variation. Strictly no waxy, plastic, or airbrushed skin. Makeup: " + en("makeup", mkv) + ". Makeup must not change the person's facial features, face shape, age or identity.";
+  const skin = "Skin: natural, real skin texture with visible pores and subtle tonal variation. Strictly no waxy, plastic, or airbrushed skin. " + (genderOf(s) === "male" ? "Grooming: " + en("makeup", mkv, "male") + ". Grooming" : "Makeup: " + en("makeup", mkv) + ". Makeup") + " must not change the person's facial features, face shape, age or identity.";
   const layoutPreset = LAYOUT_PRESETS[s.presetName];
   const keepText = !s.dateStamp && layoutPreset !== "strip";
   const avoidList = layoutPreset === "strip" ? "watermark, logo, deformed fingers, HDR look" : (keepText ? "watermark, text, logo, " : "watermark, logo, ") + "border, collage, deformed fingers, HDR look";
@@ -1394,12 +1625,12 @@ const emptyStore = () => ({ history: [], custom: [], recipeThumbs: {}, customThu
 function normalizeStore(p) {
   p = p || {};
   return {
-    history: Array.isArray(p.history) ? p.history.map((h) => ({ ...h, settings: fixSettings(h.settings), concept: h.concept || "film", results: Array.isArray(h.results) ? h.results : [] , refs: h.refs || {} })) : [],
-    custom: Array.isArray(p.custom) ? p.custom.map((c) => ({ ...c, settings: fixSettings(c.settings), concept: c.concept || "film" })) : [],
+    history: Array.isArray(p.history) ? p.history.map((h) => ({ ...h, settings: fixSettings(h.settings, h.concept || "film"), concept: h.concept || "film", results: Array.isArray(h.results) ? h.results : [] , refs: h.refs || {} })) : [],
+    custom: Array.isArray(p.custom) ? p.custom.map((c) => ({ ...c, settings: fixSettings(c.settings, c.concept || "film"), concept: c.concept || "film" })) : [],
     recipeThumbs: p.recipeThumbs || {},
     customThumbs: p.customThumbs || {},
     sharedRefs: p.sharedRefs || {},
-    drafts: p.drafts && typeof p.drafts === "object" ? Object.fromEntries(Object.entries(p.drafts).map(([k, d]) => [k, d && typeof d === "object" ? fixSettings(d) : d])) : {},
+    drafts: p.drafts && typeof p.drafts === "object" ? Object.fromEntries(Object.entries(p.drafts).map(([k, d]) => [k, d && typeof d === "object" ? fixSettings(d, k) : d])) : {},
     moods: p.moods || {},
   };
 }
@@ -1514,7 +1745,7 @@ function esc(s) {
 }
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const cpOf = () => conceptOf(concept);
-const axesNow = () => axesFor(concept);
+const axesNow = () => axesFor(concept, genderOf(settings));
 const lockName = (m) => (m === "face" ? "얼굴만" : m === "hair" ? "얼굴+헤어" : "얼굴+헤어+의상");
 const refCount = (r) => [r.face, r.body, r.style].filter(Boolean).length;
 const thumbKey = (name) => (concept === "film" ? name : concept + ":" + name);
@@ -1546,7 +1777,7 @@ function switchConcept(id) {
   drafts[concept] = clone(settings);
   moodSel[concept] = filmMood;
   const d = drafts[id];
-  settings = d ? fixSettings(clone(d)) : defaultSettingsFor(id);
+  settings = d ? fixSettings(clone(d), id) : defaultSettingsFor(id);
   filmMood = moodSel[id] != null ? moodSel[id] : conceptOf(id).recipes[0].film;
   concept = id;
 }
@@ -1560,13 +1791,14 @@ function openConcept(id) {
 function applyRecipe(r) {
   filmMood = r.film;
   customSel[concept] = "";
-  settings = fixSettings({ ...settings, axes: { ...r.axes }, sliders: { ...r.sliders }, scene: r.scene, presetName: r.name, presetOutfit: r.outfit, dateStamp: !!r.dateStamp });
+  const gr = genderedRecipe(r, concept, genderOf(settings));
+  settings = fixSettings({ ...settings, axes: { ...gr.axes }, sliders: { ...r.sliders }, scene: gr.scene, presetName: r.name, presetOutfit: gr.outfit, dateStamp: !!r.dateStamp }, concept);
   changed();
   showToast("「" + r.name + "」 설정을 채웠어요");
 }
 function applyCustom(c) {
   customSel[concept] = c.id;
-  settings = fixSettings({ ...clone(c.settings), locks: { ...(c.settings.locks || {}) } });
+  settings = fixSettings({ ...clone(c.settings), locks: { ...(c.settings.locks || {}) } }, concept);
   filmMood = "";
   changed();
   showToast("「" + c.name + "」 설정을 불러왔어요");
@@ -1575,6 +1807,21 @@ function randomPreset() {
   const rs = cpOf().recipes;
   const others = rs.filter((x) => x.name !== settings.presetName);
   applyRecipe(pick(others.length ? others : rs));
+}
+function setGender(g) {
+  g = g === "male" ? "male" : "female";
+  const from = genderOf(settings);
+  if (from === g) return;
+  settings = fixSettings(adaptForGender(settings, concept, from, g), concept);
+  if (customSel[concept]) customSel[concept] = "";
+  changed();
+  showToast(g === "male" ? "남자 모드로 바꿨어요. 머리·앞머리·그루밍·의상이 남자 기준으로 맞춰졌어요" : "여자 모드로 바꿨어요");
+}
+function genderToggle() {
+  const g = genderOf(settings);
+  return '<div class="genderbar"><div class="lb">인물</div><div class="seg" role="group" aria-label="여자 / 남자 모드">' +
+    [["female", "여자"], ["male", "남자"]].map((x) => '<button type="button" class="segbtn' + (g === x[0] ? " on" : "") + '" data-act="gender" data-v="' + x[0] + '" aria-pressed="' + (g === x[0] ? "true" : "false") + '">' + x[1] + "</button>").join("") +
+    '</div><div class="small ghint">' + (g === "male" ? "남자 레퍼런스 기준 머리·그루밍·의상" : "여자 레퍼런스 기준") + "</div></div>";
 }
 function setAxis(k, v) {
   settings = { ...settings, axes: { ...settings.axes, [k]: v } };
@@ -1691,7 +1938,7 @@ function duplicate(r) {
   if (rc !== concept) switchConcept(rc);
   filmMood = "";
   customSel[concept] = "";
-  settings = fixSettings(clone(r.settings));
+  settings = fixSettings(clone(r.settings), rc);
   refs = { ...(r.refs || {}) };
   tab = "studio";
   changed();
@@ -1763,7 +2010,7 @@ function axisBlock(def) {
     '<button type="button" class="sm" data-act="randAxis" data-k="' + def.key + '"' + (locked ? " disabled" : "") + ' aria-label="' + esc(def.label) + ' 랜덤">🎲</button></div>' +
     '<div class="chips">' + def.opts.map((o) => '<button type="button" class="chip' + (settings.axes[def.key] === o.v ? " on" : "") + '" data-act="axis" data-k="' + def.key + '" data-v="' + esc(o.v) + '">' + esc(o.v) + "</button>").join("") + "</div>";
   if (def.key === "outfit" && settings.axes.outfit === "직접 입력") {
-    html += '<input type="text" data-field="outfitText" value="' + esc(settings.outfitText) + '" placeholder="원하는 의상을 영어로 적으면 더 정확해요 (예: white blouse and denim skirt)" style="margin-top:8px">';
+    html += '<input type="text" data-field="outfitText" value="' + esc(settings.outfitText) + '" placeholder="원하는 의상을 영어로 적으면 더 정확해요 ' + (genderOf(settings) === "male" ? "(예: navy knit sweater and beige chinos)" : "(예: white blouse and denim skirt)") + '" style="margin-top:8px">';
   }
   if (def.key === "outfit" && settings.axes.outfit === "프리셋 의상") {
     html += '<div class="small" style="margin-top:6px">' + (settings.presetOutfit ? "프리셋 의상: " + esc(settings.presetOutfit) : "이 레시피에는 지정 의상이 없어 레퍼런스 의상으로 처리돼요.") + "</div>";
@@ -1849,7 +2096,7 @@ function renderStudio() {
   });
   html += "</div></div>";
   // Step 2
-  html += '<div class="card"><h2>2. 핵심만 가볍게 조절</h2>';
+  html += '<div class="card"><h2>2. 핵심만 가볍게 조절</h2>' + genderToggle();
   AX.filter((d) => CORE_AXES.includes(d.key)).forEach((d) => { html += axisBlock(d); });
   html += '<div class="axis"><div class="hd"><div class="lb">' + esc(CP.moodLabel) + "</div></div>" + moodChips() + "</div>";
   html += '<div class="axis"><div class="hd"><div class="lb">화면 비율</div></div>' + chips(RATIOS, settings.ratio, "ratio") + "</div>" +
@@ -1858,7 +2105,7 @@ function renderStudio() {
   // Step 3
   const warns = warnings(settings);
   html += '<div class="card"><h2 style="margin-bottom:10px">3. 바로 복사 &amp; 저장</h2><div class="row" style="gap:6px;margin-bottom:10px">' +
-    [settings.presetName || "자유 조합", CP.moodLabel + ": " + (filmMood || "직접 조절"), settings.ratio, settings.count + "장", lockName(settings.lockMode) + " 고정", "사진 " + refCount(refs) + "장"].map((t) => '<span class="pill">' + esc(t) + "</span>").join("") +
+    [settings.presetName || "자유 조합", genderOf(settings) === "male" ? "남자 모드" : "여자 모드", CP.moodLabel + ": " + (filmMood || "직접 조절"), settings.ratio, settings.count + "장", lockName(settings.lockMode) + " 고정", "사진 " + refCount(refs) + "장"].map((t) => '<span class="pill">' + esc(t) + "</span>").join("") +
     (warns.length ? '<span class="pill warn">⚠ 조합 확인 ' + warns.length + "건</span>" : "") + "</div>" + warnHtml() + actionButtons() +
     '<details style="margin-top:10px"' + (openAcc.promptView ? " open" : "") + ' data-detail="promptView"><summary>조립된 프롬프트 보기</summary><pre data-prompt>' + esc(currentPrompt()) + "</pre></details></div>";
   // Accordions
@@ -1971,6 +2218,7 @@ document.addEventListener("click", (e) => {
     case "randAll": randomAll(); break;
     case "mood": applyMood(v); break;
     case "ratio": settings = { ...settings, ratio: v }; changed(); break;
+    case "gender": setGender(v); break;
     case "dateStamp": settings = { ...settings, dateStamp: !settings.dateStamp }; changed(); break;
     case "count": settings = { ...settings, count: Number(v) }; changed(); break;
     case "lockMode": settings = { ...settings, lockMode: v }; changed(); break;
@@ -2034,7 +2282,7 @@ document.addEventListener("input", (e) => {
   refs = { ...(store.sharedRefs || {}) };
   Object.assign(drafts, store.drafts || {});
   Object.assign(moodSel, store.moods || {});
-  if (drafts.film) settings = fixSettings(clone(drafts.film));
+  if (drafts.film) settings = fixSettings(clone(drafts.film), "film");
   filmMood = moodSel.film != null ? moodSel.film : RECIPES[0].film;
   refreshRefImg();
   loaded = true;
