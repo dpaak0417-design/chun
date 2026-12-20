@@ -103,6 +103,8 @@ canvas{max-width:100%;max-height:520px;width:auto;height:auto;display:block;bord
 .hist-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .foot{font-size:12px;color:var(--faint);text-align:center;margin-top:18px}
 
+.preset .nm span.rnote{color:var(--text,inherit);font-style:normal;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+
 </style>
 </head>
 <body>
@@ -167,6 +169,28 @@ const AXES = [
     { v: "거울·유리 반사", en: "seen through a mirror or glass reflection" },
     { v: "커튼·나뭇잎 사이", en: "glimpsed between curtains or leaves" },
     { v: "차창 프레임", en: "framed by a car window" }
+  ] },
+  { key: "hairStyle", label: "머리 길이·스타일", opts: [
+    { v: "레퍼런스 그대로", en: "hairstyle exactly as in the reference" },
+    { v: "긴 생머리", en: "long straight hair" },
+    { v: "긴 웨이브", en: "long soft wavy hair" },
+    { v: "중단발 레이어드", en: "medium-length layered hair" },
+    { v: "턱선 단발", en: "chin-length bob cut" },
+    { v: "일자 칼단발", en: "blunt short bob haircut" },
+    { v: "숏컷", en: "short pixie-bob haircut" },
+    { v: "로우번 (낮은 묶음)", en: "low messy bun hairstyle" },
+    { v: "포니테일 (높은 묶음)", en: "high ponytail hairstyle" },
+    { v: "반묶음", en: "half-up half-down hairstyle" },
+    { v: "땋은 머리", en: "loose braided hair" }
+  ] },
+  { key: "bangs", label: "앞머리", opts: [
+    { v: "레퍼런스 그대로", en: "bangs exactly as in the reference" },
+    { v: "앞머리 없음 (가르마·올백)", en: "no bangs, parted forehead showing" },
+    { v: "시스루뱅", en: "soft wispy see-through bangs" },
+    { v: "풀뱅 (일자 앞머리)", en: "full straight blunt bangs" },
+    { v: "사이드뱅 (여신 앞머리)", en: "long curtain side bangs framing the face" },
+    { v: "처피뱅", en: "short choppy micro bangs" },
+    { v: "자연스러운 잔머리 뱅", en: "natural soft baby hair strands along the hairline" }
   ] },
   { key: "hair", label: "머리 상태", opts: [
     { v: "레퍼런스 그대로", en: "hair exactly as in the reference" },
@@ -594,13 +618,13 @@ function axesFor(id) {
 }
 function defaultSettingsFor(id) {
   const r = conceptOf(id).recipes[0];
-  return { axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit };
+  return fixSettings({ axes: { ...r.axes }, locks: {}, sliders: { ...r.sliders }, scene: r.scene, outfitText: "", extra: "", ratio: "9:16", count: 1, lockMode: "hair", presetName: r.name, presetOutfit: r.outfit });
 }
 const STORE_KEY = "film-snap-v1";
 function fixSettings(x) {
   const axes = { ...DEFAULT_AXES, ...x.axes || {} };
-  ["prop", "colorMood", "composition", "light", "makeup"].forEach((k) => {
-    if (!axes[k]) axes[k] = DEFAULT_AXES[k];
+  ["prop", "colorMood", "composition", "light", "makeup", "hairStyle", "bangs"].forEach((k) => {
+    if (!axes[k]) axes[k] = DEFAULT_AXES[k] || (k === "hairStyle" || k === "bangs" ? "레퍼런스 그대로" : DEFAULT_AXES[k]);
   });
   return { ...x, axes, sliders: { ...DEFAULT_SLIDERS, ...x.sliders || {} } };
 }
@@ -695,12 +719,28 @@ function stockBase(stock, concept = "film") {
   if (stock === CCD) return "early-2000s Japanese compact CCD camera blended with vintage analog film";
   return en("stock", stock) + " look blended with vintage analog film";
 }
+function hairChangedOf(s) {
+  const a = s.axes;
+  return (!!a.hairStyle && a.hairStyle !== "레퍼런스 그대로") || (!!a.bangs && a.bangs !== "레퍼런스 그대로");
+}
+function hairLine(s) {
+  const a = s.axes;
+  let h = "Hair: ";
+  const hs = a.hairStyle && a.hairStyle !== "레퍼런스 그대로";
+  const bg = a.bangs && a.bangs !== "레퍼런스 그대로";
+  if (hs) h += "hairstyle is " + en("hairStyle", a.hairStyle) + ", ";
+  if (bg) h += "with " + en("bangs", a.bangs) + ", ";
+  h += en("hair", a.hair) + ".";
+  if ((hs || bg) && s.lockMode === "face") h += " Change only the hair as described here; keep the face exactly the same as the face close-up reference.";
+  return h;
+}
 function identityParagraph(s, refs) {
   const parts = [];
   parts.push("The face close-up reference image is the sole identity anchor for the person. Do not re-describe facial features in words; rely entirely on the face close-up reference for identity.");
   parts.push("Do not beautify, retouch into a different person, or redesign the face. Do not change the person's age or ethnicity.");
   if (s.lockMode === "face") {
     parts.push("Keep the face identical to the reference. Hairstyle and outfit may follow the instructions below.");
+    if (hairChangedOf(s)) parts.push("The hairstyle and/or bangs may change as requested in the hair instructions below, but the face must stay identical to the reference.");
   } else if (s.lockMode === "hair") {
     parts.push("Keep the face and hairstyle identical to the reference, except where a hair-state instruction below explicitly changes how the hair falls.");
   } else {
@@ -731,7 +771,7 @@ function buildPrompt(s, refs, variationNote, concept = "film") {
     "Shot as " + en("dist", a.dist) + ", with " + en("height", a.height) + ".",
     "Direction: " + en("dir", a.dir) + "; " + en("tilt", a.tilt) + ".",
     "Gaze: " + en("gaze", a.gaze) + ". Pose: " + en("pose", a.pose) + ".",
-    "Framing device: " + en("framing", a.framing) + ". Hair: " + en("hair", a.hair) + ".",
+    "Framing device: " + en("framing", a.framing) + ". " + hairLine(s),
     "Lens: " + en("lens", a.lens) + ". Expression and mood: " + en("mood", a.mood) + ".",
     (a.prop && a.prop !== "없음" ? "Props and gesture: " + en("prop", a.prop) + ". " : "") + "Composition: " + en("composition", a.composition || "자연스럽게") + "."
   ].join(" ");
@@ -757,21 +797,22 @@ function warnings(s) {
   const w = [];
   const closePose = ["걷다 멈춤", "쪼그려 앉기", "계단 앉기", "난간 잡기"];
   if (a.dist === "극단 클로즈업" && closePose.includes(a.pose)) w.push("극단 클로즈업에서는 '" + a.pose + "' 포즈가 프레임 안에 거의 보이지 않아요.");
-  if (a.dist === "전신" && a.lens === "105mm 매크로") w.push("전신과 105mm 매크로는 어울리지 않아요. 매크로는 얼굴 디테일용이에요.");
+  if (a.dist === "전신" && a.lens === "105mm 매크로") w.push({ text: "전신과 105mm 매크로는 어울리지 않아요. 매크로는 얼굴 디테일용이에요.", fixLabel: "렌즈를 '50mm 표준'으로 변경", fix: "lens50" });
   if (a.dist === "전신" && a.pose === "턱 괴기" && a.height === "버즈아이") w.push("전신 버즈아이에서 턱 괴기는 손과 얼굴이 작게 뭉개질 수 있어요.");
-  if (a.dist === "극단 클로즈업" && a.lens === "24mm 광각") w.push("극단 클로즈업 + 24mm 광각은 얼굴이 왜곡돼 보일 수 있어요.");
-  if (a.dir === "뒷모습" && (a.gaze === "렌즈" || a.mood === "자연스러운 웃음")) w.push("뒷모습에서는 렌즈 시선이나 표정이 보이지 않아요. '뒤돌아보기'를 고려해 보세요.");
+  if (a.dist === "극단 클로즈업" && a.lens === "24mm 광각") w.push({ text: "극단 클로즈업 + 24mm 광각은 얼굴이 왜곡돼 보일 수 있어요.", fixLabel: "렌즈를 '50mm 표준'으로 변경", fix: "lens50" });
+  if (a.dir === "뒷모습" && (a.gaze === "렌즈" || a.mood === "자연스러운 웃음")) w.push({ text: "뒷모습에서는 렌즈 시선이나 표정이 보이지 않아요. '뒤돌아보기'를 고려해 보세요.", fixLabel: "방향을 '뒤돌아보기'로 변경", fix: "dirLookBack" });
   if (a.dir === "뒷모습" && a.dist === "극단 클로즈업") w.push("뒷모습 + 극단 클로즈업은 얼굴이 나오지 않아 인물 정체성이 드러나지 않아요.");
   if (a.stock === "Ilford HP5 흑백" && (s.sliders.sat >= 61 || s.sliders.temp <= 15 || s.sliders.temp >= 85)) w.push("흑백 필름인데 채도나 색온도가 강하게 설정돼 있어요. 흑백에서는 색 설정이 거의 드러나지 않아요.");
   if (a.gaze === "눈 감음" && a.mood === "자연스러운 웃음") w.push("눈을 감은 채 자연스러운 웃음은 가능하지만 표정이 어색하게 나올 수 있어요.");
   if (a.pose === "엎드리기" && a.height === "로우앵글") w.push("엎드린 포즈를 로우앵글로 찍으면 바닥과 얼굴이 겹쳐 답답해 보일 수 있어요.");
   if (s.sliders.flash >= 61 && (a.weather === "골든아워" || a.place === "햇빛 거리")) w.push("밝은 햇빛 장면에 강한 플래시는 어색한 그림자를 만들 수 있어요.");
-  if (a.stock === "Ilford HP5 흑백" && a.colorMood && a.colorMood !== "기본 (필름 그대로)") w.push("흑백 필름에서는 색감 무드('" + a.colorMood + "')가 드러나지 않아요.");
-  if (a.light === "직사 플래시" && s.sliders.flash <= 15) w.push("광원은 직사 플래시인데 플래시 강도 슬라이더가 낮아요.");
-  if (s.lockMode === "outfit" && a.outfit !== "레퍼런스 의상") w.push("고정 범위가 '얼굴+헤어+의상'이라 의상이 레퍼런스로 고정돼요. 고른 의상('" + a.outfit + "')은 반영되지 않으니, 고정 범위를 '얼굴+헤어'로 바꿔 주세요.");
+  if (a.stock === "Ilford HP5 흑백" && a.colorMood && a.colorMood !== "기본 (필름 그대로)") w.push({ text: "흑백 필름에서는 색감 무드('" + a.colorMood + "')가 드러나지 않아요.", fixLabel: "색감을 '기본'으로 변경", fix: "colorDefault" });
+  if (a.light === "직사 플래시" && s.sliders.flash <= 15) w.push({ text: "광원은 직사 플래시인데 플래시 강도 슬라이더가 낮아요.", fixLabel: "플래시 강도를 65로 올리기", fix: "flash65" });
+  if (s.lockMode === "outfit" && a.outfit !== "레퍼런스 의상") w.push({ text: "고정 범위가 '얼굴+헤어+의상'이라 의상이 레퍼런스로 고정돼요. 고른 의상('" + a.outfit + "')은 반영되지 않으니, 고정 범위를 '얼굴+헤어'로 바꿔 주세요.", fixLabel: "고정 범위를 '얼굴+헤어'로 변경", fix: "lockHair" });
   if (a.pose === "엎드리기" && (a.prop === "커피잔·음료" || a.prop === "투명 우산")) w.push("엎드려서 팔꿈치를 괸 자세로는 '" + a.prop + "'을(를) 들기 어려워요. 소품을 바꾸거나 다른 포즈를 골라 보세요.");
-  if (["창가 황금빛", "헌책방 오후", "햇빛 거리", "옥상 오후"].includes(a.place) && a.weather === "심야 인공조명") w.push("장소는 낮('" + a.place + "')인데 날씨·시간대가 '심야 인공조명'이라 낮과 밤이 섞여 있어요.");
+  if (["창가 황금빛", "헌책방 오후", "햇빛 거리", "옥상 오후"].includes(a.place) && a.weather === "심야 인공조명") w.push({ text: "장소는 낮('" + a.place + "')인데 날씨·시간대가 '심야 인공조명'이라 낮과 밤이 섞여 있어요.", fixLabel: "시간대를 '맑은 오후'로 변경", fix: "weatherDay" });
   if (a.outfit === "직접 입력" && !s.outfitText.trim()) w.push("의상을 '직접 입력'으로 골랐지만 내용이 비어 있어요. 레퍼런스 의상으로 처리돼요.");
+  if (hairChangedOf(s) && (s.lockMode === "hair" || s.lockMode === "outfit")) w.push({ text: "고정 범위가 '" + (s.lockMode === "hair" ? "얼굴+헤어" : "얼굴+헤어+의상") + "'라 머리가 레퍼런스로 고정돼요. 고른 머리 길이·스타일이나 앞머리는 반영되지 않아요.", fixLabel: "고정 범위를 '얼굴만'으로 변경", fix: "lockFace" });
   return w;
 }
 function summaryOf(s) {
@@ -1435,12 +1476,14 @@ let filter = "all";
 let conceptFilter = "all";
 let varAxis = "dist";
 let customName = "";
+let customNote = "";
 let copied = false;
 let previewOriginal = false;
 let previewSource = "sample";
 let refImg = null;
 let refImgUrl = "";
 const openAcc = {};
+const HAIR_ORDER = { hairStyle: 0, bangs: 1, hair: 2 };
 let histFrom = "home";
 let loaded = false;
 
@@ -1504,13 +1547,13 @@ function openConcept(id) {
 function applyRecipe(r) {
   filmMood = r.film;
   customSel[concept] = "";
-  settings = { ...settings, axes: { ...r.axes }, sliders: { ...r.sliders }, scene: r.scene, presetName: r.name, presetOutfit: r.outfit };
+  settings = fixSettings({ ...settings, axes: { ...r.axes }, sliders: { ...r.sliders }, scene: r.scene, presetName: r.name, presetOutfit: r.outfit });
   changed();
   showToast("「" + r.name + "」 설정을 채웠어요");
 }
 function applyCustom(c) {
   customSel[concept] = c.id;
-  settings = { ...clone(c.settings), locks: { ...(c.settings.locks || {}) } };
+  settings = fixSettings({ ...clone(c.settings), locks: { ...(c.settings.locks || {}) } });
   filmMood = "";
   changed();
   showToast("「" + c.name + "」 설정을 불러왔어요");
@@ -1549,10 +1592,37 @@ function applyMood(name) {
 }
 function saveCustom() {
   const name = customName.trim() || "나만의 프리셋 " + String(store.custom.length + 1);
-  store.custom = [{ id: uid(), name, settings: clone(settings), concept }, ...store.custom];
+  store.custom = [{ id: uid(), name, note: customNote.trim(), settings: clone(settings), concept }, ...store.custom];
   customName = "";
+  customNote = "";
   changed();
   showToast("나만의 프리셋으로 저장했어요");
+}
+function dupCustom(id) {
+  const c = store.custom.find((x) => x.id === id);
+  if (!c) return;
+  const nid = uid();
+  const copy = { ...clone(c), id: nid, name: c.name + " (복사)" };
+  const i = store.custom.indexOf(c);
+  store.custom = [...store.custom.slice(0, i + 1), copy, ...store.custom.slice(i + 1)];
+  if (store.customThumbs[id]) store.customThumbs = { ...store.customThumbs, [nid]: store.customThumbs[id] };
+  changed();
+  showToast("「" + copy.name + "」 레시피를 만들었어요");
+}
+const WARN_FIX = {
+  lockFace: () => { settings = { ...settings, lockMode: "face" }; },
+  lockHair: () => { settings = { ...settings, lockMode: "hair" }; },
+  flash65: () => { settings = { ...settings, sliders: { ...settings.sliders, flash: 65 } }; filmMood = ""; },
+  colorDefault: () => { settings = { ...settings, axes: { ...settings.axes, colorMood: "기본 (필름 그대로)" } }; },
+  weatherDay: () => { settings = { ...settings, axes: { ...settings.axes, weather: "맑은 오후" } }; },
+  lens50: () => { settings = { ...settings, axes: { ...settings.axes, lens: "50mm 표준" } }; },
+  dirLookBack: () => { settings = { ...settings, axes: { ...settings.axes, dir: "뒤돌아보기" } }; },
+};
+function applyWarnFix(fix) {
+  if (!WARN_FIX[fix]) return;
+  WARN_FIX[fix]();
+  changed();
+  showToast("추천 설정을 적용했어요");
 }
 function makeReq(s, variation) {
   const promptText = buildPrompt(s, refs, variation ? "Variation: " + variation + "." : undefined, concept);
@@ -1705,14 +1775,14 @@ function accordion(key, title, badge, body) {
   return '<div class="acc"><button type="button" data-act="acc" data-k="' + key + '" aria-expanded="' + open + '"><span class="ar">' + (open ? "▼" : "▶") + '</span><span style="flex:1;min-width:0"><span class="tt">' + esc(title) + '</span><span class="bd">' + esc(badge) + "</span></span></button>" +
     (open ? '<div class="body">' + body + "</div>" : "") + "</div>";
 }
-function presetCard(key, name, subtitle, thumb, selected, kind, id) {
+function presetCard(key, name, subtitle, thumb, selected, kind, id, note) {
   const pick = 'data-act="' + (kind === "recipe" ? "recipe" : "custom") + '" data-id="' + esc(id) + '"';
   return '<div class="preset' + (selected ? " on" : "") + '">' +
     (thumb ? '<div class="thumb" ' + pick + '><img src="' + thumb + '" alt="' + esc(name) + '"></div>' : "") +
-    '<div class="nm" ' + pick + "><b>" + esc(name) + "</b>" + (subtitle ? "<span>" + esc(subtitle) + "</span>" : "") + "</div>" +
+    '<div class="nm" ' + pick + "><b>" + esc(name) + "</b>" + (subtitle ? "<span>" + esc(subtitle) + "</span>" : "") + (note ? '<span class="rnote">' + esc(note) + "</span>" : "") + "</div>" +
     '<div class="acts"><label class="sm">' + (thumb ? "사진 변경" : "＋ 사진") + fileInput('data-file="' + (kind === "recipe" ? "recipeThumb" : "customThumb") + '" data-key="' + esc(key) + '"') + "</label>" +
     (thumb ? '<button type="button" class="sm" data-act="delThumb" data-kind="' + kind + '" data-key="' + esc(key) + '">지우기</button>' : "") +
-    (kind === "custom" ? '<button type="button" class="sm danger" data-act="delCustom" data-id="' + esc(id) + '">삭제</button>' : "") +
+    (kind === "custom" ? '<button type="button" class="sm" data-act="dupCustom" data-id="' + esc(id) + '">복제</button><button type="button" class="sm danger" data-act="delCustom" data-id="' + esc(id) + '">삭제</button>' : "") +
     "</div></div>";
 }
 function moodChips() {
@@ -1722,7 +1792,7 @@ function warnHtml() {
   const w = warnings(settings);
   let html = "";
   if (w.length) {
-    html += '<div class="warnbox"><div style="font-weight:600;margin-bottom:4px">⚠ 조합 확인</div>' + w.map((x) => "<div>· " + esc(x) + "</div>").join("") + "</div>";
+    html += '<div class="warnbox"><div style="font-weight:600;margin-bottom:4px">⚠ 조합 확인</div>' + w.map((x) => { const o = typeof x === "string" ? { text: x } : x; return "<div>· " + esc(o.text) + (o.fix ? '<div style="margin:3px 0 5px 10px"><button type="button" class="sm" data-act="warnFix" data-fix="' + esc(o.fix) + '">추천 적용: ' + esc(o.fixLabel) + "</button></div>" : "") + "</div>"; }).join("") + "</div>";
   }
   return html;
 }
@@ -1762,7 +1832,7 @@ function renderStudio() {
     html += presetCard(k, r.name, r.film + " · " + r.axes.place, store.recipeThumbs[k], !selCustom && settings.presetName === r.name, "recipe", r.name);
   });
   store.custom.filter((c) => (c.concept || "film") === concept).forEach((c) => {
-    html += presetCard(c.id, "★ " + c.name, "나만의 프리셋", store.customThumbs[c.id], selCustom === c.id, "custom", c.id);
+    html += presetCard(c.id, "★ " + c.name, "나만의 레시피", store.customThumbs[c.id], selCustom === c.id, "custom", c.id, c.note);
   });
   html += "</div></div>";
   // Step 2
@@ -1781,11 +1851,11 @@ function renderStudio() {
   html += '<div class="between" style="margin:18px 2px 8px"><div style="font-size:14px;font-weight:600;color:var(--muted)">세부 설정 (필요할 때만 펼치기)</div><button type="button" class="sm" data-act="allAcc">' + (allOpen ? "모두 접기" : "모두 펼치기") + "</button></div>";
   html += accordion("refs", "레퍼런스 사진 & 고정 범위", "사진 " + refCount(refs) + "장 · " + lockName(settings.lockMode) + " 고정", refsEditor());
   let detail = '<div class="row" style="justify-content:flex-end;margin-bottom:4px"><button type="button" class="btn" data-act="randAll">전체 랜덤 (잠금 제외)</button></div>';
-  AX.filter((d) => !CORE_AXES.includes(d.key)).forEach((d) => { detail += axisBlock(d); });
+  AX.filter((d) => !CORE_AXES.includes(d.key)).sort((x, y) => (HAIR_ORDER[x.key] ?? 9) - (HAIR_ORDER[y.key] ?? 9)).forEach((d) => { detail += axisBlock(d); });
   detail += '<div style="padding-top:14px;margin-top:6px;border-top:1px solid var(--line)"><div style="font-size:14px;font-weight:600;margin-bottom:8px">한 축만 바꿔서 4장</div><div class="row"><select data-field="varAxis" style="flex:1 1 160px;width:auto">' +
     AX.map((a) => '<option value="' + a.key + '"' + (varAxis === a.key ? " selected" : "") + ">" + esc(a.label) + "</option>").join("") +
     '</select><button type="button" class="btn" data-act="variation">한 축만 바꿔서 4장 제출</button></div><div class="small" style="margin-top:6px">현재 값 1개와 같은 축의 다른 값 3개로 요청 4건을 한 번에 대기 중으로 저장해요. 값이 3개뿐인 축(프레임 기울기)은 3건이 저장돼요.</div></div>';
-  html += accordion("detail", "세부 촬영·구도·소품 설정 (15개)", settings.axes.stock + " · " + settings.axes.lens + " · " + settings.axes.dist, detail);
+  html += accordion("detail", "세부 촬영·구도·소품 설정 (" + AX.filter((d) => !CORE_AXES.includes(d.key)).length + "개)", settings.axes.stock + " · " + settings.axes.lens + " · " + settings.axes.dist, detail);
   let film = '<div class="subtle" style="margin-bottom:14px"><div class="between" style="margin-bottom:8px"><div style="font-size:15px;font-weight:600">필름 효과 미리보기</div><button type="button" class="sm' + (previewOriginal ? " on" : "") + '" data-act="orig" style="font-weight:600">' + (previewOriginal ? "효과 다시 켜기" : "원본 보기") + "</button></div>";
   if (refs.face || refs.body || refs.style) {
     film += '<div class="chips" style="margin-bottom:8px"><button type="button" class="chip' + (previewSource === "sample" ? " on" : "") + '" data-act="pvsrc" data-v="sample">샘플 장면</button><button type="button" class="chip' + (previewSource === "ref" ? " on" : "") + '" data-act="pvsrc" data-v="ref">내 레퍼런스 사진</button></div>';
@@ -1803,7 +1873,7 @@ function renderStudio() {
   const scene = '<div class="lbl">장면 설명</div><textarea data-field="scene" rows="3" style="margin-bottom:12px">' + esc(settings.scene) + "</textarea>" +
     '<div class="lbl">생성 장수</div><div class="chips" style="margin-bottom:12px">' + [1, 2, 4].map((n) => '<button type="button" class="chip' + (settings.count === n ? " on" : "") + '" data-act="count" data-v="' + n + '">' + n + "장</button>").join("") + "</div>" +
     '<div class="lbl">추가 지시사항</div><textarea data-field="extra" rows="2" placeholder="예: keep the background softly blurred" style="margin-bottom:12px">' + esc(settings.extra) + "</textarea>" +
-    '<div class="lbl">나만의 프리셋</div><div class="row"><input type="text" data-field="customName" value="' + esc(customName) + '" placeholder="나만의 프리셋 이름" style="flex:1 1 180px;width:auto"><button type="button" class="btn" data-act="saveCustom">현재 설정을 나만의 프리셋으로 저장</button></div>';
+    '<div class="lbl">나만의 프리셋</div><div class="row"><input type="text" data-field="customName" value="' + esc(customName) + '" placeholder="나만의 프리셋 이름" style="flex:1 1 180px;width:auto"></div><input type="text" data-field="customNote" value="' + esc(customNote) + '" placeholder="레시피 메모 (선택)" maxlength="80" style="margin-top:8px"><div class="row" style="margin-top:8px"><button type="button" class="btn" data-act="saveCustom">현재 설정을 나만의 레시피로 저장</button></div>';
   html += accordion("scene", "장면 설명 & 추가 지시사항", settings.extra.trim() ? "추가 지시사항 있음" : "추가 지시사항 없음", scene);
   return html;
 }
@@ -1875,6 +1945,8 @@ document.addEventListener("click", (e) => {
     case "allAcc": { const all = openAcc.refs && openAcc.detail && openAcc.film && openAcc.scene; openAcc.refs = openAcc.detail = openAcc.film = openAcc.scene = !all; render(); break; }
     case "recipe": { const r = cpOf().recipes.find((x) => x.name === id); if (r) applyRecipe(r); break; }
     case "custom": { const c = store.custom.find((x) => x.id === id); if (c) applyCustom(c); break; }
+    case "dupCustom": dupCustom(id); break;
+    case "warnFix": applyWarnFix(t.getAttribute("data-fix")); break;
     case "delCustom": if (confirm("이 나만의 프리셋을 삭제할까요?")) { store.custom = store.custom.filter((c) => c.id !== id); const ct = { ...store.customThumbs }; delete ct[id]; store.customThumbs = ct; if (customSel[concept] === id) customSel[concept] = ""; changed(); } break;
     case "delThumb": { const kind = t.getAttribute("data-kind"); const key = t.getAttribute("data-key"); if (kind === "recipe") { const o = { ...store.recipeThumbs }; delete o[key]; store.recipeThumbs = o; } else { const o = { ...store.customThumbs }; delete o[key]; store.customThumbs = o; } changed(); break; }
     case "randPreset": randomPreset(); break;
@@ -1931,6 +2003,7 @@ document.addEventListener("input", (e) => {
   const f = el.getAttribute && el.getAttribute("data-field");
   if (!f) return;
   if (f === "customName") { customName = el.value; return; }
+  if (f === "customNote") { customNote = el.value; return; }
   if (f === "varAxis") { varAxis = el.value; return; }
   if (f === "scene" || f === "extra" || f === "outfitText") {
     settings = { ...settings, [f]: el.value };
