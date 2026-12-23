@@ -647,11 +647,14 @@ canvas.pad{touch-action:none;-ms-touch-action:none}
 #aePractice span,#aePractice u{border-radius:12px;padding:0 3px}
 #aePractice u{background:#fff2bd;text-decoration:none}
 #aePractice u.now{box-shadow:0 0 0 3px #f0c14d}
-#aePractice .choices button{width:40%;font-size:38px;min-height:72px}
+#aePractice .choices{display:flex;justify-content:center;align-items:center;gap:18px;margin:12px 0 4px}
+#aePractice .choices button{width:min(42%,180px);font-size:42px;min-height:78px;font-family:"GothicA1","Jua",sans-serif;font-weight:700}
 #aePractice .memo{background:#fff6d9;border-radius:16px;padding:12px}
-#aePractice p{margin:14px auto}
-#aePractice .legend{color:var(--sub);font-size:16px;margin:8px 0 0}
+#aePractice p{margin:14px auto;text-align:center}
+#aePractice .legend{color:var(--sub);font-size:17px;margin:8px 0 0;text-align:center}
+#aePractice .legend .pink,#aePractice .legend .blue{font-family:"GothicA1","Jua",sans-serif;font-size:24px;font-weight:700;padding:0 6px}
 #aePractice nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+#aePractice .sheet, #aePractice [role="status"]{text-align:center}
 </style>
 </head>
 <body>
@@ -2319,6 +2322,10 @@ const ae = (() => {
   function blankExample(w) {
     return w.example.indexOf(w.word) >= 0 ? w.example.replace(w.word, "（　）") : w.example;
   }
+  function topic(ch) {
+    const n = ch.charCodeAt(0) - 44032;
+    return n >= 0 && n <= 11171 && n % 28 ? "은" : "는";
+  }
   function html() {
     if (!view.queue) Object.assign(view, { mode: 0, g: 0, i: 0, answers: [], queue: words.slice(0, 10), score: 0 });
     const { mode, g, queue, i, answers: a, score } = view, w = queue[i];
@@ -2330,7 +2337,7 @@ const ae = (() => {
       const slot = w.slots[a.length], done = !slot;
       const result = a.map((v, j) => {
         const s = w.slots[j];
-        return (v === s.vowel ? "맞았어! " : "다시 기억해 봐! ") + w.word[s.pos] + "는 " + s.vowel;
+        return (v === s.vowel ? "맞았어! " : "다시 기억해 봐! ") + w.word[s.pos] + topic(w.word[s.pos]) + " " + s.vowel;
       }).join(" · ");
       const next = btn("next", i + 1 === queue.length ? (mode ? "결과 보기" : "퀴즈 시작") : "다음 →", true);
       body = "<small>" + (i + 1) + " / " + queue.length + "　·　" + groups[w.group] + "</small>"
@@ -2354,7 +2361,7 @@ const ae = (() => {
     }
     return topBar("ㅐ/ㅔ 집중 연습", "home") + '<section id="aePractice">'
       + "<nav>" + modes.map((x, j) => btn("m" + j, j === 2 ? x + " " + wrong.size : x, j === mode)).join("") + "</nav>"
-      + '<p class="legend">분홍 글자는 ㅐ, 파란 글자는 ㅔ예요.</p>'
+      + '<p class="legend">분홍 글자는 <span class="pink">ㅐ</span>, 파란 글자는 <span class="blue">ㅔ</span>예요.</p>'
       + (mode === 2 ? "" : groups.map((x, j) => btn("g" + j, x, j === g)).join(""))
       + '<div class="sheet">' + body + "</div><small>" + warning + "</small></section>";
   }
