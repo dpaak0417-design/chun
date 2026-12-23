@@ -642,17 +642,17 @@ canvas.pad{touch-action:none;-ms-touch-action:none}
 #aePractice .big{font-size:clamp(32px,7vw,56px);font-family:"Jua","GothicA1",sans-serif;margin:14px 0;letter-spacing:2px}
 #aePractice .pink{background:#ffe3ef;color:#992451}
 #aePractice .blue{background:#deefff;color:#125795}
-#aePractice .choices button[data-ae="ㅐ"]{background:#ffe3ef;color:#992451}
-#aePractice .choices button[data-ae="ㅔ"]{background:#deefff;color:#125795}
+#aePractice .ae-choices button[data-ae="ㅐ"]{background:#ffe3ef;color:#992451}
+#aePractice .ae-choices button[data-ae="ㅔ"]{background:#deefff;color:#125795}
 #aePractice span,#aePractice u{border-radius:12px;padding:0 3px}
 #aePractice u{background:#fff2bd;text-decoration:none}
 #aePractice u.now{box-shadow:0 0 0 3px #f0c14d}
-#aePractice .choices{display:flex;justify-content:center;align-items:center;gap:18px;margin:12px 0 4px}
-#aePractice .choices button{width:min(42%,180px);font-size:42px;min-height:78px;font-family:"GothicA1","Jua",sans-serif;font-weight:700}
+#aePractice .ae-choices{display:flex;justify-content:center;align-items:center;gap:18px;margin:12px auto 4px;max-width:none;width:100%}
+#aePractice .ae-choices button{width:min(42%,180px);font-size:42px;min-height:78px;font-family:"GothicA1","Jua",sans-serif;font-weight:700}
 #aePractice .memo{background:#fff6d9;border-radius:16px;padding:12px}
 #aePractice p{margin:14px auto;text-align:center}
-#aePractice .legend{color:var(--sub);font-size:17px;margin:8px 0 0;text-align:center}
-#aePractice .legend .pink,#aePractice .legend .blue{font-family:"GothicA1","Jua",sans-serif;font-size:24px;font-weight:700;padding:0 6px}
+#aePractice .ae-legend{display:block;color:var(--sub);font-size:17px;margin:8px auto 0;text-align:center}
+#aePractice .ae-legend .pink,#aePractice .ae-legend .blue{font-family:"GothicA1","Jua",sans-serif;font-size:24px;font-weight:700;padding:0 4px}
 #aePractice nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 #aePractice .sheet, #aePractice [role="status"]{text-align:center}
 </style>
@@ -2352,8 +2352,8 @@ const ae = (() => {
           + "<div>" + btn("prev", "← 이전", false, !i) + next + "</div>";
       } else {
         if (!done) {
-          body += '<p class="legend">' + (w.slots.length > 1 ? (a.length + 1) + "번째 칸의 모음을 골라 봐." : "빈칸의 모음을 골라 봐.") + "</p>"
-            + '<div class="choices">' + btn("ㅐ", "ㅐ") + btn("ㅔ", "ㅔ") + "</div>";
+          body += '<p class="ae-legend">' + (w.slots.length > 1 ? (a.length + 1) + "번째 칸의 모음을 골라 봐." : "빈칸의 모음을 골라 봐.") + "</p>"
+            + '<div class="ae-choices">' + btn("ㅐ", "ㅐ") + btn("ㅔ", "ㅔ") + "</div>";
         }
         if (a.length) body += '<div role="status">' + result + '<p class="memo">기억 요령: ' + (done ? w.tip : "방금 고른 칸을 기억하고 다음 칸도 골라 봐.") + "</p></div>";
         if (done) body += next;
@@ -2361,7 +2361,7 @@ const ae = (() => {
     }
     return topBar("ㅐ/ㅔ 집중 연습", "home") + '<section id="aePractice">'
       + "<nav>" + modes.map((x, j) => btn("m" + j, j === 2 ? x + " " + wrong.size : x, j === mode)).join("") + "</nav>"
-      + '<p class="legend">분홍 글자는 <span class="pink">ㅐ</span>, 파란 글자는 <span class="blue">ㅔ</span>예요.</p>'
+      + '<p class="ae-legend">분홍 글자는 <span class="pink">ㅐ</span>, 파란 글자는 <span class="blue">ㅔ</span>예요.</p>'
       + (mode === 2 ? "" : groups.map((x, j) => btn("g" + j, x, j === g)).join(""))
       + '<div class="sheet">' + body + "</div><small>" + warning + "</small></section>";
   }
