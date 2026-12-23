@@ -633,6 +633,25 @@ canvas.pad{touch-action:none;-ms-touch-action:none}
 .theme-dino .dino-pair .tc-art{display:none}
 .theme-dino .dino-pair .tc-btn{width:100%;font-size:16px;padding-inline:5px}
 }
+
+#aePractice{max-width:760px;margin:auto;text-align:center;color:var(--ink);font-size:21px;line-height:1.55;word-break:keep-all}
+#aePractice button{font:inherit;font-size:18px;color:var(--ink);background:var(--lav-soft);border:2px solid transparent;border-radius:18px;min-height:52px;margin:4px;padding:8px 14px;touch-action:manipulation}
+#aePractice button.chosen{background:var(--lav);color:#fff}
+#aePractice button:disabled{opacity:.4}
+#aePractice .sheet{margin:14px 0;padding:20px 12px;background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow-sm)}
+#aePractice .big{font-size:clamp(32px,7vw,56px);font-family:"Jua","GothicA1",sans-serif;margin:14px 0;letter-spacing:2px}
+#aePractice .pink{background:#ffe3ef;color:#992451}
+#aePractice .blue{background:#deefff;color:#125795}
+#aePractice .choices button[data-ae="ㅐ"]{background:#ffe3ef;color:#992451}
+#aePractice .choices button[data-ae="ㅔ"]{background:#deefff;color:#125795}
+#aePractice span,#aePractice u{border-radius:12px;padding:0 3px}
+#aePractice u{background:#fff2bd;text-decoration:none}
+#aePractice u.now{box-shadow:0 0 0 3px #f0c14d}
+#aePractice .choices button{width:40%;font-size:38px;min-height:72px}
+#aePractice .memo{background:#fff6d9;border-radius:16px;padding:12px}
+#aePractice p{margin:14px auto}
+#aePractice .legend{color:var(--sub);font-size:16px;margin:8px 0 0}
+#aePractice nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 </style>
 </head>
 <body>
@@ -743,7 +762,8 @@ function playClip(text, speed){
   const p = au.play();
   return p && p.then ? p.then(()=>true).catch(()=>false) : Promise.resolve(true);
 }
-function stopAudio(){ seqToken++; if(currentAudio){ try{ currentAudio.pause(); }catch(e){} } }
+let aeStopSpeech = function(){};
+function stopAudio(){ aeStopSpeech(); seqToken++; if(currentAudio){ try{ currentAudio.pause(); }catch(e){} } }
 /* v7: 소리 여러 개를 차례로 들려줘요 (늘인 소리 → 받침 소리 → 낱말) */
 let seqToken = 0;
 function playSeq(list){
@@ -828,7 +848,7 @@ function syllableCount(word){ return Array.from(word).filter(ch => splitSyllable
 let view = { name: learner ? "home" : legacy ? "parent" : "entry" };
 function go(name, extra){ stopAudio(); view = Object.assign({ name }, extra || {}); render(); window.scrollTo(0,0); }
 
-const TITLE_ICON = { "글자 맞춰 보기":"build", "글자 만들기 단계 고르기":"build", "오늘 공부 학년·급 고르기":"write", "받침 소리 요령":"batchim", "비밀번호 바꾸기":"parent", "한글 발음표":"sounds", "받침 글자 쪼개 보기":"batchim", "글자 만들어 보기":"build", "받아쓰기 연습":"write", "받아쓰기 시험":"exam", "부모님 보기":"parent", "틀린 문장 다시 하기":"review", "답 맞춰 보기":"exam" };
+const TITLE_ICON = { "ㅐ/ㅔ 집중 연습":"sounds", "글자 맞춰 보기":"build", "글자 만들기 단계 고르기":"build", "오늘 공부 학년·급 고르기":"write", "받침 소리 요령":"batchim", "비밀번호 바꾸기":"parent", "한글 발음표":"sounds", "받침 글자 쪼개 보기":"batchim", "글자 만들어 보기":"build", "받아쓰기 연습":"write", "받아쓰기 시험":"exam", "부모님 보기":"parent", "틀린 문장 다시 하기":"review", "답 맞춰 보기":"exam" };
 function topBar(title, back){
   const ic = TITLE_ICON[title];
   return '<div class="top">'
@@ -863,6 +883,7 @@ function homeHTML(){
     + (learner === "dictation" ? hintCoverHTML(L) : todayCardsHTML(L))
     + '<button class="grape-shortcut" data-go="grape">'+grapeImg(grapeState().filled, 68)+'<span><b>내 포도알</b><small>'+grapeState().filled+' / '+GRAPE_TOTAL+'알 · 누르면 포도송이를 볼 수 있어요</small></span></button>'
     + '<h2 class="mini-title">골라서 하기</h2><div class="mini-grid">'
+    + mini('data-go="ae"', "sounds", "m-pink", "ㅐ/ㅔ 집중 연습", "낱말 카드와 퀴즈")
     + mini('data-go="sounds"', "sounds", "m-lav", "한글 발음표", "소리 듣기")
     + mini('data-go="batchim"', "batchim", "m-mint", "받침 쪼개 보기", "글자 나눠 보기")
     + mini('data-go="tips"', "batchim", "m-sky", "받침 소리 요령", "듣고 받침 찾기")
@@ -2202,10 +2223,196 @@ function giveSticker(sheetId){
 }
 
 /* ---------- 그리기 ---------- */
+
+/* ---------- ㅐ/ㅔ 집중 연습 ---------- */
+const ae = (() => {
+  const groups = ["생활 낱말", "뜻으로 비교", "학교와 집", "문장 속 표현"];
+  const modes = ["낱말 카드", "ㅐ·ㅔ 고르기", "틀린 낱말 다시 풀기"];
+  const key = "chun.dictation.ae.v1";
+  const initial = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  const final = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
+  const words = [
+    ["베개", "잘 때 머리를 받치는 물건", "머리를 베고 자니까 '베', 뒤는 강아지 '개'!", "폭신한 베개를 베요."],
+    ["냄새", "코로 맡는 느낌", "'냄'도 '새'도 똑같이 ㅐ야.", "빵 냄새가 나요."],
+    ["재미", "즐겁고 신나는 느낌", "재밌다의 '재'를 떠올려 봐.", "이 책은 재미가 있어요."],
+    ["배추", "김치를 담그는 채소", "배추의 첫 글자도 배와 같은 '배'!", "배추를 씻어요."],
+    ["개구리", "폴짝 뛰고 개굴개굴 우는 동물", "개굴개굴의 첫 글자 '개'!", "개구리가 뛰어요."],
+    ["메뚜기", "뒷다리가 길고 잘 뛰는 곤충", "메뚜기의 첫 글자는 '메'!", "메뚜기가 풀에 앉아요."],
+    ["매미", "여름에 나무에서 우는 곤충", "맴맴 우는 매미의 '매'!", "매미가 울어요."],
+    ["세수", "얼굴을 씻는 일", "하나 둘 세 번 씻자, '세'!", "아침에 세수를 해요."],
+    ["새우", "긴 수염이 있고 몸이 굽은 바다 동물", "새우의 첫 글자는 하늘을 나는 '새'와 같아.", "새우가 헤엄쳐요."],
+    ["빨래", "옷을 빠는 일이나 빤 옷", "빨래의 끝 글자는 '래'!", "빨래를 널어요."],
+    ["개", "멍멍 짖는 동물", "강아지와 '개'는 한 가족, ㅐ!", "개가 멍멍 짖어요."],
+    ["게", "단단한 껍데기가 있고 옆으로 걷는 동물", "집게발의 '게'를 찾아봐.", "게가 옆으로 걸어요."],
+    ["배", "물 위에 띄워 타고 가는 배", "배 타고 바다에! '바'의 ㅏ에 ㅣ를 붙여 ㅐ.", "배를 타고 섬에 가요."],
+    ["베", "여름 옷감, 삼베의 베", "여름옷 삼베의 끝 글자 '베'!", "베로 옷을 지어요."],
+    ["새", "날개와 부리가 있는 동물", "참새의 끝은 '새'야.", "새가 둥지에 앉아요."],
+    ["세", "수가 셋임을 나타내는 말", "셋에서 받침 ㅅ을 빼면 '세'!", "연필이 세 자루 있어요."],
+    ["내", "나의 것을 말할 때 쓰는 말", "나의 ㅏ에 ㅣ를 붙이면 '내'!", "내 이름을 써요."],
+    ["네", "너의 것을 말할 때 쓰는 말", "너의 ㅓ에 ㅣ를 붙이면 '네'!", "친구야, 네 이름은 뭐니?"],
+    ["매다", "끈을 묶다", "매듭을 만들면 '매'다!", "운동화 끈을 매요."],
+    ["메다", "어깨에 걸치다", "어깨의 '어'에서 ㅓ에 ㅣ를 더해 ㅔ!", "가방을 어깨에 메요."],
+    ["선생님", "우리를 가르쳐 주시는 분", "학생의 '생'과 선생님의 '생'은 같아.", "선생님께 인사해요."],
+    ["세계", "온 세상", "세상의 '세'만 찾아봐. '계'는 ㅖ야.", "세계 지도를 봐요."],
+    ["제비", "꼬리가 두 갈래인 작은 새", "제비의 첫 글자는 '제'!", "제비가 집을 지어요."],
+    ["베란다", "집 안쪽 방에서 밖으로 이어진 공간", "베란다의 첫 글자는 베개와 같은 '베'!", "베란다에 화분이 있어요."],
+    ["태권도", "주먹과 발을 쓰는 우리나라 운동", "태극기 앞에서 태권도, 둘 다 '태'!", "태권도를 배워요."],
+    ["메모", "잊지 않게 짧게 적은 글", "메모의 첫 글자는 메뚜기와 같은 '메'!", "메모를 남겨요."],
+    ["애벌레", "나비나 벌이 되기 전의 어린 모습", "아기 '애'는 ㅐ, 벌레 '레'는 ㅔ!", "애벌레가 잎을 먹어요."],
+    ["에어컨", "공기를 시원하게 해 주는 기계", "에어컨의 첫 글자는 '에'!", "에어컨을 켜요."],
+    ["책상", "책을 놓고 공부하는 가구", "'채'에 ㄱ 받침을 붙여 봐.", "책상에 앉아요."],
+    ["색연필", "여러 빛깔로 칠하는 연필", "'새'에 ㄱ 받침을 붙이면 '색'!", "색연필로 꽃을 그려요."],
+    ["게으르다", "할 일을 자꾸 미루다", "옆으로 걷는 '게'가 오늘은 쉬고 싶대.", "할 일을 자꾸 미루면 게을러요."],
+    ["내일", "오늘의 다음 날", "내가 기다리는 날, '내'일!", "내일 소풍을 가요."],
+    ["어제", "오늘의 바로 전날", "어제와 이제의 끝은 '제'!", "어제 눈이 왔어요."],
+    ["매일", "하루도 빠짐없이 날마다", "매미가 매일 울어. 둘 다 '매'!", "매일 이를 닦아요."],
+    ["아래", "낮은 쪽", "아래로 내려갈래? 마지막은 '래'!", "나무 아래에서 쉬어요."],
+    ["가게", "물건을 파는 곳", "가게의 끝 글자는 옆으로 걷는 '게'!", "가게에 가요."],
+    ["노래", "가락에 맞춰 부르는 말", "노래의 끝 글자는 '래'!", "노래를 불러요."],
+    ["세상", "우리가 사는 곳 전체", "세계와 세상은 '세'로 시작해.", "온 세상이 하얘요."],
+    ["대문", "집으로 들어가는 큰 문", "커다란 대왕이 들어가는 '대'문!", "대문을 열어요."],
+    ["에게", "누구한테 주는지 알려 주는 말", "'에'도 '게'도 나란히 ㅔ야.", "친구에게 꽃을 줘요."]
+  ].map(([word, meaning, tip, example], i) => {
+    const slots = [];
+    [...word].forEach((c, pos) => {
+      const n = c.charCodeAt(0) - 44032, v = Math.floor(n / 28) % 21;
+      if (v === 1 || v === 5) slots.push({
+        pos, vowel: v === 1 ? "ㅐ" : "ㅔ",
+        blank: initial[Math.floor(n / 588)] + "□" + final[n % 28].trim()
+      });
+    });
+    return { word, meaning, tip, example, slots, group: Math.floor(i / 10) };
+  });
+  let wrong = new Set(), warning = "", voice = null;
+  try {
+    const list = JSON.parse(localStorage.getItem(key) || "[]");
+    wrong = new Set(words.filter(w => list.includes(w.word)).map(w => w.word));
+  } catch (e) { warning = "저장한 목록을 읽지 못했어요."; }
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify([...wrong])); warning = ""; }
+    catch (e) { warning = "지금은 이 화면에서만 기억할 수 있어요."; }
+  }
+  const btn = (id, label, on = false, off = false) =>
+    '<button type="button" data-ae="' + id + '" class="' + (on ? "chosen" : "") + '"' + (off ? " disabled" : "") + ">" + label + "</button>";
+  function start(mode, g) {
+    const queue = words.filter(w => mode === 2 ? wrong.has(w.word) : w.group === g);
+    if (mode) for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    go("ae", { mode, g, queue, i: 0, answers: [], score: 0 });
+  }
+  function paint(w) {
+    return [...w.word].map((c, i) => {
+      const slot = w.slots.find(s => s.pos === i);
+      return slot ? '<span class="' + (slot.vowel === "ㅐ" ? "pink" : "blue") + '">' + c + "</span>" : c;
+    }).join("");
+  }
+  function mask(w, answers) {
+    return [...w.word].map((c, j) => {
+      const slotIndex = w.slots.findIndex(s => s.pos === j);
+      if (slotIndex < 0) return c;
+      const slot = w.slots[slotIndex];
+      return '<u class="' + (slotIndex === answers.length ? "now" : "") + '">' + slot.blank + "</u>";
+    }).join("");
+  }
+  function blankExample(w) {
+    return w.example.indexOf(w.word) >= 0 ? w.example.replace(w.word, "（　）") : w.example;
+  }
+  function html() {
+    if (!view.queue) Object.assign(view, { mode: 0, g: 0, i: 0, answers: [], queue: words.slice(0, 10), score: 0 });
+    const { mode, g, queue, i, answers: a, score } = view, w = queue[i];
+    let body = "";
+    if (!queue.length) body = "다시 풀 낱말이 없어요!";
+    else if (!w) body = "<h2>끝까지 해냈어요!</h2>한 번에 맞힌 낱말 " + score + " / " + queue.length
+      + "<p>" + btn("retry", "다시 도전") + btn("m2", "틀린 낱말 " + wrong.size + "개") + "</p>";
+    else {
+      const slot = w.slots[a.length], done = !slot;
+      const result = a.map((v, j) => {
+        const s = w.slots[j];
+        return (v === s.vowel ? "맞았어! " : "다시 기억해 봐! ") + w.word[s.pos] + "는 " + s.vowel;
+      }).join(" · ");
+      const next = btn("next", i + 1 === queue.length ? (mode ? "결과 보기" : "퀴즈 시작") : "다음 →", true);
+      body = "<small>" + (i + 1) + " / " + queue.length + "　·　" + groups[w.group] + "</small>"
+        + '<div class="big">' + (mode && !done ? mask(w, a) : paint(w)) + "</div>"
+        + w.meaning + "<p>" + (mode && !done ? blankExample(w) : w.example) + "</p>";
+      if (!mode) {
+        const pair = w.group === 1 ? words[words.indexOf(w) ^ 1] : null;
+        body += "<b>" + w.slots.map(s => w.word[s.pos] + " → " + s.vowel).join("　") + "</b>"
+          + '<p class="memo">기억 요령: ' + w.tip + "</p>"
+          + (pair ? "<p>짝꿍 " + paint(pair) + " · " + pair.meaning + "</p>" : "")
+          + btn("sound", "듣기") + '<span id="aeSound"></span>'
+          + "<div>" + btn("prev", "← 이전", false, !i) + next + "</div>";
+      } else {
+        if (!done) {
+          body += '<p class="legend">' + (w.slots.length > 1 ? (a.length + 1) + "번째 칸의 모음을 골라 봐." : "빈칸의 모음을 골라 봐.") + "</p>"
+            + '<div class="choices">' + btn("ㅐ", "ㅐ") + btn("ㅔ", "ㅔ") + "</div>";
+        }
+        if (a.length) body += '<div role="status">' + result + '<p class="memo">기억 요령: ' + (done ? w.tip : "방금 고른 칸을 기억하고 다음 칸도 골라 봐.") + "</p></div>";
+        if (done) body += next;
+      }
+    }
+    return topBar("ㅐ/ㅔ 집중 연습", "home") + '<section id="aePractice">'
+      + "<nav>" + modes.map((x, j) => btn("m" + j, j === 2 ? x + " " + wrong.size : x, j === mode)).join("") + "</nav>"
+      + '<p class="legend">분홍 글자는 ㅐ, 파란 글자는 ㅔ예요.</p>'
+      + (mode === 2 ? "" : groups.map((x, j) => btn("g" + j, x, j === g)).join(""))
+      + '<div class="sheet">' + body + "</div><small>" + warning + "</small></section>";
+  }
+  function koreanVoice() {
+    const list = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    return list.find(v => /^ko([-_]|$)/i.test(v.lang || "")) || list.find(v => /korean|한국/i.test((v.name || "") + (v.lang || ""))) || null;
+  }
+  async function listen(w) {
+    const node = document.getElementById("aeSound");
+    stopAudio();
+    try { if (clipFor(w.word, "normal") && await playClip(w.word, "normal")) return; } catch (e) {}
+    if (node && !node.isConnected) return;
+    const fail = () => { if (node) node.textContent = " 한국어 음성을 확인해 주세요."; };
+    try {
+      if (!window.speechSynthesis) { fail(); return; }
+      voice = new SpeechSynthesisUtterance(w.word + ". " + w.example);
+      voice.lang = "ko-KR";
+      voice.rate = 0.85;
+      const picked = koreanVoice();
+      if (picked) voice.voice = picked;
+      voice.onerror = e => { if (!["interrupted", "canceled"].includes(e.error)) fail(); };
+      speechSynthesis.speak(voice);
+    } catch (e) { fail(); }
+  }
+  function stop() { if (voice) { try { speechSynthesis.cancel(); } catch (e) {} voice = null; } }
+  function click(id) {
+    const v = view, w = v.queue && v.queue[v.i];
+    if (id === "sound") return w && listen(w);
+    if (id === "retry") return start(v.mode, v.g);
+    if (id[0] === "m") return start(+id[1], v.g || 0);
+    if (id[0] === "g") return start(v.mode, +id[1]);
+    if (!w) return;
+    stopAudio();
+    if (id === "prev") v.i = Math.max(0, v.i - 1);
+    else if (id === "next") {
+      if (!v.mode && v.i === v.queue.length - 1) return start(1, v.g);
+      v.i++; v.answers = [];
+    } else if (id === "ㅐ" || id === "ㅔ") {
+      const a = v.answers, s = w.slots[a.length];
+      if (!s) return;
+      a.push(id);
+      if (id !== s.vowel) { wrong.add(w.word); save(); }
+      if (a.length === w.slots.length && a.every((x, j) => x === w.slots[j].vowel)) {
+        v.score++;
+        if (v.mode === 2) { wrong.delete(w.word); save(); }
+      }
+    }
+    render();
+  }
+  aeStopSpeech = stop;
+  return { html, stop, click };
+})();
+
 function render(){
   let html = "";
   switch(view.name){
     case "entry": html = entryHTML(); break;
+    case "ae": html = learner ? ae.html() : entryHTML(); break;
     case "home": html = learner ? homeHTML() : entryHTML(); break;
     case "levels": html = levelsHTML(); break;
     case "daily": html = dailyHTML(); break;
@@ -2619,6 +2826,7 @@ app.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
   const d = b.dataset;
+  if(d.ae){ if(!b.disabled) ae.click(d.ae); return; }
   if(learner === "dictation" && hintClick(d)) return;
   if(d.learner !== undefined){ openLearner(d.learner); return; }
   if(d.go === "home" && !learner){ openLearner(""); return; }
