@@ -1,7 +1,7 @@
 /* 1·2학년 받아쓰기 서비스 워커: 앱 설치와 오프라인 사용 */
-const VERSION = "v7-9-ae-practice";
+const VERSION = "v8-1-guided-storybook";
 const CACHE = "dictation2-" + VERSION;
-const FILES = ["./", "./index.html", "./worksheet-audio-1.js", "./worksheet-audio-2.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
+const FILES = ["./", "./index.html", "./worksheet-audio-1.js", "./worksheet-audio-2.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png", "./books/heungbu/index.html", "./books/heungbu/audio/S12.mp3", "./books/heungbu/audio/S02.mp3", "./books/heungbu/audio/S07.mp3", "./books/heungbu/audio/S04.mp3", "./books/heungbu/audio/S05.mp3", "./books/heungbu/audio/S14.mp3", "./books/heungbu/audio/S06.mp3", "./books/heungbu/audio/S09.mp3", "./books/heungbu/audio/S01.mp3", "./books/heungbu/audio/S11.mp3", "./books/heungbu/audio/S13.mp3", "./books/heungbu/audio/S15.mp3", "./books/heungbu/audio/S10.mp3", "./books/heungbu/audio/S03.mp3", "./books/heungbu/audio/S08.mp3", "./books/heungbu/images/S02.jpg", "./books/heungbu/images/S12.jpg", "./books/heungbu/images/S08.jpg", "./books/heungbu/images/S13.jpg", "./books/heungbu/images/S01.jpg", "./books/heungbu/images/S10.jpg", "./books/heungbu/images/S04.jpg", "./books/heungbu/images/S07.jpg", "./books/heungbu/images/S09.jpg", "./books/heungbu/images/S06.jpg", "./books/heungbu/images/S05.jpg", "./books/heungbu/images/S15.jpg", "./books/heungbu/images/S14.jpg", "./books/heungbu/images/S03.jpg", "./books/heungbu/images/S11.jpg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
@@ -13,12 +13,26 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (req.headers.has("range") && url.pathname.endsWith(".mp3")) {
+    e.respondWith((async () => {
+      const cached = await caches.match(url.href, {ignoreSearch: true});
+      if (!cached || cached.status !== 200) return fetch(req);
+      const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") || "");
+      if (!m || (!m[1] && !m[2])) return fetch(req);
+      const data = await cached.arrayBuffer(), size = data.byteLength;
+      const start = m[1] ? Number(m[1]) : Math.max(0,size-Number(m[2]));
+      const end = m[1] && m[2] ? Math.min(Number(m[2]),size-1) : size-1;
+      if (!size || start >= size || end < start || (!m[1] && Number(m[2]) === 0)) return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
+      return new Response(data.slice(start,end+1),{status:206,headers:{"Content-Type":"audio/mpeg","Content-Length":String(end-start+1),"Content-Range":"bytes "+start+"-"+end+"/"+size,"Accept-Ranges":"bytes"}});
+    })());
+    return;
+  }
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put("./index.html", copy));
+      if(res.ok) caches.open(CACHE).then(c => c.put(url.pathname.endsWith("/index.html") || url.pathname.endsWith("/") ? url.pathname : req, copy));
       return res;
-    }).catch(() => caches.match("./index.html").then(r => r || caches.match("./"))));
+    }).catch(() => caches.match(req, {ignoreSearch:true}).then(r => r || ((url.pathname === new URL("./",self.location).pathname || url.pathname === new URL("./index.html",self.location).pathname) ? caches.match("./index.html") : Response.error()))));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {

@@ -656,6 +656,59 @@ canvas.pad{touch-action:none;-ms-touch-action:none}
 #aePractice nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 #aePractice .sheet, #aePractice [role="status"]{text-align:center}
 </style>
+<style>
+/* Storybook + paper workbook theme. Existing learning components remain functional. */
+:root{--bg:#fcf7ef;--ink:#46372e;--sub:#79695d;--line:#e9ddcd;--lav:#a57cc0;--lav-deep:#795396;--lav-soft:#f1e7f5;--shadow:0 5px 0 #eadfd0,0 10px 24px #795b3c0d;--shadow-sm:0 3px 0 #eee3d5,0 5px 12px #795b3c0b}
+html,body{background:#fcf7ef;color:var(--ink)}
+.theme-dino{--bg:#f9f7ec;--ink:#344737;--sub:#546854;--line:#dce6d2;--shadow:0 5px 0 #e2e5d4,0 10px 24px #51644813;--shadow-sm:0 3px 0 #e3e7d8,0 5px 12px #5164480b}
+.theme-dino body{background:#f9f7ec}
+.app{max-width:1080px;padding:20px clamp(14px,3vw,30px) 40px}
+.entry-shell{max-width:760px;margin:24px auto}
+.entry-hero{background:#fffdf7;border:2px solid #e9d8bd;border-radius:28px;box-shadow:var(--shadow);padding:34px 18px}
+.entry-hero h1{color:#604936}.entry-hero .eyebrow{color:#896f54}
+.profile-card{background:#faeff4;border-color:#d5a4bd;box-shadow:0 5px 0 #e8ccdc,0 10px 20px #795b3c10;padding:20px 10px;color:#754965}
+.profile-card.profile-dictation{background:#edf4df;border-color:#a7bc86;box-shadow:0 5px 0 #dce4c8,0 10px 20px #795b3c10;color:#3e573b}
+.profile-start{background:#995f83}
+.brandbar{margin:3px 0 14px}.brand-mark{background:#f1e3cc;color:#8a684b}
+.profile-bar{background:#fffdf8;border:1px solid #e9ddcd;border-radius:16px;padding:8px 12px;margin:0 0 18px}
+.sheet,.card,.mini,.tcard{border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+.sheet{background:#fffdf9;border-radius:22px}
+.mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mini{min-height:86px;background:#fffdf8;border-radius:18px}
+.tcard{border-radius:22px;background:#fae9ef}.theme-dino .tcard.t-dict{background:#edf3df;border-color:#d8e0c5}
+.btn{border-radius:15px;min-height:52px}.btn.lav,.btn.start-btn{background:#98668c;border-color:#98668c;color:white}
+.story-intro,.shelf-panel{padding:clamp(18px,4vw,36px);border:2px solid #e5d5bb;background:#fffdf7;border-radius:28px;box-shadow:var(--shadow)}
+.story-intro h1,.shelf-panel h1{margin:0 0 3px;font-size:clamp(30px,5vw,46px);color:#5e4636}
+.story-kicker{display:block;color:#876d50;font-size:16px;margin-bottom:4px}
+.story-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,3vw,30px);align-items:center;margin:20px 0}
+.story-book-cover{aspect-ratio:16/10;border:7px solid #fff8e8;border-left:13px solid #9d7651;border-radius:8px 19px 19px 8px;box-shadow:4px 6px 0 #dec6a5,0 12px 20px #77563a26;background-size:cover;background-position:center}
+.story-feature h2{margin:0 0 6px;font-size:clamp(28px,4vw,40px);color:#644631}
+.story-feature p{font-size:19px;margin:0 0 14px;color:#79695d}
+.story-actions{display:flex;flex-wrap:wrap;gap:10px}.story-actions .btn{flex:1;white-space:normal}
+.story-primary{background:#9a6a54!important;color:#fff!important;border-color:#9a6a54!important}
+.story-skip{display:block;width:100%;margin-top:16px;background:#f4eddf!important;border-color:#e3d5bf!important;color:#665442!important}
+.story-return{margin-bottom:14px}.story-prompt{font-size:19px;margin:0}
+.shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:20px 16px 26px;background:#f6ead7;border-bottom:12px solid #b99062;border-radius:16px 16px 8px 8px;margin:20px 0}
+.shelf-book{display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:center;border:0;background:transparent;padding:0;min-width:0}
+.shelf-book .story-book-cover{aspect-ratio:3/4;display:block;border-width:5px;border-left-width:9px}
+.shelf-book b{font-size:20px}.shelf-book small{font-size:14px;color:#79695d}
+.shelf-empty{border:2px dashed #d5bea1;border-radius:12px;min-height:130px;display:grid;place-content:center;color:#9d8264;text-align:center;font-size:17px}
+.study-heading{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.study-heading h2{margin:0;font-size:28px}
+.story-strip{display:flex;align-items:center;gap:14px;background:#fff9eb;border:1.5px solid #e4d4ba;border-radius:18px;padding:10px;margin-bottom:16px;text-align:left;width:100%;box-shadow:var(--shadow-sm)}
+.story-strip .story-book-cover{width:104px;flex:none;border-width:3px;border-left-width:7px;box-shadow:2px 3px 0 #d9c29e}
+.story-strip b,.story-strip small{display:block}.story-strip b{font-size:23px}.story-strip small{font-size:15px}.story-strip .arrow{margin-left:auto;padding:8px;font-size:25px}
+.reader-overlay{position:fixed;inset:0;z-index:1000;background:#fffaee;display:flex;flex-direction:column;overscroll-behavior:contain}
+.reader-toolbar{padding:max(8px,env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffdf7;border-bottom:1px solid #e0d2ba}
+.reader-toolbar strong{font-size:18px}.reader-toolbar .btn{min-height:46px;font-size:16px;padding:6px 13px}
+.reader-overlay iframe{display:block;flex:1;width:100%;min-height:0;border:0}
+@media(max-width:600px){.story-feature{grid-template-columns:1fr}.story-feature .story-book-cover{aspect-ratio:16/9}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 10px}.shelf-empty:last-child{display:none}.story-strip .story-book-cover{width:78px}.story-strip b{font-size:19px}.study-heading h2{font-size:24px}}
+
+</style>
+<style>
+.guided-progress{display:flex;gap:6px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin:0 0 16px;padding:8px;border:1px solid var(--line);background:#fffdf9;border-radius:15px}
+.guided-stage{padding:5px 9px;border-radius:10px;background:#f2eee6;color:#7b6e61;font-size:clamp(13px,2vw,16px);text-align:center}
+.guided-stage.active{background:var(--lav-deep);color:white;font-weight:700}
+.guided-stage.past{background:var(--lav-soft);color:var(--lav-deep)}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -673,8 +726,8 @@ const WORDIMG = {"나무": "data:image/webp;base64,UklGRiQIAABXRUJQVlA4IBgIAADQP
 /* ================================================================ */
 
 const PROFILES = {
-  letters: { label: "토끼 학습지", note: "오늘의 글자 만들기", icon: "build", cls: "profile-letters" },
-  dictation: { label: "공룡 학습지", note: "오늘의 받아쓰기", icon: "write", cls: "profile-dictation" }
+  letters: { label: "수아의 토끼 학습지", note: "오늘의 글자 만들기", icon: "build", cls: "profile-letters" },
+  dictation: { label: "수혁의 공룡 학습지", note: "오늘의 받아쓰기", icon: "write", cls: "profile-dictation" }
 };
 const profileParam = new URL(location.href).searchParams.get("learner");
 const learner = (profileParam === "letters" || profileParam === "dictation") ? profileParam : "";
@@ -848,8 +901,14 @@ function blocksHTML(word, shown){
 function syllableCount(word){ return Array.from(word).filter(ch => splitSyllable(ch)).length; }
 
 /* ---------- 화면 ---------- */
-let view = { name: learner ? "home" : legacy ? "parent" : "entry" };
-function go(name, extra){ stopAudio(); view = Object.assign({ name }, extra || {}); render(); window.scrollTo(0,0); }
+let view = { name: learner ? "storyintro" : legacy ? "parent" : "entry" };
+function go(name, extra){
+  stopAudio();
+  if(name === "bookshelf") shelfFromIntro = view.name === "storyintro";
+  if(name === "home" || name === "entry" || name === "storyintro" || name === "parent") guidedStudy = false;
+  view = Object.assign({ name }, extra || {});
+  render(); window.scrollTo(0,0);
+}
 
 const TITLE_ICON = { "ㅐ/ㅔ 집중 연습":"sounds", "글자 맞춰 보기":"build", "글자 만들기 단계 고르기":"build", "오늘 공부 학년·급 고르기":"write", "받침 소리 요령":"batchim", "비밀번호 바꾸기":"parent", "한글 발음표":"sounds", "받침 글자 쪼개 보기":"batchim", "글자 만들어 보기":"build", "받아쓰기 연습":"write", "받아쓰기 시험":"exam", "부모님 보기":"parent", "틀린 문장 다시 하기":"review", "답 맞춰 보기":"exam" };
 function topBar(title, back){
@@ -880,9 +939,11 @@ function homeHTML(){
   const li = nextLevelIndex();
   const L = CONTENT.levels[li];
   const mini = (attrs, icon, color, title, sub) => '<button class="mini '+color+'" '+attrs+'><span class="mico ic-'+icon+'"></span><span class="mtxt"><b>'+title+'</b>'+(sub ? '<small>'+sub+'</small>' : '')+'</span></button>';
-  return '<div class="brandbar"><div class="brand"><span class="brand-mark">ㅎ</span><span><b>1·2학년 받아쓰기</b><small>하루 한 장 받아쓰기 · 글자 만들기</small></span></div></div>'
+  return '<div class="brandbar"><div class="brand"><span class="brand-mark">ㅎ</span><span><b>오늘의 한글 한 장</b><small>동화책과 우리 집 학습지</small></span></div></div>'
     + (storageOK ? "" : '<div class="notice">이 화면에서는 기록이 저장되지 않아요. 페이지를 닫으면 오늘 기록이 사라져요. 기록을 남기려면 탭용 파일로 열어 주세요.</div>')
     + '<div class="profile-bar"><strong>'+PROFILES[learner].label+'</strong><button class="btn small" data-learner="">학습지 바꾸기</button></div>'
+    + storyStripHTML()
+    + '<div class="study-heading"><h2>오늘의 학습</h2><button class="btn small lav" data-guided="1">오늘 학습 시작 →</button></div>'
     + (learner === "dictation" ? hintCoverHTML(L) : todayCardsHTML(L))
     + '<button class="grape-shortcut" data-go="grape">'+grapeImg(grapeState().filled, 68)+'<span><b>내 포도알</b><small>'+grapeState().filled+' / '+GRAPE_TOTAL+'알 · 누르면 포도송이를 볼 수 있어요</small></span></button>'
     + '<h2 class="mini-title">골라서 하기</h2><div class="mini-grid">'
@@ -1526,6 +1587,7 @@ const HW_MAX_ENTRIES = 300, HW_MAX_DAYS = 30, SHEET_MAX = 60;
 let hwShots = [];     // 연습 손글씨 (급별 연습, 틀린 문장 다시 하기)
 let hwSheets = [];    // 시험지 (하루 한 장, 받아쓰기 시험)
 let hwLoaded = false;
+let hwReady = Promise.resolve();
 let hwDB = null;
 let hwMemOnly = false;
 let hwSaveProblem = false;
@@ -2415,10 +2477,67 @@ const ae = (() => {
   return { html, stop, click };
 })();
 
+/* Add new books by adding a catalog record, then adding files in the service-worker precache. */
+const BOOKS = [{id:"heungbu",title:"흥부와 놀부",cover:"./books/heungbu/images/S01.jpg",url:"./books/heungbu/index.html",description:"제비와 박씨가 가져온 따뜻한 이야기",pages:15}];
+let guidedStudy=false, shelfFromIntro=false, guidedStarting=false;
+function waitingForToday(){const kind=learner==="dictation"?"daily":"gul";return hwSheets.filter(s=>s.kind===kind&&s.status==="waiting").sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];}
+function openWaitingStudy(sh){guidedStudy=false;go("guidedwaiting",{sheetId:sh.id});}
+async function beginGuidedStudy(){
+ if(!learner || guidedStarting)return;
+ guidedStarting=true; const origin=view.name;
+ try {
+   await hwReady;
+   if(view.name!==origin)return;
+   const pending=waitingForToday();
+   if(pending){openWaitingStudy(pending);return;}
+   guidedStudy=true;
+   if(learner==="dictation"){
+     if(hintLevel < HINT_LEVELS.length)hintClick({hintstart:"1"});
+     else startDaily();
+   }else startGul();
+ } finally {guidedStarting=false;}
+}
+function guidedProgressHTML(){
+ if(!guidedStudy || !["hintwrite","words","daily","gul"].includes(view.name))return "";
+ const su=learner==="letters";
+ const stages=su?["동화","글자 만들기·쓰기","학습 완료"]:["동화","쓰기 연습","낱말 익히기","받아쓰기","학습 완료"];
+ const active=su?(session&&session.submitted?2:1):(view.name==="hintwrite"?1:view.name==="words"?2:session&&session.submitted?4:3);
+ return '<nav class="guided-progress" aria-label="오늘의 학습 순서">'+stages.map((label,i)=>'<span class="guided-stage'+(i===active?' active':i<active?' past':'')+'">'+(i===active?'● ':i===0?'':'')+label+'</span>').join("")+'</nav>';
+}
+function storyCover(book){return '<span class="story-book-cover" style="background-image:url('+esc(book.cover)+')"></span>';}
+function storyIntroHTML(){
+ const book=BOOKS[0], name=learner==="dictation"?"수혁":"수아";
+ return '<div class="story-return"><button class="btn small" data-learner="">← 학습지 바꾸기</button></div><section class="story-intro"><span class="story-kicker">'+name+'의 오늘 한 장</span><h1>동화 한 권 읽어 볼까요?</h1><p class="story-prompt">동화를 읽어도 좋고, 바로 공부해도 좋아요.</p><div class="story-feature">'+storyCover(book)+'<div><h2>'+esc(book.title)+'</h2><p>'+esc(book.description)+'<br>그림과 낭독 · '+book.pages+'장</p><div class="story-actions"><button class="btn story-primary" data-book="'+book.id+'">동화 읽기</button><button class="btn" data-go="bookshelf">내 책장</button></div></div></div><button class="btn story-skip" data-guided="1">오늘은 건너뛰고 학습하기 →</button><div class="row center" style="margin-top:10px"><button class="btn small" data-go="home">원하는 학습 골라 하기</button></div></section>';
+}
+function shelfHTML(){
+ return '<div class="story-return"><button class="btn small" data-go="home">← 학습지로</button></div><section class="shelf-panel"><h1>나의 동화 책장</h1><p class="story-prompt">읽고 싶은 책을 골라요.</p><div class="shelf-grid">'+BOOKS.map(book=>'<button class="shelf-book" data-book="'+book.id+'">'+storyCover(book)+'<b>'+esc(book.title)+'</b><small>읽어 주는 동화</small></button>').join("")+Array.from({length:Math.max(0,3-BOOKS.length)},()=>'<div class="shelf-empty">새 동화가<br>들어올 자리</div>').join("")+'</div><button class="btn story-skip" ' +(shelfFromIntro?'data-guided="1"':'data-go="home"')+'>학습하기 →</button></section>';
+}
+function storyStripHTML(){const book=BOOKS[0];return '<button class="story-strip" data-go="bookshelf">'+storyCover(book)+'<span><b>동화 책장</b><small>언제든 좋아하는 동화를 다시 읽어요</small></span><span class="arrow">›</span></button>';}
+let reader=null;
+function openBook(id){
+ const book=BOOKS.find(b=>b.id===id);if(!book||reader)return;
+ stopAudio();const originView=view.name;const followsToday=originView==="storyintro"||(originView==="bookshelf"&&shelfFromIntro);const previousFocus=document.activeElement;
+ const overlay=document.createElement("section");overlay.className="reader-overlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label",book.title);
+ const toolbar=document.createElement("div");toolbar.className="reader-toolbar";
+ const back=document.createElement("button");back.className="btn";back.textContent=originView==="bookshelf"?"← 책장":"← 동화 선택";
+ const title=document.createElement("strong");title.textContent=book.title;
+ const next=document.createElement("button");next.className="btn story-primary";next.textContent="학습하기 →";
+ const frame=document.createElement("iframe");frame.title=book.title+" 동화책";frame.allow="autoplay";frame.src=book.url;
+ toolbar.append(back,title,next);overlay.append(toolbar,frame);document.body.append(overlay);app.inert=true;document.body.style.overflow="hidden";
+ const close=(toHome)=>{window.removeEventListener("message",onMessage);window.removeEventListener("keydown",onKey);overlay.remove();reader=null;app.inert=false;document.body.style.overflow="";if(toHome){if(followsToday)beginGuidedStudy();else go("home");}else previousFocus?.focus();};
+ const onMessage=e=>{if(e.source===frame.contentWindow&&(e.origin===location.origin||location.protocol==="file:")&&e.data?.type==="story-finished"){if(followsToday)close(true);else next.textContent="다 읽었어요! 학습하기 →";}};
+ const onKey=e=>{if(e.key==="Escape")close(false);};
+ reader={close};back.onclick=()=>close(false);next.onclick=()=>close(true);
+ window.addEventListener("message",onMessage);window.addEventListener("keydown",onKey);back.focus();
+}
+
 function render(){
   let html = "";
   switch(view.name){
     case "entry": html = entryHTML(); break;
+    case "storyintro": html = learner ? storyIntroHTML() : entryHTML(); break;
+    case "guidedwaiting": html = learner && findSheet(view.sheetId) ? submittedHTML(view.sheetId,true) : homeHTML(); break;
+    case "bookshelf": html = learner ? shelfHTML() : entryHTML(); break;
     case "ae": html = learner ? ae.html() : entryHTML(); break;
     case "home": html = learner ? homeHTML() : entryHTML(); break;
     case "levels": html = levelsHTML(); break;
@@ -2453,7 +2572,7 @@ function render(){
     case "grapeparent": html = parentOK ? grapeHTML(true) : gateHTML(); break;
     case "sheetview": html = findSheet(view.sheetId) && findSheet(view.sheetId).status === "graded" ? gradedSheetHTML(findSheet(view.sheetId), false) : (learner ? homeHTML() : entryHTML()); break;
   }
-  setHTML(app, html);
+  setHTML(app, guidedProgressHTML()+html);
   if(view.name === "hintwrite") hintBoard();
   if(view.name === "grapeparent"){ const ni = document.getElementById("grapeNote"); if(ni) ni.value = grapeState().note || ""; }
   const padView = (view.name === "daily" || view.name === "gul") ? (session && session.test && !session.submitted) : (view.name === "practice" && !(session && session.submitted) && !(session && session.mode === "gradedview"));
@@ -2671,7 +2790,7 @@ function hintHTML(){
  const listen=!read&&!check&&h.i>0?'<div class="row hint-listen"><button class="btn lav" data-hintlisten="1">🔊 문장 듣기</button><button class="btn" data-hintlisten="slow">천천히 듣기</button><span role="status" class="hint-audio-status"></span></div><p class="muted">'+(h.level===0?'가는 곳 이름과 그 뒤에 붙는 글자만 써요.':h.level===1?'들리는 동물 이름만 써요.':'들은 문장을 끝까지 써요.')+'</p>':'';
  const board=read?'':'<div class="hint-board"><canvas width="720" height="220" aria-label="손가락이나 펜으로 쓰는 칸"></canvas></div>';
  const actions=read?'<button class="btn lav" data-hintcover="1">가리고 써 보기</button>':
- check?'<button class="btn" data-hintclear="1">지우기</button><button class="btn lav" data-hintnext="1">'+(h.i===2?'연습 마치기':'다음 문제')+'</button>':
+ check?'<button class="btn" data-hintclear="1">지우기</button><button class="btn lav" data-hintnext="1">'+(h.i===2?(guidedStudy?'낱말 익히기로 →':'연습 마치기'):'다음 문제')+'</button>':
  (!h.tip?'<button class="btn" data-hinttip="1">힌트 보기</button>':'')+'<button class="btn" data-hintclear="1">지우기</button><button class="btn lav" data-hintcheck="1">내 글씨와 비교</button>';
  return top+'<section class="sheet hint-sheet"><div class="eyebrow">'+(h.level+1)+'단계 · '+(h.i+1)+' / 3 · '+esc(l.title)+'</div>'+
  '<h2>'+ (read?'먼저 읽어 봐요':check?'어떤 글자를 썼는지 살펴봐요':h.i?'듣고 써 봐요':'기억나는 대로 써 봐요')+'</h2>'+words+listen+clues+board+'<div class="row hint-actions">'+actions+'</div></section>';
@@ -2696,7 +2815,7 @@ function hintClick(d){
  else if(d.hintclear)h.strokes=[];
  else if(d.hintcheck){stopAudio();h.phase="check";}
  else if(d.hintnext&&h.phase==="check"){
-   if(h.i===2){h.phase="done";hintLevel=Math.max(hintLevel,h.level+1);try{localStorage.setItem(HINT_LEVEL_KEY,String(hintLevel));}catch(e){}}
+   if(h.i===2){h.phase="done";hintLevel=Math.max(hintLevel,h.level+1);try{localStorage.setItem(HINT_LEVEL_KEY,String(hintLevel));}catch(e){} if(guidedStudy){const pending=waitingForToday();if(pending)openWaitingStudy(pending);else startDaily();return true;}}
    else hintState={level:h.level,i:h.i+1,phase:"write",tip:0,strokes:[]};
  } else return false;
  render();window.scrollTo(0,0);return true;
@@ -2833,6 +2952,8 @@ app.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
   const d = b.dataset;
+  if(d.book){openBook(d.book);return;}
+  if(d.guided){beginGuidedStudy();return;}
   if(d.ae){ if(!b.disabled) ae.click(d.ae); return; }
   if(learner === "dictation" && hintClick(d)) return;
   if(d.learner !== undefined){ openLearner(d.learner); return; }
@@ -2966,7 +3087,7 @@ document.addEventListener("dragstart", e => { e.preventDefault(); });
 document.addEventListener("selectstart", e => { const t = e.target; if(!(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA"))) e.preventDefault(); });
 document.addEventListener("gesturestart", e => { e.preventDefault(); });
 render();
-if(learner || legacy) hwInit();
+if(learner || legacy) hwReady = hwInit();
 
 </script>
 <script>
