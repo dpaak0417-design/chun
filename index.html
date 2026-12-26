@@ -2480,7 +2480,7 @@ const ae = (() => {
 })();
 
 /* Add new books by adding a catalog record, then adding files in the service-worker precache. */
-const BOOKS = [{id:"brothers",title:"의좋은 형제",cover:"./books/brothers/images/S01.jpg",url:"./books/brothers/index.html",description:"서로를 먼저 생각하는 형제의 따뜻한 이야기",pages:14},{id:"heungbu",title:"흥부와 놀부",cover:"./books/heungbu/images/S01.jpg",url:"./books/heungbu/index.html",description:"제비와 박씨가 가져온 따뜻한 이야기",pages:15}];
+const BOOKS = [{id:"bride",title:"방귀쟁이 며느리",cover:"./books/bride/images/S01.jpg",url:"./books/bride/index.html",description:"방귀가 특별한 재주가 되는 유쾌한 이야기",pages:14},{id:"brothers",title:"의좋은 형제",cover:"./books/brothers/images/S01.jpg",url:"./books/brothers/index.html",description:"서로를 먼저 생각하는 형제의 따뜻한 이야기",pages:14},{id:"heungbu",title:"흥부와 놀부",cover:"./books/heungbu/images/S01.jpg",url:"./books/heungbu/index.html",description:"제비와 박씨가 가져온 따뜻한 이야기",pages:15}];
 let guidedStudy=false, shelfFromIntro=false, guidedStarting=false;
 function waitingForToday(){const kind=learner==="dictation"?"daily":"gul";return hwSheets.filter(s=>s.kind===kind&&s.status==="waiting").sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];}
 function openWaitingStudy(sh){guidedStudy=false;go("guidedwaiting",{sheetId:sh.id});}

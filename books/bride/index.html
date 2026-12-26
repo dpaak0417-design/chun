@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe0c8">
+<title>방귀쟁이 며느리</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --side:76px;            /* 좌우 이전/다음 버튼 자리 */
+  --bar:84px;             /* 아래 컨트롤 바 높이 */
+  --vh:100vh;
+  --w:min(calc(100vw - var(--side)*2 - 24px), calc((var(--vh) - var(--bar) - 36px)*16/9));
+  --u:calc(var(--w)/100); /* 책 너비의 1% : 글자·여백이 모두 이 단위를 따라감 */
+  --ink:#4a2c17;
+  --wood:#8a5a34;
+  --accent:#c8612c;
+  --paper:#fffaf0;
+}
+@supports (height:100dvh){ :root{--vh:100dvh} }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color:var(--ink);word-break:keep-all;
+  background:radial-gradient(ellipse at 50% 35%,#fbf3e4 0%,#f1e3cb 60%,#e4cfae 100%);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #2f6fb3;outline-offset:3px}
+svg{display:block;fill:currentColor}
+
+/* ---------- 화면 배치 ---------- */
+.app{
+  height:var(--vh);display:grid;justify-content:center;align-content:center;align-items:center;justify-items:center;
+  grid-template-columns:var(--side) var(--w) var(--side);
+  grid-template-areas:"prev stage next" "foot foot foot";
+  gap:12px 6px;
+}
+.stage{
+  grid-area:stage;position:relative;width:var(--w);height:calc(var(--w)*9/16);
+  touch-action:pan-y pinch-zoom;border-radius:calc(var(--u)*.8);
+  box-shadow:0 0 0 1px rgba(90,55,25,.18),0 3px 0 -1px #f7ecd8,0 5px 0 -1px #dcc7a4,0 8px 0 -2px #f7ecd8,
+             0 calc(var(--u)*1.6) calc(var(--u)*3.4) rgba(80,45,15,.32);
+}
+.foot{grid-area:foot;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,26px);height:var(--bar);width:100vw;padding:0 12px}
+.g1,.g2{display:flex;align-items:center;gap:clamp(8px,1.4vw,20px)}
+
+/* ---------- 책장 ---------- */
+.page{position:absolute;top:0;left:0;width:var(--w);height:calc(var(--w)*9/16);overflow:hidden;background:#f6ead4}
+.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.page::after{ /* 책 가운데 접힌 자리 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 46.5%,rgba(80,45,15,.05) 48.6%,rgba(80,45,15,.12) 50%,rgba(255,255,255,.12) 50.2%,rgba(80,45,15,.04) 51.6%,transparent 53.5%);
+}
+.base,.half{position:absolute;inset:0;overflow:hidden}
+.base{border-radius:calc(var(--u)*.8)}
+.half.l{right:50%}
+.half.r{left:50%}
+.half.r>.page{left:calc(var(--u)*-50)}
+.shade{position:absolute;top:0;bottom:0;width:50%;opacity:0;pointer-events:none}
+.shade.l{left:0;background:linear-gradient(270deg,rgba(50,26,8,.75),rgba(50,26,8,.22) 55%,rgba(50,26,8,.05))}
+.shade.r{right:0;background:linear-gradient(90deg,rgba(50,26,8,.75),rgba(50,26,8,.22) 55%,rgba(50,26,8,.05))}
+
+.leaf{position:absolute;inset:0;z-index:5;pointer-events:none;
+  -webkit-perspective:calc(var(--u)*190);perspective:calc(var(--u)*190);-webkit-perspective-origin:50% 45%;perspective-origin:50% 45%}
+.strip{position:absolute;top:0;height:100%;width:var(--sw);-webkit-transform-style:preserve-3d;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;top:0;height:100%;width:calc(var(--sw) + .7px);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face>i{position:absolute;inset:0;background:#3a1f0a;opacity:0}
+.face.back{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+
+/* ---------- 본문 글 상자 (자리·폭은 아래 LAYOUT에서 장면별로 조절) ---------- */
+.txt{
+  position:absolute;width:-webkit-max-content;width:max-content;
+  padding:calc(var(--u)*.8) calc(var(--u)*1.4);
+  font-size:calc(var(--u)*var(--fs));line-height:var(--lh);font-weight:600;color:var(--ink);white-space:nowrap;
+  background:rgba(255,250,240,.76);border-radius:calc(var(--u)*1.5);
+  box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.4) rgba(90,50,15,.16);
+}
+.base .txt{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.txt h2{font-size:2em;line-height:1.35;font-weight:800;color:#7a3b16;letter-spacing:-.01em}
+
+.nocap .txt,.nocap .read{visibility:hidden}
+
+/* ---------- 표지·끝 화면 ---------- */
+.cover .in,.end .in{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover .in{left:3%;top:4.5%;width:50%;height:auto;gap:calc(var(--u)*2)}
+.cover h1{font-size:calc(var(--u)*6.2);font-weight:800;line-height:1.2;color:#6b3212;white-space:nowrap;letter-spacing:-.02em;
+  text-shadow:0 0 calc(var(--u)*1.4) rgba(255,248,232,.95),0 calc(var(--u)*.2) calc(var(--u)*.3) rgba(255,248,232,.9)}
+.end::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(255,248,234,.9),rgba(255,243,222,.66))}
+.end .in{inset:0;z-index:2;gap:calc(var(--u)*3)}
+.end h1{font-size:calc(var(--u)*13);font-weight:800;line-height:1.1;color:#6b3212}
+.big{
+  display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;
+  font-size:max(16px,calc(var(--u)*2.7));font-weight:800;color:#fff;background:var(--accent);
+  padding:.72em 1.4em;min-height:48px;border-radius:99px;
+  box-shadow:0 .22em 0 #97431a,0 .5em 1.1em rgba(90,45,10,.3);transition:transform .12s,box-shadow .12s;
+}
+.big:active{transform:translateY(.16em);box-shadow:0 .06em 0 #97431a,0 .2em .6em rgba(90,45,10,.3)}
+.big svg{width:1em;height:1em}
+
+/* ---------- 버튼 ---------- */
+.nav{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--wood);
+  box-shadow:0 4px 0 #5f3a1d,0 8px 16px rgba(80,45,15,.25);transition:transform .12s,opacity .2s}
+.nav svg{width:34px;height:34px}
+.nav:active{transform:translateY(3px)}
+#prev{grid-area:prev}#next{grid-area:next}
+button:disabled{opacity:.3;cursor:default}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 22px;border-radius:99px;
+  font-size:19px;font-weight:700;white-space:nowrap;background:var(--paper);box-shadow:0 3px 0 #d3bb94,0 6px 14px rgba(80,45,15,.14)}
+.pill:active{transform:translateY(2px)}
+.pill svg{width:26px;height:26px;flex:none}
+#play{color:#fff;background:var(--accent);box-shadow:0 3px 0 #97431a,0 6px 14px rgba(80,45,15,.2);min-width:152px}
+#play.call{animation:call 1.1s ease-in-out infinite}
+@keyframes call{50%{transform:scale(1.07)}}
+.sw{position:relative;width:50px;height:30px;border-radius:99px;background:#cdbb9f;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+[aria-checked=true] .sw{background:#5c8a4a}
+[aria-checked=true] .sw::after{transform:translateX(20px)}
+.prog{min-width:88px;text-align:center;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.prog b{display:block;height:7px;margin-top:6px;border-radius:9px;background:rgba(138,90,52,.22);overflow:hidden}
+.prog b i{display:block;height:100%;width:0;border-radius:9px;background:var(--accent);transition:width .4s}
+.vol{display:flex;align-items:center;gap:8px}
+#mute{width:60px;padding:0}
+#vol{width:clamp(80px,11vw,150px);height:44px;accent-color:var(--accent);cursor:pointer;touch-action:none}
+.read{grid-area:read;display:none}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar) + 18px);transform:translateX(-50%);z-index:20;max-width:92vw;
+  padding:12px 22px;border-radius:99px;font-size:17px;font-weight:700;color:#fff;background:rgba(74,44,23,.92);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}
+.toast.on{opacity:1;visibility:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 휴대폰 가로처럼 낮은 화면 */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  :root{--bar:56px;--side:66px;--w:min(calc(100vw - var(--side)*2 - 24px), calc((var(--vh) - var(--bar) - 20px)*16/9))}
+  .app{gap:4px 6px}
+  .nav{width:58px;height:58px}
+  .pill{height:48px;padding:0 15px;font-size:16px;gap:8px}
+  .pill svg{width:22px;height:22px}
+  #play{min-width:122px}#mute{width:48px}
+  .prog{min-width:66px;font-size:18px}.prog b{margin-top:3px;height:5px}
+}
+@media (max-width:700px) and (min-aspect-ratio:1/1){
+  .pill{padding:0 10px;font-size:14px}#play{min-width:104px}#vol{width:64px}.prog{min-width:54px;font-size:16px}
+}
+/* 세로 화면 */
+@media (max-aspect-ratio:1/1){
+  :root{--w:min(calc(100vw - 16px), calc((var(--vh) - 330px)*16/9))}
+  .app{grid-template-columns:76px minmax(0,1fr) 76px;gap:16px 6px;padding:0 8px;justify-content:stretch;
+    grid-template-areas:"stage stage stage" "read read read" "prev g1 next" "g2 g2 g2"}
+  .foot{display:contents}
+  .g1{grid-area:g1}.g2{grid-area:g2;flex-wrap:wrap;justify-content:center}
+  .toast{bottom:24px}
+}
+@media (max-aspect-ratio:1/1) and (max-width:640px){
+  .g1{flex-direction:column;gap:10px}
+  /* 세로 휴대폰은 그림 속 글이 작아지므로 같은 본문을 그림 아래에 크게 한 번 더 보여 줌 */
+  .read{display:block;min-height:8.2em;text-align:center;font-size:clamp(17px,5vw,23px);line-height:1.62;font-weight:600}
+  #vol{width:110px}
+  .pill{font-size:17px;padding:0 16px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <button class="nav" id="prev" type="button" aria-label="이전 장면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 4.2a1.6 1.6 0 0 1 0 2.3L10.1 12l5.5 5.5a1.6 1.6 0 1 1-2.3 2.3l-6.6-6.7a1.6 1.6 0 0 1 0-2.2l6.6-6.7a1.6 1.6 0 0 1 2.3 0z"/></svg></button>
+  <section class="stage" id="stage" aria-label="그림책"></section>
+  <button class="nav" id="next" type="button" aria-label="다음 장면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 4.2a1.6 1.6 0 0 0 0 2.3l5.5 5.5-5.5 5.5a1.6 1.6 0 1 0 2.3 2.3l6.6-6.7a1.6 1.6 0 0 0 0-2.2l-6.6-6.7a1.6 1.6 0 0 0-2.3 0z"/></svg></button>
+  <div class="read" id="read" aria-hidden="true"></div>
+  <div class="foot">
+    <div class="g1">
+      <button class="pill" id="play" type="button"></button>
+      <div class="prog" id="prog"><span></span><b><i></i></b></div>
+    </div>
+    <div class="g2">
+      <button class="pill" id="auto" type="button" role="switch" aria-checked="true" aria-label="자동 읽어 주기"><span class="sw"></span>자동 읽어 주기</button>
+      <button class="pill" id="cap" type="button" role="switch" aria-checked="true" aria-label="자막 보기"><span class="sw"></span>자막</button>
+      <div class="vol">
+        <button class="pill" id="mute" type="button" aria-label="음소거" aria-pressed="false"></button>
+        <input id="vol" type="range" min="0" max="100" value="90" aria-label="소리 크기">
+      </div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ===== 1. 이야기 데이터 (story_plan.json의 제목·대본·글 자리 그대로) ===== */
+const STORY = {
+  "title": "방귀쟁이 며느리",
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "방귀쟁이 며느리",
+      "lines": [
+        "방귀쟁이 며느리",
+        "노란 배가 익어 가는 마을에",
+        "새 며느리가 시집왔어요."
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S02",
+      "title": "꾹꾹 참는 비밀",
+      "lines": [
+        "며느리에겐 비밀이 있었어요.",
+        "방귀가 아주아주 크답니다!",
+        "꾸르륵, 배 속이 간질간질.",
+        "\"부끄러워, 꾹꾹 참아야지.\""
+      ],
+      "text_zone": "상단 우측"
+    },
+    {
+      "id": "S03",
+      "title": "아침에도 꾹, 저녁에도 꾹",
+      "lines": [
+        "아침에도 꾹, 저녁에도 꾹.",
+        "하루 참고, 이틀 참고.",
+        "며느리 얼굴이 노래졌어요.",
+        "잘 익은 배처럼 노래졌지요."
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S04",
+      "title": "아가, 어디 아프니?",
+      "lines": [
+        "\"아가, 어디 아프니?\"",
+        "시어머니가 이마를 짚었어요.",
+        "시아버지는 부채를 살랑살랑,",
+        "남편은 발을 동동 굴렀지요."
+      ],
+      "text_zone": "상단 우측"
+    },
+    {
+      "id": "S05",
+      "title": "보글보글 죽 한 그릇",
+      "lines": [
+        "보글보글, 죽을 쑤어 왔어요.",
+        "\"호호, 천천히 먹으렴.\"",
+        "고마워서 눈물이 핑 돌았지만",
+        "배 속은 부글부글 끓었지요."
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S06",
+      "title": "바람도 뚝, 까치도 뚝",
+      "lines": [
+        "며느리 볼이 빵빵해졌어요.",
+        "꾸륵, 꾸르륵...",
+        "바람도 뚝, 까치도 뚝.",
+        "\"저, 저기... 잠깐만요!\""
+      ],
+      "text_zone": "상단 우측"
+    },
+    {
+      "id": "S07",
+      "title": "뽀옹, 뿌우웅!",
+      "lines": [
+        "뽀옹.",
+        "뽀오옹.",
+        "뿌우웅!",
+        "옷자락이 펄럭펄럭,",
+        "초가지붕이 들썩들썩!"
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S08",
+      "title": "빙그르르 대소동",
+      "lines": [
+        "시아버지는 갓을 꼭 붙잡고,",
+        "시어머니는 기둥을 꼭 안았어요.",
+        "남편은 빙그르르 세 바퀴!",
+        "솥뚜껑도 댕그랑 굴렀지요."
+      ],
+      "text_zone": "상단 우측"
+    },
+    {
+      "id": "S09",
+      "title": "새빨개진 얼굴",
+      "lines": [
+        "바람이 스르르 멎었어요.",
+        "며느리 얼굴이 새빨개졌지요.",
+        "\"부끄러워서 친정에 갈래요.\"",
+        "보따리를 꼬옥 안았어요."
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S10",
+      "title": "아가, 같이 가자!",
+      "lines": [
+        "타박타박, 길을 나서는데",
+        "\"아가, 같이 가자!\"",
+        "\"혼자 보내면 걱정이지.\"",
+        "식구들이 졸졸 따라왔어요."
+      ],
+      "text_zone": "상단 우측"
+    },
+    {
+      "id": "S11",
+      "title": "높다란 배나무 아래",
+      "lines": [
+        "높다란 나무에 배가 주렁주렁.",
+        "아이들이 폴짝폴짝 뛰어도",
+        "손이 닿지 않았어요.",
+        "그때, 며느리 배 속이 꾸르륵..."
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S12",
+      "title": "뿌우웅! 후드득!",
+      "lines": [
+        "\"모두 비켜 보세요!\"",
+        "뿌우웅!",
+        "후드득, 후드득, 우르르!",
+        "노란 배가 쏟아졌어요.",
+        "\"와, 배가 내려요!\""
+      ],
+      "text_zone": "상단 우측"
+    },
+    {
+      "id": "S13",
+      "title": "참 귀한 재주구나!",
+      "lines": [
+        "아이들도 깔깔, 식구들도 깔깔.",
+        "\"아가, 참 귀한 재주구나!\"",
+        "\"이제 참지 말고 뀌렴.\"",
+        "며느리도 활짝 웃었어요."
+      ],
+      "text_zone": "상단 좌측"
+    },
+    {
+      "id": "S14",
+      "title": "어? 이번엔 누구지?",
+      "lines": [
+        "배를 안고 집으로 왔어요.",
+        "아삭아삭, 배 잔치!",
+        "그때 어디선가 뽀옹.",
+        "\"어? 이번엔 누구지?\"",
+        "모두 깔깔 웃었지요."
+      ],
+      "text_zone": "상단 우측"
+    }
+  ]
+};
+
+/* ===== 2. 장면별 글 상자 자리 — 숫자만 바꾸면 조절됩니다 =====
+   x  : 가까운 쪽 가장자리에서 띄우는 거리(%)  — 상단 좌측이면 왼쪽, 상단 우측이면 오른쪽 기준
+   y  : 위에서 띄우는 거리(%)
+   w  : 글 상자 최대 폭(%) — 글이 이 폭을 넘으면 글자가 저절로 작아짐
+   fs : 글자 크기(책 너비의 %),  lh : 줄 간격 */
+const LAYOUT = {
+  S01:{x:4,   y:3,   w:46,   fs:2.8,  lh:1.5},
+  S02:{x:3,   y:6,   w:44,   fs:2.7,  lh:1.48},
+  S03:{x:3,   y:5,   w:44,   fs:2.7,  lh:1.48},
+  S04:{x:1.5, y:4,   w:33,   fs:2.5,  lh:1.46},
+  S05:{x:3,   y:4,   w:42,   fs:2.55, lh:1.46},
+  S06:{x:1.5, y:4,   w:30,   fs:2.4,  lh:1.4},
+  S07:{x:3,   y:3,   w:38,   fs:2.7,  lh:1.4},
+  S08:{x:1.5, y:3,   w:36,   fs:2.45, lh:1.42},
+  S09:{x:1.2, y:3,   w:25.4, fs:1.95, lh:1.45},
+  S10:{x:3,   y:4,   w:42,   fs:2.75, lh:1.46},
+  S11:{x:2,   y:4,   w:36,   fs:2.5,  lh:1.46},
+  S12:{x:2,   y:3.5, w:40,   fs:2.5,  lh:1.42},
+  S13:{x:3,   y:5,   w:37,   fs:2.7,  lh:1.48},
+  S14:{x:1.2, y:3,   w:25.2, fs:2.1,  lh:1.38}
+};
+const PAD_X = 1.4;              // 글 상자 좌우 안쪽 여백(%), CSS와 같은 값
+const FLIP_MS = 1150;           // 책장 넘기는 시간
+const NEXT_DELAY = 1000;        // 읽기가 끝난 뒤 다음 장으로 넘어가기까지
+const STRIPS = 7;               // 책장을 휘게 하는 세로 조각 수
+
+const SCENES = STORY.scenes, N = SCENES.length, COVER = 0, END = N + 1;   // 1~N = 장면
+const $ = id => document.getElementById(id);
+const stage = $("stage"), playBtn = $("play"), autoBtn = $("auto"), muteBtn = $("mute"), volEl = $("vol");
+const imgSrc = id => "images/" + id + ".jpg", audSrc = id => "audio/" + id + ".mp3";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.3v15.4c0 1 1.1 1.6 2 1.1l12-7.7a1.3 1.3 0 0 0 0-2.2L9 3.2c-.9-.5-2 .1-2 1.1z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg>',
+  again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2.2c0-.7-.8-1-1.300-.6L6.300 5.600a.9.9 0 0 0 0 1.300l4.400 4c.5.4 1.300.1 1.300-.6V7.800a5.600 5.600 0 1 1-5.600 5.900 1.400 1.400 0 1 0-2.800.1A8.400 8.400 0 1 0 12 5z"/></svg>',
+  on:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500v5c0 .6.4 1 1 1h3.300l4.500 3.900c.6.6 1.700.1 1.700-.8V5.400c0-.9-1.100-1.400-1.700-.8L7.300 8.500H4c-.6 0-1 .4-1 1z"/><path d="M16 8.300a5 5 0 0 1 0 7.400M18.400 5.600a8.800 8.800 0 0 1 0 12.800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  off:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500v5c0 .6.4 1 1 1h3.300l4.500 3.900c.6.6 1.700.1 1.700-.8V5.400c0-.9-1.100-1.400-1.700-.8L7.300 8.500H4c-.6 0-1 .4-1 1z"/><path d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>'
+};
+
+/* ===== 3. 책장 만들기 ===== */
+const measure = (() => {        // 기기 글꼴마다 글자 폭이 달라서 가장 긴 줄의 폭(em)을 재어 둠
+  const c = document.createElement("canvas").getContext("2d");
+  const fam = getComputedStyle(document.body).fontFamily;
+  return (t, w) => { c.font = w + " 100px " + fam; return c.measureText(t).width / 100; };
+})();
+
+function makeImg(id, alt) {
+  const i = el("img"); i.decoding = "sync"; i.draggable = false; i.alt = alt; i.src = imgSrc(id); return i;
+}
+function buildPage(p) {
+  const page = el("div", "page");
+  if (p === COVER || p === END) {
+    const cover = p === COVER, s = SCENES[cover ? 0 : N - 1];
+    page.classList.add(cover ? "cover" : "end");
+    page.append(makeImg(s.id, s.title));
+    const box = el("div", "in"), b = el("button", "big");
+    box.append(el("h1", "", cover ? STORY.title : "끝"));
+    b.type = "button"; b.dataset.act = cover ? "start" : "restart";
+    b.innerHTML = cover ? ICON.play : ICON.again;
+    b.append(cover ? "읽어 주기 시작" : "다시 읽기");
+    b.setAttribute("aria-label", cover ? "읽어 주기 시작" : "다시 읽기");
+    box.append(b); page.append(box);
+    return page;
+  }
+  const s = SCENES[p - 1], L = LAYOUT[s.id] || {x:3, y:4, w:40, fs:2.2, lh:1.5};
+  page.append(makeImg(s.id, s.title));
+  const t = el("div", "txt"), titled = s.lines[0] === STORY.title;
+  let widest = 0;
+  s.lines.forEach((line, i) => {
+    const head = titled && i === 0;
+    t.append(el(head ? "h2" : "p", "", line));
+    widest = Math.max(widest, head ? measure(line, 800) * 2 : measure(line, 600));
+  });
+  t.style.setProperty("--fs", Math.min(L.fs, (L.w - PAD_X * 2) / widest).toFixed(3));
+  t.style.setProperty("--lh", L.lh);
+  t.style.top = L.y + "%";
+  t.style[s.text_zone.includes("우측") ? "right" : "left"] = L.x + "%";
+  page.append(t);
+  return page;
+}
+
+/* ===== 4. 책장 넘기기 ===== */
+let cur = COVER, busy = false;
+const base = el("div", "base");
+base.append(buildPage(COVER));
+stage.append(base);
+
+const preload = SCENES.map(s => { const i = new Image(); i.src = imgSrc(s.id); return i; });
+const pageImg = p => preload[p === COVER ? 0 : p === END ? N - 1 : p - 1];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const imgReady = p => Promise.race([pageImg(p).decode ? pageImg(p).decode().catch(() => {}) : Promise.resolve(), wait(1500)]);
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp01 = v => Math.min(1, Math.max(0, v));
+
+function half(p, side) { const h = el("div", "half " + side); h.append(buildPage(p)); return h; }
+
+/* 책 가운데를 축으로 도는 한 장. 앞면 = 지금 장면의 반쪽, 뒷면 = 새 장면의 반쪽 */
+function buildLeaf(from, to, fwd) {
+  const leaf = el("div", "leaf"), w = 50 / STRIPS, strips = [];
+  leaf.style.setProperty("--sw", "calc(var(--u)*" + w + ")");
+  leaf.setAttribute("aria-hidden", "true");
+  const front = buildPage(from), back = buildPage(to);
+  let parent = leaf;
+  for (let k = 0; k < STRIPS; k++) {
+    const s = el("div", "strip"), f = el("div", "face"), b = el("div", "face back");
+    const fp = front.cloneNode(true), bp = back.cloneNode(true), fi = el("i"), bi = el("i");
+    const R = 50 + k * w, Lft = 50 - (k + 1) * w;           // 조각의 왼쪽 가장자리(오른쪽 면 / 왼쪽 면에 있을 때)
+    if (fwd) {
+      s.style.left = k ? "var(--sw)" : "50%"; s.style.transformOrigin = "0 50%";
+      f.style.left = b.style.left = "0";
+      fp.style.left = "calc(var(--u)*" + -R + ")";
+      bp.style.left = "calc(var(--u)*" + -Lft + " + .7px)";
+    } else {
+      s.style.left = k ? "calc(var(--sw)*-1)" : "calc(50% - var(--sw))"; s.style.transformOrigin = "100% 50%";
+      f.style.right = b.style.right = "0";
+      fp.style.left = "calc(var(--u)*" + -Lft + " + .7px)";
+      bp.style.left = "calc(var(--u)*" + -R + ")";
+    }
+    f.append(fp, fi); b.append(bp, bi); s.append(f, b); parent.append(s);
+    strips.push({s, fi, bi}); parent = s;
+  }
+  return {leaf, strips};
+}
+
+function flip(from, to) {
+  return new Promise(done => {
+    const fwd = to > from;
+    const under = buildPage(to), keep = half(from, fwd ? "l" : "r");
+    const open = el("div", "shade " + (fwd ? "r" : "l")), land = el("div", "shade " + (fwd ? "l" : "r"));
+    const {leaf, strips} = buildLeaf(from, to, fwd);
+    const settle = () => { base.replaceChildren(under); leaf.remove(); done(); };
+    if (calm.matches) {                                       // '동작 줄이기' 설정이면 살짝 바뀌기만
+      const old = base.firstChild; base.prepend(under);
+      const a = old.animate ? old.animate([{opacity:1}, {opacity:0}], 250) : null;
+      if (a) a.onfinish = settle; else settle();
+      return;
+    }
+    const sign = fwd ? -1 : 1, lead = .24;
+    const draw = t => {
+      let prev = 0, mean = 0;
+      strips.forEach((o, k) => {                              // 바깥쪽이 먼저 들리며 종이가 휘어짐
+        const a = 180 * ease(clamp01(t * (1 + lead) - lead * (1 - k / (STRIPS - 1))));
+        o.s.style.transform = "rotateY(" + (sign * (a - prev)).toFixed(3) + "deg)";
+        const sh = Math.sin(a * Math.PI / 180);
+        o.fi.style.opacity = (sh * .34).toFixed(3);
+        o.bi.style.opacity = (sh * .26).toFixed(3);
+        prev = a; mean += a / STRIPS;
+      });
+      const m = mean / 180;
+      open.style.opacity = (.62 * (1 - m) * clamp01(m * 12)).toFixed(3);
+      land.style.opacity = (.5 * Math.sin(Math.PI * clamp01((m - .3) / .7))).toFixed(3);
+    };
+    draw(0);
+    stage.append(leaf);
+    base.replaceChildren(under, keep, open, land);
+    let t0 = null;
+    const step = now => {
+      if (t0 === null) t0 = now;
+      const t = Math.min(1, (now - t0) / FLIP_MS);
+      draw(t);
+      if (t < 1) requestAnimationFrame(step); else settle();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+async function go(to, forcePlay) {
+  if (busy || to < COVER || to > END || to === cur) return;
+  busy = true;
+  stopAudio();
+  const hadFocus = stage.contains(document.activeElement);
+  try {
+    await imgReady(to);
+    await flip(cur, to);
+    cur = to;
+    if(cur === END && parent !== window) parent.postMessage({type:"story-finished"}, "*");
+  } finally { busy = false; }
+  refresh();
+  if (hadFocus && !playBtn.disabled) playBtn.focus({preventScroll: true});
+  $("live").textContent = cur === COVER ? "표지" : cur === END ? "끝" : cur + " / " + N + " " + SCENES[cur - 1].title;
+  if (isScene() && (autoOn || forcePlay)) playScene();
+}
+const isScene = () => cur > COVER && cur < END;
+
+/* ===== 5. 소리 ===== */
+/* 오디오 하나를 계속 다시 씁니다. 휴대폰은 '터치로 한 번 재생된' 오디오만 이후 자동 재생을 허락하기 때문입니다. */
+const audio = new Audio();
+audio.preload = "auto";
+let autoOn = true, state = "idle", loaded = 0, timer = 0, unlocked = false, resume = false;  // idle | playing | paused | ended
+
+function silentWav() {          // 첫 터치 때 재생 권한을 얻기 위한 아주 짧은 무음
+  const n = 400, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
+  str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); str(36, "data"); v.setUint32(40, n, true);
+  return "data:audio/wav;base64," + btoa(String.fromCharCode.apply(null, b));
+}
+function unlock() {
+  if (unlocked) return;
+  unlocked = true; loaded = 0;
+  audio.src = silentWav();
+  const p = audio.play(); if (p) p.catch(() => {});
+}
+function setState(s) { state = s; refresh(); }
+function stopAudio() {
+  clearTimeout(timer); resume = false;
+  if (loaded) audio.pause();
+  loaded = 0; state = "idle"; refresh();
+}
+function playScene() {
+  if (!isScene()) return;
+  clearTimeout(timer);
+  unlocked = true;
+  if (loaded !== cur) { audio.src = audSrc(SCENES[cur - 1].id); loaded = cur; }
+  else if (state === "ended") audio.currentTime = 0;
+  const mine = cur;
+  setState("playing");
+  const p = audio.play();
+  if (p) p.catch(err => {
+    if (loaded !== mine || cur !== mine || !err) return;
+    if (err.name === "NotAllowedError") { unlocked = false; setState("paused"); toast("듣기 버튼을 눌러 주세요"); }
+  });
+}
+function pauseScene() { clearTimeout(timer); audio.pause(); setState("paused"); }
+
+audio.addEventListener("ended", () => {
+  if (!loaded || loaded !== cur) return;                      // 무음 파일이 끝난 것은 무시
+  setState("ended"); queueNext();
+});
+audio.addEventListener("error", () => {
+  if (!loaded) return;
+  loaded = 0; setState("idle"); toast("소리 파일을 열지 못했어요");
+});
+function queueNext() {
+  clearTimeout(timer);
+  if (autoOn && state === "ended") timer = setTimeout(() => { if (autoOn && state === "ended") go(cur + 1); }, NEXT_DELAY);
+}
+document.addEventListener("visibilitychange", () => {         // 다른 앱으로 가면 멈추고, 돌아오면 이어 읽기
+  if (document.hidden) { if (state === "playing") { pauseScene(); resume = true; } }
+  else if (resume) { resume = false; if (state === "paused") playScene(); }
+});
+
+/* ===== 6. 버튼·화면 상태 ===== */
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3200);
+}
+let shown = "";
+function refresh() {
+  $("prev").disabled = cur === COVER; $("next").disabled = cur === END;
+  const m = state === "playing" ? ["pause", "멈춤", "읽어 주기 멈춤"]
+          : state === "paused" ? ["play", "이어 듣기", "이어 듣기"]
+          : state === "ended" ? ["again", "다시 듣기", "이 장면 다시 듣기"] : ["play", "듣기", "이 장면 듣기"];
+  if (shown !== m[0] + m[1]) { shown = m[0] + m[1]; playBtn.innerHTML = ICON[m[0]]; playBtn.append(m[1]); playBtn.setAttribute("aria-label", m[2]); }
+  playBtn.disabled = cur === END;
+  playBtn.classList.toggle("call", state === "paused" && !unlocked);
+  autoBtn.setAttribute("aria-checked", autoOn);
+  const pr = $("prog");
+  pr.querySelector("span").textContent = cur === COVER ? "표지" : cur === END ? "끝" : cur + " / " + N;
+  pr.querySelector("i").style.width = Math.min(cur, N) / N * 100 + "%";
+  const rd = $("read"), key = String(cur);
+  if (rd.dataset.p !== key) { rd.dataset.p = key; rd.replaceChildren(...(isScene() ? SCENES[cur - 1].lines.map(l => el("p", "", l)) : [])); }
+}
+function refreshVol() {
+  const off = audio.muted || +volEl.value === 0;
+  muteBtn.innerHTML = off ? ICON.off : ICON.on;
+  muteBtn.setAttribute("aria-pressed", off);
+  muteBtn.setAttribute("aria-label", off ? "소리 켜기" : "음소거");
+}
+const start = () => { unlock(); go(1, true); };
+const move = d => { unlock(); go(cur + d); };
+
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+playBtn.onclick = () => {
+  if (busy) return;
+  if (cur === COVER) start(); else if (state === "playing") pauseScene(); else playScene();
+};
+autoBtn.onclick = () => {
+  autoOn = !autoOn; refresh();
+  if (!autoOn) clearTimeout(timer);
+  else if (state === "ended") queueNext();
+  else if (!busy && isScene() && state !== "playing") playScene();
+};
+$("cap").onclick = () => {                                    // 자막(그림 속 글·아래 글) 켜고 끄기
+  const off = document.querySelector(".app").classList.toggle("nocap");
+  $("cap").setAttribute("aria-checked", !off);
+};
+muteBtn.onclick = () => {
+  if (+volEl.value === 0) { volEl.value = 60; audio.volume = .6; audio.muted = false; }
+  else audio.muted = !audio.muted;
+  refreshVol();
+};
+volEl.oninput = () => { audio.volume = volEl.value / 100; audio.muted = false; refreshVol(); };
+
+let swiped = false;
+stage.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || swiped || busy) return;
+  if (b.dataset.act === "start") start(); else go(COVER);
+});
+
+/* 좌우로 밀어 넘기기 (손가락·마우스 모두) */
+let down = null;
+stage.addEventListener("pointerdown", e => {
+  swiped = false;
+  down = e.isPrimary && (e.pointerType !== "mouse" || e.button === 0) ? {x:e.clientX, y:e.clientY, id:e.pointerId} : null;
+});
+window.addEventListener("pointerup", e => {
+  if (!down || e.pointerId !== down.id) return;
+  const dx = e.clientX - down.x, dy = e.clientY - down.y; down = null;
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+  swiped = true; move(dx < 0 ? 1 : -1);
+});
+window.addEventListener("pointercancel", () => { down = null; });
+
+document.addEventListener("keydown", e => {
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target === volEl) return;   // 소리 조절 막대에서는 방향키가 소리 크기
+  if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+});
+
+audio.volume = .5;
+if (Math.abs(audio.volume - .5) > .01) {                      // 아이폰은 웹에서 소리 크기를 바꿀 수 없음
+  volEl.disabled = true; volEl.title = "소리 크기는 기기 버튼으로 조절해 주세요";
+}
+audio.volume = volEl.value / 100;
+refreshVol(); refresh();
+</script>
+</body>
+</html>
