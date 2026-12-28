@@ -2415,8 +2415,8 @@ const ae = (() => {
     return Array.from({length:size},(_,i)=>list[(offset+i)%list.length]);
   }
   const mixed = Array.from({length:words.length},(_,i)=>words[(i%4)*10+Math.floor(i/4)]);
-  function extraWriting(){
-    return rotateDeck(mixed,"writing",3).map(w=>({word:w.word,sentence:w.example,why:w.tip,hint:w.meaning}));
+  function extraWriting(size=3){
+    return rotateDeck(mixed,"writing",size).map(w=>({word:w.word,sentence:w.example,why:w.tip,hint:w.meaning}));
   }
   function start(mode, g) {
     const queue = words.filter(w => mode === 2 ? wrong.has(w.word) : w.group === g);
@@ -2838,16 +2838,16 @@ function hintCoverHTML(L){
  const i=Math.min(hintLevel,HINT_LEVELS.length-1), l=HINT_LEVELS[i], dw=dailyWaiting();
  return '<div class="today2 dino-pair"><section class="tcard t-dict hint-cover">'+artHTML("cover","tc-art")+
  '<div class="eyebrow">'+(i+1)+'단계 · '+esc(l.title)+'</div><h2>쓰기 연습</h2><p class="tc-sub">'+(hintLevel===HINT_LEVELS.length?'세 단계를 다 했어요. 이제 매번 다른 낱말 세 개를 써 봐요.':'헷갈리는 글자를 한 장에 세 문제씩 천천히 써 봐요.')+'</p>'+
- '<button class="btn start-btn tc-btn" data-hintstart="1">'+(hintLevel===HINT_LEVELS.length?'다시 연습하기':'쓰기 연습 시작')+'</button></section>'+
+ '<button class="btn start-btn tc-btn" data-hintstart="1">'+(hintLevel===HINT_LEVELS.length?'새 낱말로 연습하기':'쓰기 연습 시작')+'</button></section>'+
  '<section class="tcard t-dict dino-daily"><div class="eyebrow">오늘 한 장 · '+esc(L.name)+'</div><h2>받아쓰기</h2><p class="tc-sub">문장을 듣고 손으로 써 봐요.'+(dw?'<br>지난 학습지는 채점을 기다리고 있어요.':'')+'</p>'+
  '<button class="btn start-btn tc-btn" data-daily="1">'+(dw?'받아쓰기 확인':'받아쓰기 시작')+'</button></section></div>';
 }
 function hintHTML(){
- const h=hintState,l=h.extra?{title:"ㅐ와 ㅔ 새 낱말",items:h.extra}:HINT_LEVELS[h.level],q=l.items[h.i], top=topBar("헷갈리는 글자 쓰기","home");
+ const h=hintState,l=h.extra?{title:"ㅐ와 ㅔ 새 낱말",items:h.extra}:HINT_LEVELS[h.level],q=(h.i===0 && h.first) || l.items[h.i], top=topBar("헷갈리는 글자 쓰기","home");
  if(h.phase==="done") return top+'<section class="sheet hint-sheet hint-done">'+artHTML("happy","art-small")+
  '<h2>'+ (h.level+1)+'단계 완료!</h2><p>'+(h.level+1<HINT_LEVELS.length?'다음에 열면 '+(h.level+2)+'단계부터 시작해요.':'세 단계 쓰기 연습을 모두 마쳤어요.')+'</p>'+
  '<p>이제 받아쓰기를 해 볼까요? 여기서 마쳐도 괜찮아요.</p><div class="row hint-actions hint-finish-actions">'+
- '<button class="btn lav" data-daily="1">받아쓰기 이어서 하기</button><button class="btn" data-hintrepeat="1">이 단계 다시 하기</button>'+(h.extra?'<button class="btn" data-hintstart="1">새 낱말 세 개</button>':'')+'<button class="btn" data-go="home">오늘은 여기까지</button></div></section>';
+ '<button class="btn lav" data-daily="1">받아쓰기 이어서 하기</button><button class="btn" data-hintrepeat="1">같은 문제 다시 쓰기</button>'+(h.level===2?'<button class="btn" data-hintstart="1">새 낱말 세 개</button>':'')+'<button class="btn" data-go="home">오늘은 여기까지</button></div></section>';
  const read=h.phase==="read", check=h.phase==="check";
  const words=read||check?'<div class="hint-words"><strong>'+esc(q.word)+'</strong><p>'+esc(q.why)+'</p>'+(read?'<p>'+esc(q.sentence)+'</p>':'<p>내 글씨랑 비교하고, 다르면 다시 써도 좋아요.</p>')+'</div>':'';
  const clues=!read&&!check&&h.tip?'<div class="hint-clues"><p>'+esc(q.hint)+'</p></div>':'';
@@ -2863,7 +2863,10 @@ function hintClick(d){
  const h=hintState;
  if(d.hintstart || (d.hintrepeat&&h&&view.name==="hintwrite"&&h.phase==="done")){
    const extra=d.hintrepeat?h.extra:(hintLevel>=HINT_LEVELS.length?ae.extraWriting():null);
-   hintState={extra,level:d.hintrepeat?h.level:Math.min(hintLevel,HINT_LEVELS.length-1),i:0,phase:"read",tip:0,strokes:[]};
+   const level=d.hintrepeat?h.level:Math.min(hintLevel,HINT_LEVELS.length-1);
+   // 마지막 단계의 첫 낱말만 교체하고 녹음된 문장 두 개는 유지한다.
+   const first=d.hintrepeat?h.first:(!extra && level===2 ? ae.extraWriting(1)[0] : null);
+   hintState={extra,first,level,i:0,phase:"read",tip:0,strokes:[]};
    go("hintwrite");return true;
  }
  if(!h || view.name!=="hintwrite")return false;
@@ -2881,7 +2884,7 @@ function hintClick(d){
  else if(d.hintcheck){stopAudio();h.phase="check";}
  else if(d.hintnext&&h.phase==="check"){
    if(h.i===2){h.phase="done";hintLevel=Math.max(hintLevel,h.level+1);try{localStorage.setItem(HINT_LEVEL_KEY,String(hintLevel));}catch(e){} if(guidedStudy){const pending=waitingForToday();if(pending)openWaitingStudy(pending);else startDaily();return true;}}
-   else hintState={extra:h.extra,level:h.level,i:h.i+1,phase:h.extra?"read":"write",tip:0,strokes:[]};
+   else hintState={extra:h.extra,first:h.first,level:h.level,i:h.i+1,phase:h.extra?"read":"write",tip:0,strokes:[]};
  } else return false;
  render();window.scrollTo(0,0);return true;
 }
