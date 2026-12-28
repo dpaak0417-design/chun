@@ -711,7 +711,11 @@ html,body{background:#fcf7ef;color:var(--ink)}
 .guided-stage.active{background:var(--lav-deep);color:white;font-weight:700}
 .guided-stage.past{background:var(--lav-soft);color:var(--lav-deep)}
 </style>
-</head>
+<style>
+.preWords{text-align:center;margin:10px auto 16px;font-size:clamp(21px,3vw,29px);line-height:1.5;word-break:keep-all}
+.preWords .btn{margin:4px;min-height:48px;font-size:20px}
+.wsheet .wbig{font-size:clamp(29px,6vw,66px);letter-spacing:1px;overflow-wrap:anywhere}
+</style></head>
 <body>
 <div class="app" id="app"></div>
 <script src="./worksheet-audio-1.js"></script>
@@ -1009,18 +1013,56 @@ let daily = null;
 function dailyWaiting(){ return hwSheets.some(s => s.kind === "daily" && s.status === "waiting"); }
 let wordStep = null;
 let wordGuideOn = true;
+function prepareDaily(L){
+  const items=dailyItems(L);
+  const cards=items.map(({text})=>{
+    const parts=text.split(/\s+/).map(p=>p.replace(/[^가-힣]/g,"")).filter(Boolean);
+    const weight=word=>Array.from(word).reduce((sum,c)=>{
+      const n=c.charCodeAt(0)-44032;
+      const vowel=Math.floor(n/28)%21;
+      return sum+1+([3,5,6,9,10,11,12,13,14,15,18,20].includes(n%28)?7:n%28?2:0)+([1,5].includes(vowel)?5:0)+([1,4,8,10,13].includes(Math.floor(n/588))?3:0);
+    },0);
+    const focus=parts.reduce((a,b)=>weight(b)>=weight(a)?b:a);
+    return {parts,focus,text};
+  });
+  return {items,cards};
+}
+function previewRow(S){
+  const card=S.cards[S.i];
+  return '<div class="preWords"><b>받아쓰기 '+(S.i+1)+'번 · '+esc(card.text)+'</b>'+
+    '<div class="row center"><button class="btn" data-prelisten="1">🔊 문장 듣기</button></div>'+
+    '<div class="small">연습할 말을 눌러 봐요.</div>'+
+    card.parts.map((p,i)=>'<button class="btn '+(p===curWord()?'lav':'')+'" data-prepart="'+i+'" aria-pressed="'+(p===curWord())+'">'+esc(p)+'</button>').join(" ")+
+    '<div class="small" role="status" id="aeSound"></div></div>';
+}
+function previewSound(speed){
+  const w=curWord();
+  if(!clipFor(w,speed)){
+    const node=document.getElementById("aeSound");
+    if(node) node.textContent="낱말 소리가 안 나면 문장 듣기를 눌러요.";
+  } else {
+    const node=document.getElementById("aeSound"); if(node) node.textContent="";
+  }
+  ae.listen({word:w},speed);
+}
+function previewMark(w){
+  return [...w].map(c=>{
+    const v=Math.floor((c.charCodeAt(0)-44032)/28)%21;
+    return v===1||v===5?'<span style="color:'+(v===1?'#b4336b':'#225da6')+'">'+esc(c)+'</span>':esc(c);
+  }).join("");
+}
 function startDaily(){
   if(dailyWaiting()){ go("home"); return; }
   const li = nextLevelIndex();
   const L = CONTENT.levels[li];
   daily = { li, L, warm: [], wi: 0, splitShown: 0, finished: false };
-  if(!L.words || !L.words.length){ startTest(dailyItems(L), L, "daily"); return; }
+  const plan=prepareDaily(L);
   session = null; padStrokes = [];
-  wordStep = { li, L, i: 0, padOn: false };
+  wordStep = { li, L, i: 0, padOn: false, items:plan.items,cards:plan.cards,words:plan.cards.map(c=>c.focus) };
   go("words");
-  setTimeout(() => { if(view.name === "words" && wordStep) playClip(curWord(), "normal"); }, 80);
+  setTimeout(() => { if(view.name === "words" && wordStep) previewSound("normal"); }, 80);
 }
-function curWord(){ return wordStep.L.words[wordStep.i]; }
+function curWord(){ return wordStep.words[wordStep.i]; }
 function wordTip(w){
   const y = (LEARN.wordYi || {})[w] || null;
   const chars = Array.from(w).filter(ch => splitSyllable(ch));
@@ -1048,31 +1090,32 @@ function wordTipHTML(w){
 function wordsHTML(){
   const S = wordStep;
   if(!S) return homeHTML();
-  const ws = S.L.words, w = ws[S.i], N = ws.length;
+  const ws = S.words, w = ws[S.i], N = ws.length;
   const img = WORDIMG[w];
   return '<div class="dtop"><button class="btn small" data-go="home">← 표지</button><span class="dlabel">낱말 익히기 · '+esc(S.L.name)+'</span><span class="dcount">'+(S.i + 1)+' / '+N+'</span></div>'
     + '<div class="dprog"><i style="width:'+Math.round(S.i / N * 100)+'%"></i></div>'
     + '<div class="sheet wsheet"><div class="stepline"><span class="step on">1 낱말 익히기</span><span class="step">2 받아쓰기</span></div>'
+    + previewRow(S)
     + '<div class="wcard">'
     + (img ? '<div class="wpic" role="img" data-word="'+esc(w)+'" style="background-image:url(\''+img+'\')"></div>' : '')
-    + '<div class="wside"><div class="wbig">'+esc(w)+'</div>'
+    + '<div class="wside"><div class="wbig">'+previewMark(w)+'</div>'
     + '<div class="row center"><button class="btn big primary" data-wplay="normal"><span class="spk ic-speaker"></span>듣기</button>'
     + '<button class="btn big" data-wplay="slow"><span class="spk ic-speakerDark"></span>천천히</button></div>'
     + wordTipHTML(w) + '</div></div>'
     + '<div class="row center" style="margin:12px 0 10px"><button class="btn" data-wpad="1">'+(S.padOn ? '쓰기 판 닫기' : '따라 써 보기')+'</button></div>'
     + '<div id="padBox" class="'+(S.padOn ? '' : 'hide')+'" style="margin-bottom:12px"></div>'
     + '<div class="row center testnav">'
-    + (S.i > 0 ? '<button class="btn big" data-wprev="1">← 앞 낱말</button>' : '')
-    + (S.i < N - 1 ? '<button class="btn big lav" data-wnext="1">다음 낱말 →</button>' : '<button class="btn big lav" data-wdone="1">받아쓰기 시작하기 →</button>')
+    + (S.i > 0 ? '<button class="btn big" data-wprev="1">← 앞 문장</button>' : '')
+    + (S.i < N - 1 ? '<button class="btn big lav" data-wnext="1">다음 문장 →</button>' : '<button class="btn big lav" data-wdone="1">받아쓰기 시작하기 →</button>')
     + '</div>'
     + (S.i < N - 1 ? '<div class="row center" style="margin-top:8px"><button class="btn small" data-wdone="1">받아쓰기로 바로 가기</button></div>' : '')
     + '</div>';
 }
 function wordGo(i){
-  wordStep.i = Math.max(0, Math.min(wordStep.L.words.length - 1, i));
+  wordStep.i = Math.max(0, Math.min(wordStep.words.length - 1, i));
   padStrokes = [];
   stopAudio(); render(); window.scrollTo(0, 0);
-  setTimeout(() => { if(view.name === "words" && wordStep) playClip(curWord(), "normal"); }, 60);
+  setTimeout(() => { if(view.name === "words" && wordStep) previewSound("normal"); }, 60);
 }
 function playWarm(){
   const it = daily && daily.warm[daily.wi];
@@ -2361,8 +2404,23 @@ const ae = (() => {
   }
   const btn = (id, label, on = false, off = false) =>
     '<button type="button" data-ae="' + id + '" class="' + (on ? "chosen" : "") + '"' + (off ? " disabled" : "") + ">" + label + "</button>";
+  const positions = {};
+  function rotateDeck(list, name, size) {
+    const id = "chun.ae.rotation.v2." + learner + "." + name;
+    let offset = positions[id] ?? (name==="writing" || name==="first" ? 4 : 0);
+    try { offset = Number(localStorage.getItem(id) ?? offset); } catch(e) {}
+    if(!Number.isSafeInteger(offset) || offset<0) offset=0;
+    positions[id]=(offset+size)%list.length;
+    try {localStorage.setItem(id,String(positions[id]));}catch(e){}
+    return Array.from({length:size},(_,i)=>list[(offset+i)%list.length]);
+  }
+  const mixed = Array.from({length:words.length},(_,i)=>words[(i%4)*10+Math.floor(i/4)]);
+  function extraWriting(){
+    return rotateDeck(mixed,"writing",3).map(w=>({word:w.word,sentence:w.example,why:w.tip,hint:w.meaning}));
+  }
   function start(mode, g) {
     const queue = words.filter(w => mode === 2 ? wrong.has(w.word) : w.group === g);
+    if (!mode) queue.push(...queue.splice(0,queue.indexOf(rotateDeck(queue,"group"+g,1)[0])));
     if (mode) for (let i = queue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [queue[i], queue[j]] = [queue[j], queue[i]];
@@ -2391,7 +2449,12 @@ const ae = (() => {
     return n >= 0 && n <= 11171 && n % 28 ? "은" : "는";
   }
   function html() {
-    if (!view.queue) Object.assign(view, { mode: 0, g: 0, i: 0, answers: [], queue: words.slice(0, 10), score: 0 });
+    if (!view.queue) {
+      const first=rotateDeck(mixed,"first",1)[0];
+      const queue=words.filter(w=>w.group===first.group);
+      queue.push(...queue.splice(0,queue.indexOf(first)));
+      Object.assign(view,{mode:0,g:first.group,i:0,answers:[],queue,score:0});
+    }
     const { mode, g, queue, i, answers: a, score } = view, w = queue[i];
     let body = "";
     if (!queue.length) body = "다시 풀 낱말이 없어요!";
@@ -2433,17 +2496,17 @@ const ae = (() => {
     const list = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
     return list.find(v => /^ko([-_]|$)/i.test(v.lang || "")) || list.find(v => /korean|한국/i.test((v.name || "") + (v.lang || ""))) || null;
   }
-  async function listen(w) {
+  async function listen(w, speed="normal") {
     const node = document.getElementById("aeSound");
     stopAudio();
-    try { if (clipFor(w.word, "normal") && await playClip(w.word, "normal")) return; } catch (e) {}
+    try { if (clipFor(w.word, speed) && await playClip(w.word, speed)) return; } catch (e) {}
     if (node && !node.isConnected) return;
     const fail = () => { if (node) node.textContent = " 한국어 음성을 확인해 주세요."; };
     try {
       if (!window.speechSynthesis) { fail(); return; }
-      voice = new SpeechSynthesisUtterance(w.word + ". " + w.example);
+      voice = new SpeechSynthesisUtterance(w.example ? w.word + ". " + w.example : w.word);
       voice.lang = "ko-KR";
-      voice.rate = 0.85;
+      voice.rate = speed==="slow" ? 0.58 : 0.85;
       const picked = koreanVoice();
       if (picked) voice.voice = picked;
       voice.onerror = e => { if (!["interrupted", "canceled"].includes(e.error)) fail(); };
@@ -2476,7 +2539,7 @@ const ae = (() => {
     render();
   }
   aeStopSpeech = stop;
-  return { html, stop, click };
+  return { html, stop, click, extraWriting, listen };
 })();
 
 /* Add new books by adding a catalog record, then adding files in the service-worker precache. */
@@ -2494,8 +2557,7 @@ async function beginGuidedStudy(){
    if(pending){openWaitingStudy(pending);return;}
    guidedStudy=true;
    if(learner==="dictation"){
-     if(hintLevel < HINT_LEVELS.length)hintClick({hintstart:"1"});
-     else startDaily();
+     hintClick({hintstart:"1"});
    }else startGul();
  } finally {guidedStarting=false;}
 }
@@ -2775,32 +2837,33 @@ let hintState;
 function hintCoverHTML(L){
  const i=Math.min(hintLevel,HINT_LEVELS.length-1), l=HINT_LEVELS[i], dw=dailyWaiting();
  return '<div class="today2 dino-pair"><section class="tcard t-dict hint-cover">'+artHTML("cover","tc-art")+
- '<div class="eyebrow">'+(i+1)+'단계 · '+esc(l.title)+'</div><h2>쓰기 연습</h2><p class="tc-sub">'+(hintLevel===HINT_LEVELS.length?'세 단계를 다 했어요. 마지막 단계를 다시 연습할 수 있어요.':'헷갈리는 글자를 한 장에 세 문제씩 천천히 써 봐요.')+'</p>'+
+ '<div class="eyebrow">'+(i+1)+'단계 · '+esc(l.title)+'</div><h2>쓰기 연습</h2><p class="tc-sub">'+(hintLevel===HINT_LEVELS.length?'세 단계를 다 했어요. 이제 매번 다른 낱말 세 개를 써 봐요.':'헷갈리는 글자를 한 장에 세 문제씩 천천히 써 봐요.')+'</p>'+
  '<button class="btn start-btn tc-btn" data-hintstart="1">'+(hintLevel===HINT_LEVELS.length?'다시 연습하기':'쓰기 연습 시작')+'</button></section>'+
  '<section class="tcard t-dict dino-daily"><div class="eyebrow">오늘 한 장 · '+esc(L.name)+'</div><h2>받아쓰기</h2><p class="tc-sub">문장을 듣고 손으로 써 봐요.'+(dw?'<br>지난 학습지는 채점을 기다리고 있어요.':'')+'</p>'+
  '<button class="btn start-btn tc-btn" data-daily="1">'+(dw?'받아쓰기 확인':'받아쓰기 시작')+'</button></section></div>';
 }
 function hintHTML(){
- const h=hintState,l=HINT_LEVELS[h.level],q=l.items[h.i], top=topBar("헷갈리는 글자 쓰기","home");
+ const h=hintState,l=h.extra?{title:"ㅐ와 ㅔ 새 낱말",items:h.extra}:HINT_LEVELS[h.level],q=l.items[h.i], top=topBar("헷갈리는 글자 쓰기","home");
  if(h.phase==="done") return top+'<section class="sheet hint-sheet hint-done">'+artHTML("happy","art-small")+
  '<h2>'+ (h.level+1)+'단계 완료!</h2><p>'+(h.level+1<HINT_LEVELS.length?'다음에 열면 '+(h.level+2)+'단계부터 시작해요.':'세 단계 쓰기 연습을 모두 마쳤어요.')+'</p>'+
  '<p>이제 받아쓰기를 해 볼까요? 여기서 마쳐도 괜찮아요.</p><div class="row hint-actions hint-finish-actions">'+
- '<button class="btn lav" data-daily="1">받아쓰기 이어서 하기</button><button class="btn" data-hintrepeat="1">이 단계 다시 하기</button><button class="btn" data-go="home">오늘은 여기까지</button></div></section>';
+ '<button class="btn lav" data-daily="1">받아쓰기 이어서 하기</button><button class="btn" data-hintrepeat="1">이 단계 다시 하기</button>'+(h.extra?'<button class="btn" data-hintstart="1">새 낱말 세 개</button>':'')+'<button class="btn" data-go="home">오늘은 여기까지</button></div></section>';
  const read=h.phase==="read", check=h.phase==="check";
  const words=read||check?'<div class="hint-words"><strong>'+esc(q.word)+'</strong><p>'+esc(q.why)+'</p>'+(read?'<p>'+esc(q.sentence)+'</p>':'<p>내 글씨랑 비교하고, 다르면 다시 써도 좋아요.</p>')+'</div>':'';
  const clues=!read&&!check&&h.tip?'<div class="hint-clues"><p>'+esc(q.hint)+'</p></div>':'';
- const listen=!read&&!check&&h.i>0?'<div class="row hint-listen"><button class="btn lav" data-hintlisten="1">🔊 문장 듣기</button><button class="btn" data-hintlisten="slow">천천히 듣기</button><span role="status" class="hint-audio-status"></span></div><p class="muted">'+(h.level===0?'가는 곳 이름과 그 뒤에 붙는 글자만 써요.':h.level===1?'들리는 동물 이름만 써요.':'들은 문장을 끝까지 써요.')+'</p>':'';
+ const listen=!h.extra&&!read&&!check&&h.i>0?'<div class="row hint-listen"><button class="btn lav" data-hintlisten="1">🔊 문장 듣기</button><button class="btn" data-hintlisten="slow">천천히 듣기</button><span role="status" class="hint-audio-status"></span></div><p class="muted">'+(h.level===0?'가는 곳 이름과 그 뒤에 붙는 글자만 써요.':h.level===1?'들리는 동물 이름만 써요.':'들은 문장을 끝까지 써요.')+'</p>':'';
  const board=read?'':'<div class="hint-board"><canvas width="720" height="220" aria-label="손가락이나 펜으로 쓰는 칸"></canvas></div>';
  const actions=read?'<button class="btn lav" data-hintcover="1">가리고 써 보기</button>':
  check?'<button class="btn" data-hintclear="1">지우기</button><button class="btn lav" data-hintnext="1">'+(h.i===2?(guidedStudy?'낱말 익히기로 →':'연습 마치기'):'다음 문제')+'</button>':
  (!h.tip?'<button class="btn" data-hinttip="1">힌트 보기</button>':'')+'<button class="btn" data-hintclear="1">지우기</button><button class="btn lav" data-hintcheck="1">내 글씨와 비교</button>';
  return top+'<section class="sheet hint-sheet"><div class="eyebrow">'+(h.level+1)+'단계 · '+(h.i+1)+' / 3 · '+esc(l.title)+'</div>'+
- '<h2>'+ (read?'먼저 읽어 봐요':check?'어떤 글자를 썼는지 살펴봐요':h.i?'듣고 써 봐요':'기억나는 대로 써 봐요')+'</h2>'+words+listen+clues+board+'<div class="row hint-actions">'+actions+'</div></section>';
+ '<h2>'+ (read?'먼저 읽어 봐요':check?'어떤 글자를 썼는지 살펴봐요':!h.extra&&h.i?'듣고 써 봐요':'기억나는 대로 써 봐요')+'</h2>'+words+listen+clues+board+'<div class="row hint-actions">'+actions+'</div></section>';
 }
 function hintClick(d){
  const h=hintState;
  if(d.hintstart || (d.hintrepeat&&h&&view.name==="hintwrite"&&h.phase==="done")){
-   hintState={level:d.hintrepeat?h.level:Math.min(hintLevel,HINT_LEVELS.length-1),i:0,phase:"read",tip:0,strokes:[]};
+   const extra=d.hintrepeat?h.extra:(hintLevel>=HINT_LEVELS.length?ae.extraWriting():null);
+   hintState={extra,level:d.hintrepeat?h.level:Math.min(hintLevel,HINT_LEVELS.length-1),i:0,phase:"read",tip:0,strokes:[]};
    go("hintwrite");return true;
  }
  if(!h || view.name!=="hintwrite")return false;
@@ -2818,7 +2881,7 @@ function hintClick(d){
  else if(d.hintcheck){stopAudio();h.phase="check";}
  else if(d.hintnext&&h.phase==="check"){
    if(h.i===2){h.phase="done";hintLevel=Math.max(hintLevel,h.level+1);try{localStorage.setItem(HINT_LEVEL_KEY,String(hintLevel));}catch(e){} if(guidedStudy){const pending=waitingForToday();if(pending)openWaitingStudy(pending);else startDaily();return true;}}
-   else hintState={level:h.level,i:h.i+1,phase:"write",tip:0,strokes:[]};
+   else hintState={extra:h.extra,level:h.level,i:h.i+1,phase:h.extra?"read":"write",tip:0,strokes:[]};
  } else return false;
  render();window.scrollTo(0,0);return true;
 }
@@ -2847,7 +2910,7 @@ function todayCardsHTML(L){
   const dw = dailyWaiting(), gw = gulWaiting();
   return '<div class="today2 today-single">'
     + (learner === "dictation" ? '<div class="tcard t-dict">'+artHTML("cover", "tc-art")+'<div class="eyebrow">오늘 한 장 · '+esc(L.name)+' '+esc(L.theme)+'</div>'
-    + '<h2>오늘의 받아쓰기</h2><p class="tc-sub">낱말을 그림과 함께 익히고, 문장 7개를 손으로 써 봐요.</p>'
+    + '<h2>오늘의 받아쓰기</h2><p class="tc-sub">오늘 쓸 일곱 문장의 낱말을 먼저 익히고 받아써요.</p>'
     + (dw ? '<div class="badge-wait">엄마 채점을 기다리는 중이에요</div><p class="muted small wait-note">엄마가 채점하면 다음 급으로 넘어가요.</p>'
           : '<button class="btn start-btn tc-btn" data-daily="1">받아쓰기 시작</button>')
     + '</div>'
@@ -2914,13 +2977,19 @@ function findTip(w){ const T = LEARN.tips; return T.yi.concat(T.double).find(it 
 function v7Click(d, b){
   if(pinClick(d)) return true;
   if(gulClick(d)) return true;
-  if(d.wplay){ if(wordStep) playClip(curWord(), d.wplay); return true; }
+  if(d.prelisten && wordStep){ stopAudio();playClip(wordStep.items[wordStep.i].text,"normal");return true; }
+  if(d.prepart!==undefined && wordStep){
+    const S=wordStep, p=S.cards[S.i].parts[+d.prepart];
+    if(p && p!==curWord()){S.words[S.i]=p;padStrokes=[];render();}
+    previewSound("normal");return true;
+  }
+  if(d.wplay){ if(wordStep) previewSound(d.wplay); return true; }
   if(d.wblend){ if(wordStep){ const w = curWord(), t = wordTip(w); if(t.target) playSeq(blendList(t.target, w)); } return true; }
   if(d.wyi){ if(wordStep){ const w = curWord(), t = wordTip(w); if(t.yi) playSeq([{ t: w, pause: 450 }, { t: "[" + t.yi[1] + "]" }]); } return true; }
   if(d.wpad){ if(wordStep){ wordStep.padOn = !wordStep.padOn; render(); } return true; }
   if(d.wprev){ if(wordStep) wordGo(wordStep.i - 1); return true; }
   if(d.wnext){ if(wordStep) wordGo(wordStep.i + 1); return true; }
-  if(d.wdone){ if(wordStep && daily){ const L = wordStep.L; wordStep = null; padStrokes = []; startTest(dailyItems(L), L, "daily"); } return true; }
+  if(d.wdone){ if(wordStep && daily){ const {L,items} = wordStep; wordStep = null; padStrokes = []; startTest(items, L, "daily"); } return true; }
   if(d.tblend){ playSeq(blendList(d.tblend, d.tblend)); return true; }
   if(d.tfin){ playSeq(blendList(d.tfin, d.tfin)); return true; }
   if(d.tyi){ const it = findTip(d.tyi); if(it){ tipShown[it.w] = true; render(); playSeq([{ t: it.w, pause: 450 }, { t: "[" + it.say + "]" }]); } return true; }
